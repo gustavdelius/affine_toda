@@ -15,7 +15,8 @@ NewtonBound Chain Orders Tail Kernel Scale Nearest CylinderIntegral
 Integrability MilestoneII
 Majorant Cells CellIntegral Series Convergence Distinct Species
 Mesh MeshBound Continuum Correlations Bins Grid SmallCoupling
-Vitali Moments ClusterMoment Window Overlap ScaleIntegral Nested""".split()
+Vitali Moments ClusterMoment Window Overlap ScaleIntegral Nested
+Cesaro Peripheral Vacuum Transfer Symmetry Normalization""".split()
 ALLOWED = {"propext", "Classical.choice", "Quot.sound"}
 
 
@@ -52,3 +53,4 @@ if __name__ == "__main__":
         audit("AuditII", "audit-II.txt")
         audit("AuditLimit", "audit-limit.txt")
         audit("AuditWindow", "audit-window.txt")
+        audit("AuditTransfer", "audit-transfer.txt")

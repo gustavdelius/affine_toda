@@ -99,7 +99,11 @@ $$
 T=e^{-\frac a2\mathcal V}\,\mathcal K\,e^{-\frac a2\mathcal V},\qquad (\mathcal V\psi)(\vec\phi)=\sum_xa\,V(\vec\phi_x)\psi(\vec\phi),
 $$ {#eq-transfer-matrix}
 
-where $\mathcal K$ is the (real, symmetric, positive) Gaussian kernel of the kinetic and spatial-gradient terms. With this definition, $Z_\Lambda=\operatorname{Tr}T^{N_t}$.
+where $\mathcal K$ is the (real, symmetric, positive) Gaussian kernel of the kinetic and spatial-gradient terms. Since $d\mu_0$ is a probability measure, the trace formula is
+$$
+Z_\Lambda=\frac{\operatorname{Tr}T^{N_t}}{\operatorname{Tr}\mathcal K^{N_t}}.
+$$
+Indeed, in the cyclic product of kernels the two half-potentials at each slice give one full potential. Removing all of them gives the free Gaussian integral, which normalizes $d\mu_0$. The overall normalization of the one-step kernel cancels in the ratio. The half-step identity and the normalization of the Gaussian integral are checked in `lean/toda_lattice/Normalization.lean` by `code/check_toda_lean.py`.
 
 ::: {#thm-krein-transfer}
 **[Theorem]**
@@ -118,6 +122,8 @@ where $\mathcal K$ is the (real, symmetric, positive) Gaussian kernel of the kin
 4. $\Theta$ maps a Jordan chain for $\lambda$ to a Jordan chain for $\bar\lambda$.
 
 :::
+
+**Scope of the formal proof.** For bounded operators satisfying the indicated identities for the free kernel and the multiplier, `lean/toda_lattice/Transfer.lean` proves the adjoint and Krein identities. For an antilinear involution commuting with $T$, `lean/toda_lattice/Symmetry.lean` proves conjugation invariance of the spectrum and equality of the dimensions of the generalized eigenspaces. These results are checked by `code/check_toda_lean.py`. The trace-class construction is a separate step.
 
 The Euclidean counterpart is a twisted reflection positivity. Write $\vartheta$ for time reflection. Since $\overline{V(-\vec\phi)}=V(\vec\phi)$, the interacting measure satisfies
 
@@ -141,7 +147,7 @@ $$
 \operatorname{Tr}T^N=\sum_\lambda m_\lambda\lambda^N,
 $$
 
-where $m_\lambda$ are the algebraic multiplicities. By @thm-coulomb-gas this equals $Z_\Lambda(N_t=N)>0$ for every $N\ge1$. In particular $T$ is not quasi-nilpotent, so $\rho(T)>0$.
+where $m_\lambda$ are the algebraic multiplicities. By the trace formula this equals $Z_\Lambda(N_t=N)\operatorname{Tr}\mathcal K^N$, which is positive for every $N\ge1$ by @thm-coulomb-gas and positivity of the free Gaussian integral. In particular $T$ is not quasi-nilpotent, so $\rho(T)>0$.
 
 Consider
 
@@ -156,6 +162,14 @@ It has simple poles at $w=1/\lambda$ with nonzero residues, and no cancellation 
 @thm-vacuum-energy closes H5 at the lattice level. It is sharp: it says nothing about excited levels, and these can indeed be complex.
 
 It also leaves the uniqueness of the vacuum open. Pringsheim's theorem does not exclude further singularities of $f$ on its circle of convergence, so $T$ may have other eigenvalues of modulus $\rho(T)$. A pair $\rho(T)e^{\pm i\vartheta}$ would give levels with $\operatorname{Re}E=E_0$ and $\operatorname{Im}E\ne0$. Nor does the proof show that $\rho(T)$ is a simple eigenvalue. For a real positive weight the Perron–Frobenius (Jentzsch) theorem settles both questions, but the kernel of $T$ carries the phases of $e^{-\frac a2\mathcal V}$ and does not preserve positivity. Positivity of the traces gives only $m_\lambda\le m_{\rho(T)}$ for every eigenvalue $\lambda$ with $\lvert\lambda\rvert=\rho(T)$ (@exr-peripheral). In the zero-mode reduction below, the vacuum is simple, and every other level has a real part larger by at least $1.3$ (`code/zero_mode.py`).
+
+**An averaging proof.** The last step also follows by averaging powers. List the eigenvalues with multiplicities and divide each by $\rho(T)$ to obtain $z_j$. For $\lvert w\rvert=1$ consider
+$$
+A_n(w)=\frac1n\sum_{k=1}^n\sum_j(z_j/w)^k.
+$$
+For each $j$ the average tends to one if $z_j=w$ and to zero otherwise, by the geometric sum. Its modulus is bounded by $\lvert z_j\rvert$, a summable majorant. Thus $A_n(w)$ tends to the multiplicity of $w$ in the normalized list. Positivity of the power sums gives $\lvert A_n(w)\rvert\le A_n(1)$. Some $w$ has positive multiplicity because the list attains its maximum modulus. So $1$ has positive multiplicity as well.
+
+The Lean proof `Toda.Cylinder.lattice_vacuum` in `lean/toda_lattice/Transfer.lean` uses this argument and @thm-coulomb-gas. It assumes absolute summability of the eigenvalues and the identity between their power sums and the unnormalized Gaussian integrals. The script `code/check_toda_lean.py` checks this implication.
 
 ## An exactly solvable check {#sec-solvable-check}
 

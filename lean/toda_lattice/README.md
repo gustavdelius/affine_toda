@@ -36,11 +36,25 @@ the Taylor factorial in both sides of the estimate. A fixed prefactor
 allows for external insertions even at zero particles. The cluster
 estimates themselves remain unproved here.
 
+## Transfer operator
+
+[Normalization.lean](Normalization.lean) checks the parity of the Toda
+multiplier, its factorization into half steps and the free normalization.
+[Transfer.lean](Transfer.lean) and [Symmetry.lean](Symmetry.lean) prove the
+abstract adjoint and Krein identities, conjugation of the spectrum, and
+equality of the ranks of the generalized eigenspaces under an antilinear
+involution. [Vacuum.lean](Vacuum.lean) proves the positive-radius result for
+absolutely summable lists with positive power sums by Cesàro averaging.
+`Toda.Cylinder.lattice_vacuum` supplies positivity from the lattice proof
+assuming absolute summability and the equality of the spectral power sums
+with the Gaussian integrals multiplied by the free trace. Construction of
+the concrete trace-class operator and proof of that equality remain open.
+
 ## Checking the proofs
 
 To check all stages, run `lake exe cache get` and then
 `lake env python3 ../../code/check_toda_lean.py` from this directory.
-The script compiles into a temporary directory and compares the four
+The script compiles into a temporary directory and compares the five
 audits with their recorded outputs, including [audit-limit.txt](audit-limit.txt).
 
 ## Earlier stages
