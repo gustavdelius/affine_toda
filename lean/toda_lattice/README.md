@@ -198,11 +198,21 @@ of the operator trace with the sum of eigenvalues (Lidskii’s theorem)
 remains unformalized. The direct proof above uses neither this identity
 nor summability of an eigenvalue list.
 
+## Sharpness of the UV threshold
+
+[RootThreshold.lean](RootThreshold.lean) evaluates the multiset minimum
+for simply-laced and mixed-length affine data. [AffineData.lean](AffineData.lean)
+derives the relation on multiplicities from linear independence after
+deleting a node. Individual Dynkin diagrams are not encoded here.
+[Divergence.lean](Divergence.lean) proves that the pointwise Wick series
+diverges at and above this minimum. The proof counts separated dyadic
+shells on the lattice. See [audit-sharp.txt](audit-sharp.txt).
+
 ## Checking the proofs
 
 To check all stages, run `lake exe cache get`, `lake build` and then
 `lake env python3 ../../code/check_toda_lean.py` from this directory.
-The script compiles into a temporary directory and compares the fifteen
+The script compiles into a temporary directory and compares the
 audits with their recorded outputs, including [audit-trace.txt](audit-trace.txt).
 
 ## Earlier stages

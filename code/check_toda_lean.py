@@ -28,7 +28,8 @@ OrderedMoment UniformCluster CollapseGap FiniteGap WideWindow TodaWindow
 ConeRadius ConeOrder PlanePair TraceBound PositivePair MajorVector PairVacuum Wave Waves WeakKernel Parity ParityPair TodaTransfer
 Threshold Existence Minimum
 Density VolumeLaw GaussianLaw SliceEnergy SliceRatio
-NuclearTrace DiagonalTrace OpenChain TraceCycle PeriodicTrace CyclicTrace""".split()
+NuclearTrace DiagonalTrace OpenChain TraceCycle PeriodicTrace CyclicTrace
+LongWord RootThreshold AffineData ShellPack ShellMetric ShellGreen ShellWeight ShellCount ShellXi CollapseWord Divergence""".split()
 ALLOWED = {"propext", "Classical.choice", "Quot.sound"}
 
 
@@ -76,3 +77,4 @@ if __name__ == "__main__":
         audit("AuditKrein", "audit-krein.txt")
         audit("AuditUV", "audit-uv.txt")
         audit("AuditTrace", "audit-trace.txt")
+        audit("AuditSharp", "audit-sharp.txt")
