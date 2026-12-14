@@ -187,6 +187,28 @@ The script `code/check_toda_lean.py` checks the exit laws in `lean/toda_lattice/
 
 For $\rho'_B=\rho_B$ and $R_B\gg a$ this is the bound with smearing at the unit's own isolation scale. The freedom to choose a smaller common radius is what localizes the estimate below.
 
+**A bound by one number per label.** There is a useful way to prepare the signed factors of @lem-unit-majorant for integration in a chosen order. Write $n=N+M$ and put $w_{ij}=\ln_+(s_{ij}/\hat r_{ij})$ for pairs in the same set. Take $p,t\ge0$. Suppose that for every subset $U$ of a single set of the partition,
+$$
+\sum_{i,j\in U}A_{ij}\le t(\lvert U\rvert-1)
+\quad(\lvert U\rvert\ge2),\qquad
+A_{ii}=0,\qquad A_{ij}=-\frac{p\,q_i\cdot q_j}{4\pi}\quad(i\ne j).
+$$
+The left side is $p(\sum_{i\in U}\lvert q_i\rvert^2-\lvert\sum_{i\in U}q_i\rvert^2)/(4\pi)$. Choose any numbers $z_i\ge0$ with $w_{ij}\le\max(z_i,z_j)$. Then
+$$
+p\ln W_a(u)\le cn+
+\sum_i\frac{p\lvert q_i\rvert^2}{4\pi}\ln\frac{D}{\max(\rho'_{B(i)},a)}
++t\sum_i z_i,
+$$
+where $B(i)$ contains $i$. The constant depends on $m,p,t$, the cylinder and the bound on the charge norms.
+
+To prove this, first note that $\min(w_{ij},w_{jk})\le w_{ik}+\ln4$. Indeed, put $v=\exp\min(w_{ij},w_{jk})$. For $v>1$ we have $v\hat r_{ij}\le\min(\rho'_B,\sqrt{d_i d_j})$ and likewise for $j,k$. As $d_j\le d_i+\hat r_{ij}$, we get $d_j\le4d_i$ and similarly $d_j\le4d_k$. Thus $v\hat r_{ik}\le4\min(\rho'_B,\sqrt{d_i d_k})$ by the triangle inequality.
+
+Work in one set. Allow diagonal entries $A_{ii}\le0$ and include singletons in the subset inequality. Give each diagonal pair the same scale $H$, an upper bound on the off-diagonal $w_{ij}$. Decreasing $H$ to the largest off-diagonal scale can only increase $\sum_{ij}A_{ij}w_{ij}$. Choose a maximizing pair $i,j$ with $z_j\ge H$. Merge $j$ into $i$, adding rows and columns, and subtract $t$ from the resulting $ii$ entry. Every subset containing the merged label now has the sum for the old expanded subset minus $t$. This preserves all subset inequalities. The new diagonal is therefore non-positive.
+
+The term removed by subtracting $t$ is $tH\le tz_j$. The other change comes from replacing $w_{jk}$ by $w_{ik}$ for $k$ outside the pair. These differ by at most $\ln4$ by the preceding inequality and maximality. If $\lvert A_{kl}\rvert\le K$, the error is at most $m^2 K\ln4$, and the new entries are bounded by $4K+t$. After at most $m-1$ merges the residual sum is non-positive. Summing over the partition and using @lem-unit-majorant proves the bound.
+
+The script `code/check_toda_lean.py` checks the contraction in `lean/toda_lattice/SignedBound.lean`, the wall estimate in `lean/toda_lattice/PairScale.lean` and the resulting inequality `Toda.Cluster.signed_majorant` in `lean/toda_lattice/SignedMajorant.lean`.
+
 ::: {#lem-tightness}
 ## Tightness forces $m$-th neighbours
 **[Theorem]** Let $\mathcal U_m(x)$ be the units of a configuration of points. Then for every unit $B$ other than the whole configuration, and every $k\in B$,

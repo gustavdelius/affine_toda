@@ -21,7 +21,8 @@ Resolvent DirichletMode ModeBounds Cosine FourierGreen FoldModes LowModes TimeTa
 MetricTail GreenLog ContinuumMode Truncation ModeLimit GreenLimit FiniteVolume PositiveTerms WickSeries
 Units Tightness WallModes WallGreen WallImage ModeLower DiagonalMode DiagonalSum DiagonalGreen
 Gradient LowDifference LowerBand OffDiagonal BallExit Profile LocalLower SpreadLower BallOverlap BallGreen UnitError UnitMajorant
-OrderAverage OrderedLink AverageIntegral OrderScores NeighbourGain GainIntegral GainScale NthIntegral NthRadius RadiusRegular NthNeighbour""".split()
+OrderAverage OrderedLink AverageIntegral OrderScores NeighbourGain GainIntegral GainScale NthIntegral NthRadius RadiusRegular NthNeighbour
+Contraction SignedMerge SignedStep SignedBound WallTriangle PairScale ChargeBudget BlockEnergy SignedMajorant""".split()
 ALLOWED = {"propext", "Classical.choice", "Quot.sound"}
 
 
@@ -63,3 +64,4 @@ if __name__ == "__main__":
         audit("AuditWall", "audit-wall.txt")
         audit("AuditUnit", "audit-unit.txt")
         audit("AuditNth", "audit-nth.txt")
+        audit("AuditSigned", "audit-signed.txt")

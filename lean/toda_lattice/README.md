@@ -73,7 +73,16 @@ non-negativity for arbitrary Dirichlet regions.
 [UnitMajorant.lean](UnitMajorant.lean) bounds the Wick interaction for a
 partition with a common radius on each part. It keeps both signs of the
 inner product. The constant uses a common upper bound on charge norms and
-the number of other labels in each part. [Nested.lean](Nested.lean)
+the number of other labels in each part.
+[SignedMajorant.lean](SignedMajorant.lean) replaces the signed pairs by
+one nonnegative number per label, subject to a lower bound on the larger
+of the two numbers for every pair. [SignedBound.lean](SignedBound.lean)
+proves the finite subset inequality by successive contractions.
+[PairScale.lean](PairScale.lean) checks the required logarithmic triangle
+inequality at the walls. [ChargeBudget.lean](ChargeBudget.lean) expresses
+the subset conditions using the total charge of each subset.
+
+[Nested.lean](Nested.lean)
 proves the signed nested-scale integral by recursion over forests, with
 one reciprocal gap per node. [Window.lean](Window.lean) derives convergence
 from G2 (now proved for the square grid) and bounds at two moments, one and one strictly above one.
@@ -100,8 +109,8 @@ the concrete trace-class operator and proof of that equality remain open.
 
 To check all stages, run `lake exe cache get` and then
 `lake env python3 ../../code/check_toda_lean.py` from this directory.
-The script compiles into a temporary directory and compares the nine
-audits with their recorded outputs, including [audit-nth.txt](audit-nth.txt).
+The script compiles into a temporary directory and compares the ten
+audits with their recorded outputs, including [audit-signed.txt](audit-signed.txt).
 
 ## Earlier stages
 
