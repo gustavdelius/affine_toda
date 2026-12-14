@@ -5,3 +5,4 @@
 - II. Proved the small-charge square-mesh limit conditional on G1 and G2. AuditLimit covers 48 new theorems. Both Green estimates remain open in Lean.
 - III. Overlap and signed nested integrals, conditional Vitali and series argument. AuditWindow covers 25 new theorems. Corrected the external prefactor at zero particles.
 - IV. Trace normalization, operator symmetries and vacuum theorem conditional on the spectral trace identity and absolute summability. AuditTransfer covers 24 new theorems.
+- II. Proved G1 and G2 by Fourier modes, specialized finite_volume to Toda charges, and identified the normalized Wick integral. AuditGreen covers 73 new theorems.

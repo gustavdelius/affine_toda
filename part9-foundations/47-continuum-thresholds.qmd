@@ -110,6 +110,44 @@ The evidence for this conjecture is the sine-Gordon case ($a_1^{(1)}$), where it
 
 These follow from domain monotonicity, from the image formula on the half-cylinder (the half-plane Green function $\mathfrak a(u-\bar v)-\mathfrak a(u-v)$, with $\bar v$ the reflection of $v$ in the wall, plus summable periodic images), from comparison with a disc of radius $m$, and from the potential-kernel asymptotics $\mathfrak a(x)=\frac1{2\pi}\ln\lvert x\rvert+O(1)$ [@lawler2010, Thm 4.4.4, rescaled to $-\Delta$]. (G4) is the image bound $G(x,y)=\frac1{4\pi}\ln(1+4d_xd_y/\lvert x-y\rvert^2)$ for the half-plane, and (G5) is the standard asymptotics of Green functions of lattice balls [@lawler2010, Ch. 6].
 
+### Fourier proof of (G1) and (G2)
+
+There is a direct proof for the periodic cylinder. Put $n=L_t/a$, $H=L_x/a$ and write $t,u$ for the integer time coordinates and $i,j\in\{1,\ldots,H-1\}$ for the space coordinates. Let $i_-=\min(i,j)$ and $i_+=\max(i,j)$. For $0\le k<n$ put $s_k=2\sin(\pi k/n)$ and $\eta_k=2\operatorname{arsinh}(s_k/2)$. Then
+$$
+C_a((t,i),(u,j))=\frac1n\sum_{k=0}^{n-1}
+\cos\left(\frac{2\pi k(t-u)}{n}\right)R_k(i,j),
+\qquad
+R_k(i,j)=\frac{\sinh(\eta_k i_-)\sinh(\eta_k(H-i_+))}
+{\sinh\eta_k\,\sinh(\eta_k H)}
+$$
+for $k>0$, with $R_0=i_-(H-i_+)/H$. Indeed, the time Laplacian has eigenvalue $s_k^2$ on this cosine. The difference equation for $R_k$ has diagonal $2+s_k^2=2\cosh\eta_k$ and off-diagonals $-1$. Substitution gives zero away from $j$, a unit source at $j$ and zero values at the walls. Summing the cosines gives $n$ times the time delta. This identifies the inverse in `lean/toda_lattice/FourierGreen.lean`.
+
+Pair the two ends of the frequency range, counting $k=n/2$ only once when $n$ is even. For $1\le k\le n/2$,
+$$
+0\le\frac{R_k(i,j)}n\le\frac{\exp(-\eta_k|i-j|)}{2ns_k}
+\le\frac1{4\pi k}+\frac1n .
+$$
+The first upper bound uses $2\sinh x\,\sinh y\le\sinh(x+y)$ for $x,y\ge0$ and $\sinh\eta_k\ge s_k$. The second follows from $\sin x\ge2x/\pi$ and $\sin x\ge x-x^3/6$ on $[0,\pi/2]$.
+
+Write $r$ for the physical separation. On either half of the frequency range let $S$ be the sum of the normalized cosine terms over any interval starting at $k=l\ge1$. Then
+$$
+|\sin(\pi(t-u)/n)|\,|S|\le\frac1{8l},
+\qquad |i-j|\,|S|\le\frac n l,
+\qquad r\,|S|\le\frac{2L_t}{l}.
+$$
+For the first bound, the entries of $R_k$ decrease with $s_k^2$ by comparison for the Dirichlet problem. Apply summation by parts to the cosine sum and use $s_k\ge4k/n$. For the second, $e^{\eta_k}\ge1+s_k$ gives $|i-j|\exp(-\eta_k|i-j|)\le1/s_k$. The resulting bound $n/(32k^2)$ sums by comparison with $n(1/k-1/(k+1))$. For the third, the shorter time separation is at most $(L_t/2)|\sin(\pi(t-u)/n)|$.
+
+Set $D=2L_t+L_x$. Sum the low modes up to $\lfloor D/\max(r,a)\rfloor$ using the harmonic series. The tail bounds control both remaining sums, and the zero mode costs at most $L_x/L_t$. This proves (G1) with $K=L_x/L_t+4+1/(2\pi)$.
+
+For (G2), let $X,Y$ be the limiting spatial coordinates and $\tau$ the shorter time separation. Write $X_-=\min(X,Y)$ and $X_+=\max(X,Y)$. At fixed $k>0$ both $\eta_k/a$ and $\sinh(\eta_k)/a$ tend to $\omega_k=2\pi k/L_t$. Thus the limit is the Dirichlet Green function in its time Fourier representation,
+$$
+G_\Omega=\frac{X_-(L_x-X_+)}{L_xL_t}
++\frac2{L_t}\sum_{k=1}^\infty\cos(\omega_k\tau)
+\frac{\sinh(\omega_k X_-)\sinh(\omega_k(L_x-X_+))}
+{\omega_k\sinh(\omega_k L_x)}.
+$$
+At distinct limiting points $r$ stays bounded away from zero. The bound on $r\,|S|$ therefore justifies passing from finite sums to the series even for $X=Y$. The Lean proof uses this series to define $G_\Omega$. The script `code/check_toda_lean.py` checks (G1) in `lean/toda_lattice/GreenLog.lean` and (G2) in `lean/toda_lattice/GreenLimit.lean`.
+
 ## The corrections are necessary {#sec-corrections-necessary}
 
 ::: {#prp-necessity}
@@ -232,7 +270,7 @@ Use the two opposite orders of the integrated points. Write $m=N+M$, $n=m+1$, $A
 
 :::
 
-**Formal proof.** `Toda.NN.integral_bound` in `lean/toda_lattice/Integrability.lean` proves @lem-nn-integral, including almost-everywhere finiteness on the periodic cylinder. `code/check_toda_lean.py` checks both lemmas. The same script checks the conditional limit below.
+**Formal proof.** `Toda.NN.integral_bound` in `lean/toda_lattice/Integrability.lean` proves @lem-nn-integral, including almost-everywhere finiteness on the periodic cylinder. `code/check_toda_lean.py` checks both lemmas. The same script checks the finite-volume limit below.
 
 ::: {.proof}
 ## @thm-below-2pi
@@ -243,7 +281,7 @@ Use the two opposite orders of the integrated points. Write $m=N+M$, $n=m+1$, $A
 
 :::
 
-**Scope of the formal proof.** For a sequence of square meshes fitting both sides of the cylinder, `Toda.NN.Grid.square_limit` in `lean/toda_lattice/SmallCoupling.lean` proves convergence of the coefficients, the series and the normalized correlations **assuming (G1) and (G2)**. The script `code/check_toda_lean.py` checks this implication. The two estimates on the lattice Green function remain to be formalized.
+**Scope of the formal proof.** For a sequence of square meshes fitting both sides of the cylinder, `Toda.NN.Grid.finite_volume` in `lean/toda_lattice/FiniteVolume.lean` proves convergence of the coefficients, the series and the normalized correlations, including the proofs of (G1) and (G2). It takes real root vectors of squared norm at most two and uses the centre of the containing cell for each fixed insertion. `Toda.NN.Mesh.vertex_ratio` in `lean/toda_lattice/WickSeries.lean` identifies the ratio with the Wick-ordered Gaussian observable. The script `code/check_toda_lean.py` checks these proofs.
 
 The proof takes half-open cells centred on the sites. Every interior point eventually belongs to a cell, including each fixed insertion. The proof applies @lem-newton directly to the labels. If $d$ is a label's capped continuum separation, then $d\le\delta_i+2a$. For each exterior site $y$ this gives $d\le 6\max(a,\lvert y-s_i\rvert)$ by the formula for $\rho_i$. Thus (G1) gives (-@eq-continuum-majorant) even when labels share a site. The exceptional set of coincident continuum points has measure zero by @lem-nn-integral at exponent $1/2$.
 

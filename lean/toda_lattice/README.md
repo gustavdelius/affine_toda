@@ -1,11 +1,34 @@
 # Finite-volume affine Toda theory
 
-[SmallCoupling.lean](SmallCoupling.lean) ends with
-`Toda.NN.Grid.square_limit`. It proves the finite-volume small-charge
-limit **assuming G1 and G2**. Both are predicates in the statement.
-G1 bounds the inverse Dirichlet lattice Laplacian, including the diagonal.
-G2 identifies the limit along distinct interior points with the supplied
-kernel G. Neither predicate has been proved for the cylinder here.
+Start at [FiniteVolume.lean](FiniteVolume.lean). The theorem
+`Toda.NN.Grid.finite_volume` proves convergence of the finite-volume
+pointwise Wick-ordered Coulomb gas and vertex correlations for β² < 2π,
+on square meshes fitting the two fixed lengths exactly. It allows finite
+families of real charges with root norms squared at most two, non-negative
+activities, and distinct interior insertions with β²‖w‖² < 4π.
+The external sites are the centres of the cells containing the insertions.
+[PositiveTerms.lean](PositiveTerms.lean) includes strict positivity for
+positive activities and a nonempty set of species. [WickSeries.lean](WickSeries.lean)
+identifies the coefficients and normalized ratio with the finite Gaussian
+formulation, retaining coincident-site pairs.
+
+### Lattice Green function
+
+* [Resolvent.lean](Resolvent.lean) to [FourierGreen.lean](FourierGreen.lean)
+  give the one-dimensional Dirichlet inverse and prove the finite cosine
+  expansion for the actual inverse matrix in [Cylinder.lean](Cylinder.lean).
+* [GreenLog.lean](GreenLog.lean) proves G1 including the diagonal, by
+  splitting at the inverse separation. The two large-frequency estimates
+  use Abel summation in time and exponential decay in space.
+* [GreenLimit.lean](GreenLimit.lean) proves G2 for arbitrary converging
+  interior sites with distinct limits. [ModeLimit.lean](ModeLimit.lean)
+  defines the continuum Green kernel by the symmetric Fourier series.
+  No alternative characterization via distributional PDEs is assumed
+  or proved. [Truncation.lean](Truncation.lean) controls the two limits.
+* [SmallCoupling.lean](SmallCoupling.lean) isolates the convergence proof
+  given G1 and G2. The final theorem supplies both from the above results.
+
+### From the pointwise bound to the limit
 
 * [Majorant.lean](Majorant.lean) and [Cells.lean](Cells.lean) use Newton
   with repeated labels. G1 gives the pointwise Wick estimate.
@@ -30,7 +53,7 @@ kernel G. Neither predicate has been proved for the cylinder here.
 non-negativity for arbitrary Dirichlet regions. [Nested.lean](Nested.lean)
 proves the signed nested-scale integral by recursion over forests, with
 one reciprocal gap per node. [Window.lean](Window.lean) derives convergence
-from G2 and bounds at two moments, one and one strictly above one.
+from G2 (now proved for the square grid) and bounds at two moments, one and one strictly above one.
 [ClusterMoment.lean](ClusterMoment.lean) includes the activities and
 the Taylor factorial in both sides of the estimate. A fixed prefactor
 allows for external insertions even at zero particles. The cluster
@@ -54,8 +77,8 @@ the concrete trace-class operator and proof of that equality remain open.
 
 To check all stages, run `lake exe cache get` and then
 `lake env python3 ../../code/check_toda_lean.py` from this directory.
-The script compiles into a temporary directory and compares the five
-audits with their recorded outputs, including [audit-limit.txt](audit-limit.txt).
+The script compiles into a temporary directory and compares the six
+audits with their recorded outputs, including [audit-green.txt](audit-green.txt).
 
 ## Earlier stages
 
