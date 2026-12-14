@@ -264,6 +264,10 @@ For fixed Wick reference circumference and spatial length, `toda_stable` bounds 
 
 `grid_wick` derives the semigroup law, continuity, Krein symmetry and the vacuum from vector convergence along varying times and collective compactness at time one for parity-compatible Wick blocks. The block times must tend to zero through reciprocal integers. See `AuditGrid.lean`.
 
+## Short times
+
+For squared charge lengths below 4π, the interacting and free powers in the fixed-cylinder normalization approach each other in operator norm uniformly as the elapsed time tends to zero. `comparison_time` gives the explicit Schwarz bound and `short_limit` the limit along a refining sequence. See `AuditShort.lean`.
+
 ## Checking the proofs
 
 To check all stages, run `lake exe cache get`, `lake build` and then

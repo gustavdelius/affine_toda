@@ -509,6 +509,27 @@ $$
 $$
 The constant is independent of the mesh and the number of steps. The script `code/check_toda_lean.py` checks `toda_stable` in `lean/toda_lattice/StableSteps.lean` and `radius_bounds` in `lean/toda_lattice/RadiusBounds.lean`. The latter writes the scaled radius as the positive scalar times $\rho(T_a)$.
 
+### Uniform comparison at short times
+
+Keep the fixed-cylinder normalization and put $V_{a,0}=(\operatorname{Tr}K^N)^{-1/N}K$. In the same small-coupling regime, for each $R>1$ there is a finite $C_R\ge0$ such that
+$$
+  \lVert V_a^m-V_{a,0}^m\rVert\le \frac{2}{R}e^{C_R ma}
+  \qquad(m\ge0).
+$$
+Consequently the difference tends to zero in operator norm as $ma\to0$, uniformly along the mesh sequence. Choose $R$ first, then take $ma$ small.
+
+Here is the argument. Write $X$ for the sum of the vertices in one row multiplied by their Wick activities, and $b$ for the sum of those activities. For $z\in\mathbb C$ define
+$$
+  D(z)=e^{zRX/2} V_{a,0} e^{zRX/2}
+$$
+where the outer factors act by multiplication. At each fixed mesh $X$ is bounded. Exponentiation in the algebra of bounded continuous functions and the bounded map to multiplication operators make $D$ entire in operator norm. We have $D(0)=V_{a,0}$ and $D(1/R)=V_a$.
+
+For $|z|\le1$ take the modulus of the two multipliers in the kernel. The resulting positive operator has squared half multiplier $\exp(\operatorname{Re}(zRX))$. To apply the Fourier representation, first remove $e^{Rb}$ so the squared half multiplier is at most one. Its exponent contains the two charge signs with activities multiplied by $Rz/2$ and $R\bar z/2$, and the constant $-Rb$. The Gaussian integral of each resulting vertex, including the momentum difference in the overlap, is positive. The triangle inequality in the absolutely convergent expansion thus bounds the modulus of each overlap by the positive overlap for the split gas with activities multiplied by $R$.
+
+To pass from overlaps to norms, take a unit top eigenvector of the positive operator with the modulus multipliers. If its eigenvalue is $d>0$, the moduli $f$ of its Fourier coordinates satisfy $d f\le K_+ f$ for the dominating overlap kernel $K_+$. The iteration used in the free comparison bounds $d$ by the spectral radius of the split step. Restore the common scalar. Uniform stability for the enlarged split gas now gives $\lVert D(z)^m\rVert\le e^{C_R ma}$ throughout the disc. Apply the Schwarz lemma to $D(z)^m-D(0)^m$, bounded there by $2e^{C_R ma}$, at $z=1/R$.
+
+The script `code/check_toda_lean.py` checks the comparison of complex activities in `lean/toda_lattice/PhaseGas.lean`, operator domination in `lean/toda_lattice/PhaseOrder.lean`, and `comparison_time`, `short_time` and `short_limit` in `lean/toda_lattice/ShortTime.lean`. The estimate compares two powers on the same slice space. It does not identify slice spaces at different meshes.
+
 ### A sufficient condition for a continuum vacuum
 
 The following argument isolates an open analytic step. Assume a nonzero complex Hilbert space $\mathcal H$ and a semigroup $U(t)$ of bounded operators on it, with $U(0)=1$ and $(t,x)\mapsto U(t)x$ continuous for $t\ge0$. For each $\tau=1/(n+1)$, $n\ge0$, suppose we have a sequence of lattice cutoffs indexed by $i$. Write $T_i$ for the Gaussian transfer step, $a_i$ for the spacing and $m_i$ for the positive integer with $m_i a_i=\tau$. Choose a bounded embedding $e_i$ of each slice space into $\mathcal H$, a bounded left inverse $p_i$ and a positive normalization $c_i$. Set

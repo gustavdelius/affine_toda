@@ -35,7 +35,8 @@ TimeReflection Relabel Words ReflectedLimit Pivots GramFactor GramSpace GramSpan
 Translation Operator Dynamics Generator Period VacuumLimit Blocks KreinLimit Thermal SemigroupVacuum CommonVacuum EvolutionVacuum Orbit Hamiltonian Primitive DualGraph KreinGenerator
 AbsKernel SignedGas SignedLimit PositiveTrace NormGas StableSteps RadiusOrder FreeOrder RadiusBounds
 CompactLevels OuterCircle Persist BlockRadius SpectralLimit NormVacuum WickBlocks WickLimit
-GridEvolution GridOrbit GridVacuum Collective GridWick""".split()
+GridEvolution GridOrbit GridVacuum Collective GridWick
+PhaseGas OverlapOrder PhaseOrder TwistGas DiscHalf BoundedMul AnalyticStep DiscStep DiscRescale ShortTime""".split()
 ALLOWED = {"propext", "Classical.choice", "Quot.sound"}
 
 
@@ -90,3 +91,4 @@ if __name__ == "__main__":
         audit("AuditStability", "audit-stability.txt")
         audit("AuditSpectrum", "audit-spectrum.txt")
         audit("AuditGrid", "audit-grid.txt")
+        audit("AuditShort", "audit-short.txt")
