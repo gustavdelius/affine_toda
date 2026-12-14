@@ -22,7 +22,8 @@ MetricTail GreenLog ContinuumMode Truncation ModeLimit GreenLimit FiniteVolume P
 Units Tightness WallModes WallGreen WallImage ModeLower DiagonalMode DiagonalSum DiagonalGreen
 Gradient LowDifference LowerBand OffDiagonal BallExit Profile LocalLower SpreadLower BallOverlap BallGreen UnitError UnitMajorant
 OrderAverage OrderedLink AverageIntegral OrderScores NeighbourGain GainIntegral GainScale NthIntegral NthRadius RadiusRegular NthNeighbour
-Contraction SignedMerge SignedStep SignedBound WallTriangle PairScale ChargeBudget BlockEnergy SignedMajorant""".split()
+Contraction SignedMerge SignedStep SignedBound WallTriangle PairScale ChargeBudget BlockEnergy SignedMajorant
+UnitRadii SiteUnits LinkScore CloseGain ScoreBudget WeightedOrders""".split()
 ALLOWED = {"propext", "Classical.choice", "Quot.sound"}
 
 
@@ -65,3 +66,4 @@ if __name__ == "__main__":
         audit("AuditUnit", "audit-unit.txt")
         audit("AuditNth", "audit-nth.txt")
         audit("AuditSigned", "audit-signed.txt")
+        audit("AuditOrders", "audit-orders.txt")

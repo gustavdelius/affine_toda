@@ -81,6 +81,14 @@ proves the finite subset inequality by successive contractions.
 [PairScale.lean](PairScale.lean) checks the required logarithmic triangle
 inequality at the walls. [ChargeBudget.lean](ChargeBudget.lean) expresses
 the subset conditions using the total charge of each subset.
+[UnitRadii.lean](UnitRadii.lean) and [SiteUnits.lean](SiteUnits.lean)
+construct the lattice units and their smearing radii.
+[ScoreBudget.lean](ScoreBudget.lean) treats the fixed insertions as
+predecessors in every integration order. The pointwise estimate
+`Toda.Cluster.order_majorant` in [WeightedOrders.lean](WeightedOrders.lean)
+controls a normalized power of a single assignment of charges by an
+average of triangular products. The hypotheses on that assignment are
+given in `Admissible`.
 
 [Nested.lean](Nested.lean)
 proves the signed nested-scale integral by recursion over forests, with
@@ -109,8 +117,8 @@ the concrete trace-class operator and proof of that equality remain open.
 
 To check all stages, run `lake exe cache get` and then
 `lake env python3 ../../code/check_toda_lean.py` from this directory.
-The script compiles into a temporary directory and compares the ten
-audits with their recorded outputs, including [audit-signed.txt](audit-signed.txt).
+The script compiles into a temporary directory and compares the eleven
+audits with their recorded outputs, including [audit-orders.txt](audit-orders.txt).
 
 ## Earlier stages
 

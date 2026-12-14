@@ -238,6 +238,39 @@ where every quantity on the right is computed from $x$, $s_{kl}=\min(\rho_B,\ell
 
 Every singular factor in (-@eq-combined-majorant) is now local at scale $\ell$. The $m$-th-neighbour factor is non-trivial only if $m$ other charges lie within $\ell$. A pair factor is non-trivial only if $\hat r_{kl}<s_{kl}\le\ell$. Compared with @lem-multiple-sites, (-@eq-combined-majorant) has three new features: per-charge smearing at the $m$-th-neighbour distance, the exact interaction inside each unit, and wall-aware pair scales.
 
+### Averaging the signed bound over orders
+
+Here is a second route to the integral in @thm-cluster-bound. It uses the signed bound following @lem-unit-majorant. We explain the pointwise part first, including the cost of the fixed charges.
+
+Let $p\ge1$, $n=N+M+1$ and $b_i=p\lvert q_i\rvert^2/(4\pi)$. Choose $m\ge1$, $t,e\ge0$ with $t+Me<2$. Assume that the signed subset bound with coefficient $t$ holds for sets of at most $m$ labels containing at most one fixed charge. Require
+$$
+b_i\le tm/(m+1)\quad\text{for moving labels},\qquad
+b_i\le em\quad\text{for fixed labels}.
+$$
+Use the actual lattice sites. Choose a cap $D_0\le D=2L_t+L_x$ smaller than a third of the separation of the fixed points. Two fixed labels then satisfy $\hat r_{ij}\ge D_0$, since replacing the points by their sites changes a distance by at most $2a$. Use $K_{\rm t}=3$ in the definition of tight sets. The partition and @lem-tightness need only $K_{\rm t}\ge2$. No unit can contain two fixed labels, by tightness with the cap $D_0$.
+
+Put $F=12^m$, $\ell=B/\sqrt n$ with $B>0$, $FB\le D_0$ and $3FB\le1$. Smear a label $i$ in unit $U$ at radius $r_i=\min(\ell,\rho_U)$. Put $A_i=\max(r_i,a)$ and $u_i=\ln_+(\ell/A_i)$. When $u_i>0$, we have $\hat R_U\le6A_i$. By @lem-tightness at least $m$ other labels have $\hat r_{ij}\le F A_i<D_0$.
+
+Choose a uniformly random order of the moving labels, with all fixed labels preceding them. For moving $i$ put
+$$
+h_i=\max_{j\text{ before }i}\ln_+(F\ell/\hat r_{ij}),
+\qquad z_i=h_i-\min(h_i,u_i).
+$$
+Use zero for an empty maximum and put $h_i=z_i=0$ for fixed labels. For an internal pair with $w_{ij}>0$ take $i$ to be the later label. Then $A_i=r_i>\hat r_{ij}$ and $h_i\ge u_i+w_{ij}$, so $z_i\ge w_{ij}$. These $z_i$ satisfy the signed bound.
+
+For moving $i$, $\mathbb E\min(h_i,u_i)\ge mu_i/(m+1)$ by the same counting as in @thm-nn-distances. A fixed neighbour only increases the probability. For fixed $i$ with $u_i>0$, all $m$ nearby labels move and see $i$ in every order, so $mu_i\le\sum_j h_j$. Consequently
+$$
+\sum_i b_i u_i+t\,\mathbb E\sum_i z_i\le(t+Me)\,\mathbb E\sum_i h_i.
+$$
+The remaining term $\sum_i b_i\ln(D/\ell)$ is at most $cn+p\kappa\ln N!$. Indeed $\sum_i b_i\le 2p\kappa N+Mem$, and $n^N\le e^n N!$. This proves
+$$
+W_a^p\le e^{cn}(N!)^{p\kappa}
+\exp\left((t+Me)\,\mathbb E\sum_i h_i\right).
+$$
+For points in the indicated cells, $|x_i-x_j|\le3\hat r_{ij}$. Hence $e^{2h_i}$ is bounded by the maximum of one and the kernels $1/(n|x_i-x_j|^2)$ over preceding labels. Jensen's inequality thus gives an average of triangular products with exponent $(t+Me)/2<1$.
+
+The script `code/check_toda_lean.py` checks the geometry in `lean/toda_lattice/SiteUnits.lean`, the averaging in `lean/toda_lattice/ScoreBudget.lean` and the pointwise estimate `Toda.Cluster.order_majorant` in `lean/toda_lattice/WeightedOrders.lean`.
+
 ::: {#lem-nested-scales}
 ## Nested scales
 **[Theorem]** Let $T$ be a rooted tree whose internal nodes $j$ carry scales $s_j\ge0$ and real exponents $e_j$. Let $h_j$ be the number of internal nodes in the subtree of $j$ and $C_j=\sum_{i\le j}e_i$ the sum of the exponents over that subtree, and suppose $E_j=2h_j-C_j>0$ for every $j$. Let $b>0$ and $\hat s=\max(s,b)$. Then for $t>0$,

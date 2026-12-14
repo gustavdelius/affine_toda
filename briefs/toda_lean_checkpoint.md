@@ -10,3 +10,4 @@
 - III. Proved the off-diagonal lower bound, G5, two-ball estimates and signed unit majorant for arbitrary finite partitions. AuditUnit covers 38 new theorems.
 - III. Proved the full m-th-neighbour integral by averaging triangular integration orders. AuditNth covers 31 new theorems.
 - III. Proved a signed reduction to one nonnegative scale per label under the subset collapse inequalities. AuditSigned covers 32 new theorems.
+- III. Proved the reduction to triangular products including fixed charges and the factorial bound on coarse scales. AuditOrders covers 39 new theorems.
