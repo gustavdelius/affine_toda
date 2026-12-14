@@ -1,0 +1,49 @@
+"""Rebuild the Part IX proofs and check the reported axioms.
+
+Run with 'lake env python3 ../../code/check_toda_lean.py' from lean/toda_lattice,
+or use a Lean 4.35.0 environment with the pinned dependencies on LEAN_PATH.
+"""
+import os
+from pathlib import Path
+import re
+import subprocess
+import tempfile
+
+ROOT = Path(__file__).resolve().parents[1] / "lean" / "toda_lattice"
+MODULES = """Gas Sites Cylinder TodaLattice Exit Newton LatticeNewton Walk
+NewtonBound Chain Orders Tail Kernel Scale Nearest CylinderIntegral
+Integrability MilestoneII""".split()
+ALLOWED = {"propext", "Classical.choice", "Quot.sound"}
+
+
+def check(target, *options):
+    result = subprocess.run(
+        ["lean", "-DwarningAsError=true", *options, target + ".lean"],
+        cwd=ROOT, capture_output=True, text=True, check=False
+    )
+    if result.returncode:
+        print("FAIL", target, result.stdout, result.stderr)
+        raise SystemExit(1)
+    return result.stdout
+
+
+def audit(target, record):
+    actual = check(target)
+    names = re.findall(r"^#print axioms (\S+)", (ROOT / (target + ".lean")).read_text(), re.M)
+    rows = re.findall(r"^'([^']+)' depends on axioms: \[([^\]]*)\]$", actual, re.M)
+    if (not names or [name for name, _ in rows] != names
+            or any(set(deps.split(", ")) - ALLOWED for _, deps in rows)
+            or actual != (ROOT / record).read_text()):
+        print("FAIL", target, actual)
+        raise SystemExit(1)
+    print("PASS", target, len(names), "declarations")
+
+
+if __name__ == "__main__":
+    with tempfile.TemporaryDirectory() as tmp:
+        os.environ["LEAN_PATH"] = os.pathsep.join([tmp, os.environ.get("LEAN_PATH", "")])
+        for module in MODULES:
+            check(module, "-o", str(Path(tmp) / (module + ".olean")))
+            print("PASS", module, flush=True)
+        audit("Audit", "audit.txt")
+        audit("AuditII", "audit-II.txt")

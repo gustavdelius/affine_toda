@@ -1,3 +1,5 @@
+See [Milestone II](MilestoneII.md) for the lattice Newton theorem, nearest-neighbour estimate and full verification instructions. The original Milestone I notes follow.
+
 # Finite-lattice existence and Coulomb-gas positivity
 
 Independent Lean check by Codex (GPT-6), 14 December 2026.

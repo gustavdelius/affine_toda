@@ -167,6 +167,8 @@ $$
 
 :::
 
+**Formal proof.** In `lean/toda_lattice/NewtonBound.lean`, `Toda.Cylinder.newton_bound` also allows coincident sites. Each label at such a site has $\delta_i=0$, so its ball is empty and its charge stays at the site. The exterior maximum includes zero to account for killing. `Walk.lean` obtains the exit law by taking the limit of finite walks.
+
 ::: {#lem-multiple-sites}
 ## Multiply occupied sites
 **[Theorem]** For a configuration $u$ of all $N+M$ charges, group the charges by occupied site. Then
@@ -209,17 +211,28 @@ with $C$ depending only on $\gamma$ and $\Omega$.
 :::
 
 ::: {.proof}
-Induct by adding one integrated point $x$ to a set $X'$ of $n$ points (integrated or fixed). Write $\delta'_k$ for the nearest-neighbour distances within $X'$. Adding $x$ changes $\delta_k$ to $\min(\delta'_k,\lvert x-x_k\rvert)$ and adds the factor $\operatorname{dist}(x,X')^{-\gamma}$.
+Use the two opposite orders of the integrated points. Write $m=N+M$, $n=m+1$, $A=\max(1,d_0^{-2})$ and $k(x,y)=1/(n\lvert x-y\rvert^2)$. Work off the diagonals. Let $b_i$ be the maximum of $A$ and all $k(x_i,v_j)$. Let $u_i$ be the maximum of $b_i$ and all $k(x_i,x_l)$ with $l<i$. Define $w_i$ in the same way with $l>i$.
 
-1. Let $A=\{k:\lvert x-x_k\rvert<\delta'_k\}$. For distinct $k,k'\in A$, $\lvert x_k-x_{k'}\rvert\ge\max(\delta'_k,\delta'_{k'})$ is the strictly longest side of the triangle $(x,x_k,x_{k'})$. So the angle at $x$ exceeds $60^\circ$, and $\lvert A\rvert\le5$.
-2. Let $k_1\in A$ be the point of $A$ closest to $x$. For the other $k\in A$, $\delta'_k\le\lvert x_k-x_{k_1}\rvert\le2\lvert x_k-x\rvert$.
-3. Hence $\prod_{k\in X'}\delta_k^{-\gamma}\le2^{4\gamma}\prod_k\delta_k'^{-\gamma}\Big(1+\sum_k\mathbb 1[\lvert x-x_k\rvert<\delta'_k]\big(\delta'_k/\lvert x-x_k\rvert\big)^\gamma\Big)$.
-4. Multiply by $\operatorname{dist}(x,X')^{-\gamma}$ and integrate over $x$. On $\lvert x-x_k\rvert<\delta'_k/2$ the distance to $X'$ is $\lvert x-x_k\rvert$, which gives $c\,\delta_k'^{2-\gamma}$; this uses $2\gamma<2$. On the annulus $\delta'_k/2\le\lvert x-x_k\rvert<\delta'_k$ the ratio factor is at most $2^\gamma$, and each $x$ lies in at most 5 such annuli by step 1.
-5. $\int_\Omega\operatorname{dist}(x,X')^{-\gamma}dx\le c\,n^{\gamma/2}\lvert\Omega\rvert^{1-\gamma/2}$. To see this, split $\Omega$ into Voronoi cells, replace each cell by the centred disc of equal area (rearrangement), and use concavity.
-6. The discs of radius $\delta'_k/2$ are disjoint and lie in the $d_0/2$-neighbourhood of $\Omega$. So $\sum_k\delta_k'^{2-\gamma}\le n^{\gamma/2}\big(\sum_k\delta_k'^2\big)^{1-\gamma/2}\le c\,n^{\gamma/2}$.
-7. Each step therefore costs at most $C\,n^{\gamma/2}$.
+1. For each moving point, $\delta_i^{-2}\le n\max(u_i,w_i)$ and $\min(u_i,w_i)\ge b_i$.
+2. Let $D_v$ be the maximum of $A$ and $4/\lvert v_j-v_l\rvert^2$ over distinct fixed points. For each $i$ at most one $k(x_i,v_j)$ exceeds $D_v$, by the triangle inequality. For each fixed point its inverse squared nearest distance is at most $nD_v$ times the product of the $k(x_i,v_j)$ exceeding $D_v$. Thus all fixed factors together cost at most $(nD_v)^M\prod_i b_i$.
+3. Multiplication gives
+   $$
+   \prod_{k=1}^m\delta_k^{-\gamma}
+   \le (n^m D_v^M)^{\gamma/2}
+      \Big(\prod_i u_i^\gamma+\prod_i w_i^\gamma\Big),
+   $$
+   since a geometric mean is at most the sum.
+4. Hold the earlier points fixed. For $t>A$, the set $u_i>t$ is covered by at most $n$ discs of radius $(nt)^{-1/2}$, each of area at most $4/(nt)$. Hence for $0<\gamma<1$,
+   $$
+   \int_\Omega u_i^\gamma\,dx_i\le |\Omega| A^\gamma+
+   4\gamma\int_A^\infty t^{\gamma-2}\,dt.
+   $$
+   The right hand side is independent of the fixed and earlier points. Integrate from last to first for $u_i$ and from first to last for $w_i$. At $\gamma=0$ each integral just gives the area.
+5. Finally $n^m\le e^n m!$ by the exponential series. Absorb the factors depending only on $M$ and the fixed points into $c(v)$.
 
 :::
+
+**Formal proof.** `Toda.NN.integral_bound` in `lean/toda_lattice/Integrability.lean` proves @lem-nn-integral, including almost-everywhere finiteness on the periodic cylinder. `code/check_toda_lean.py` checks both lemmas. The lattice Green function estimates and the continuum limit remain separate steps.
 
 ::: {.proof}
 ## @thm-below-2pi

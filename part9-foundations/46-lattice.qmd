@@ -58,7 +58,7 @@ $$
 Z_\Lambda=e^{-a^2\lvert\Lambda\rvert z\sum_jn_j}\sum_{N\ge0}\frac{(a^2z)^N}{N!}\sum_{j_1,\dots,j_N}\Big(\prod_kn_{j_k}\Big)\sum_{u_1,\dots,u_N\in\Lambda}\exp\Big(-\tfrac12\sum_{k,l=1}^Nq_{j_k}\cdot q_{j_l}\,C(u_k,u_l)\Big).
 $$ {#eq-coulomb-gas}
 
-Every term is positive and at most 1, and the series converges absolutely. In particular $Z_\Lambda>0$.
+Each Gaussian factor lies in $(0,1]$. The coefficients are non-negative and the series converges absolutely. In particular $Z_\Lambda>0$.
 
 :::
 
@@ -77,9 +77,11 @@ $$
 \int\prod_ke^{iq_k\cdot\phi_{u_k}}d\mu_0=\exp\Big(-\tfrac12\sum_{k,l}q_k\cdot q_l\,C(u_k,u_l)\Big).
 $$
 
-The exponent is minus a positive-semidefinite quadratic form (the covariance $C\otimes\mathbb 1$ evaluated on the "charge distribution" $\sum_kq_k\delta_{u_k}$), so each term lies in $(0,1]$. Absolute convergence follows by comparison with $\exp(a^2z\lvert\Lambda\rvert\sum n_j)$.
+The exponent is minus a positive-semidefinite quadratic form (the covariance $C\otimes\mathbb 1$ evaluated on the "charge distribution" $\sum_kq_k\delta_{u_k}$), so each Gaussian factor lies in $(0,1]$. Absolute convergence follows by comparison with $\exp(a^2z\lvert\Lambda\rvert\sum n_j)$.
 
 :::
+
+**Formal proof.** The Lean project in `lean/toda_lattice/` proves @thm-bounded-weight and @thm-coulomb-gas for arbitrary real vector charges. `Gas.lean` proves the integrability and Gaussian expansion. `Cylinder.lean` constructs the covariance as the inverse of the Dirichlet lattice Laplacian. `Toda.Cylinder.coulomb_gas_formula` in `TodaLattice.lean` gives (-@eq-coulomb-gas), including the constant term in the potential. `code/check_toda_lean.py` rebuilds the proofs and checks their axiom dependencies.
 
 **Interpretation.** Integrating out the free field turns the imaginary-coupling ATFT into the grand-canonical ensemble of a **multi-component lattice Coulomb gas**. The charges are the affine roots $\beta\vec\alpha_j$, the fugacities $a^2zn_j$ are positive, and the Boltzmann weights are real. The "complex action" is a property of the field representation, not of the statistical model: the natural observables (vertex operators) have positive, real correlation sums.
 
