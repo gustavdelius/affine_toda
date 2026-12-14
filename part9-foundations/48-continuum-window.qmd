@@ -50,7 +50,27 @@ with $C$ depending only on $m$, $\gamma$ and $\Omega$.
 
 :::
 
-For $m=1$ this is @lem-nn-integral. The exponent $\gamma/2$ is the natural one, since typical $m$-th-neighbour distances are of order $N^{-1/2}$. The range of $\gamma$ is the local-integrability range: a collapse of $m+1$ points costs $r^{-(m+1)\gamma}$ against a measure $r^{2m}$. The one-point insertion argument of @lem-nn-integral cannot reach $m\ge2$, because the singular cost belongs to a group of $m+1$ points rather than to a single point. The proof below therefore works with clusters.
+For $m=1$ this is @lem-nn-integral. The exponent $\gamma/2$ is the natural one, since typical $m$-th-neighbour distances are of order $N^{-1/2}$. The range of $\gamma$ is the local-integrability range: a collapse of $m+1$ points costs $r^{-(m+1)\gamma}$ against a measure $r^{2m}$. We give two proofs. The first averages the one-point integration argument over all orders. The second introduces the cluster decomposition used later.
+
+::: {.proof}
+Put $n=N+1$, $b=\min(1,D)$ and $A=\max(1,D)$. Off the diagonals, write
+$$
+u_i=\ln_+\frac{b^2}{n(\delta_i^{(m)})^2},\qquad
+\left(\frac{D}{\delta_i^{(m)}}\right)^2\le A^2 n\,e^{u_i}.
+$$
+When $u_i>0$ there are at least $m$ other labels within $\delta_i^{(m)}$ of $x_i$. Fix any $m$ of them. In a uniformly random order $\sigma$ of all labels, let $f_i(\sigma)$ equal $u_i$ if at least one of the chosen labels precedes $i$, and zero otherwise. Set $f_i=0$ if $u_i=0$. Each of the $m+1$ labels is equally likely to come first. Thus $\mathbb E_\sigma f_i=mu_i/(m+1)$. For $t=\gamma(m+1)/(2m)<1$, Jensen's inequality gives
+$$
+\exp\left(\frac\gamma2\sum_i u_i\right)
+\le\mathbb E_\sigma\prod_i e^{t f_i(\sigma)}
+\le\mathbb E_\sigma\prod_i
+\max\left(1,\max_{j\text{ before }i}\frac1{n\lvert x_i-x_j\rvert^2}\right)^t .
+$$
+The factor for the first label is one. For each order integrate from last to first. The one-point estimate in @lem-nn-integral bounds each integration by a fixed constant since $t<1$. The average costs no further factor. Finally $(N+1)^N\le e^{N+1}N!$ and the empty product integrates to one. This proves the estimate. Only the right-hand side is integrated, so no measurable choice of neighbours is required.
+:::
+
+The script `code/check_toda_lean.py` checks the averaging argument in `lean/toda_lattice/OrderAverage.lean` and `lean/toda_lattice/AverageIntegral.lean`. The theorem `Toda.NN.nth_neighbour_integral` in `lean/toda_lattice/NthNeighbour.lean` proves integrability and the stated bound. It takes any fixed cap $D>0$, allowing $C$ to depend on that cap.
+
+**Cluster proof.**
 
 ::: {.proof}
 Fix $\varepsilon\in(0,1]$, to be chosen at the end, and let $\ell=\varepsilon N^{-1/2}$ and $\alpha=2m-(m+1)\gamma>0$. On the cylinder every step uses the periodic metric, and for small $\varepsilon$ the rescaled circumference below exceeds $2$.

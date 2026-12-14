@@ -20,7 +20,8 @@ Cesaro Peripheral Vacuum Transfer Symmetry Normalization
 Resolvent DirichletMode ModeBounds Cosine FourierGreen FoldModes LowModes TimeTail SpaceTail
 MetricTail GreenLog ContinuumMode Truncation ModeLimit GreenLimit FiniteVolume PositiveTerms WickSeries
 Units Tightness WallModes WallGreen WallImage ModeLower DiagonalMode DiagonalSum DiagonalGreen
-Gradient LowDifference LowerBand OffDiagonal BallExit Profile LocalLower SpreadLower BallOverlap BallGreen UnitError UnitMajorant""".split()
+Gradient LowDifference LowerBand OffDiagonal BallExit Profile LocalLower SpreadLower BallOverlap BallGreen UnitError UnitMajorant
+OrderAverage OrderedLink AverageIntegral OrderScores NeighbourGain GainIntegral GainScale NthIntegral NthRadius RadiusRegular NthNeighbour""".split()
 ALLOWED = {"propext", "Classical.choice", "Quot.sound"}
 
 
@@ -61,3 +62,4 @@ if __name__ == "__main__":
         audit("AuditGreen", "audit-green.txt")
         audit("AuditWall", "audit-wall.txt")
         audit("AuditUnit", "audit-unit.txt")
+        audit("AuditNth", "audit-nth.txt")

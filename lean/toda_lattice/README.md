@@ -57,6 +57,14 @@ formulation, retaining coincident-site pairs.
 
 ## Larger charges
 
+[NthNeighbour.lean](NthNeighbour.lean) proves the m-th neighbour estimate
+for all m ≥ 1 and 0 ≤ γ < 2m/(m+1) with the exponent γ/2 on N!.
+[NthRadius.lean](NthRadius.lean) takes the minimum of the cap and the
+outer radii of all m-element subsets of the other labels. The proof
+averages over all integration orders using [OrderAverage.lean](OrderAverage.lean)
+and [AverageIntegral.lean](AverageIntegral.lean). It uses no spanning-tree
+enumeration.
+
 [Units.lean](Units.lean) constructs the partition into maximal tight sets.
 [Tightness.lean](Tightness.lean) proves the m-th neighbour bound for a
 capped pseudometric, allowing repeated sites and fewer than m neighbours.
@@ -92,8 +100,8 @@ the concrete trace-class operator and proof of that equality remain open.
 
 To check all stages, run `lake exe cache get` and then
 `lake env python3 ../../code/check_toda_lean.py` from this directory.
-The script compiles into a temporary directory and compares the eight
-audits with their recorded outputs, including [audit-unit.txt](audit-unit.txt).
+The script compiles into a temporary directory and compares the nine
+audits with their recorded outputs, including [audit-nth.txt](audit-nth.txt).
 
 ## Earlier stages
 
