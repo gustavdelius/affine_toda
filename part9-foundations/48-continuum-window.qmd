@@ -34,7 +34,7 @@ Below $\beta^2_{\rm UV}$ neither failure reflects the true weights. Both arise b
 - **(S1)** There are $C<\infty$ and $\theta<1$ such that, uniformly in $a$, $\sum_{j\in J^N}\prod_kn_{j_k}\int W_a(u(x))\,dx\le C^N N!^{\theta}$.
 - **(S2)** For each $N$, the functions $x\mapsto W_a(u(x))$ are uniformly integrable on $\Omega^N$ as $a\to0$.
 
-The same statements are made with external charges satisfying (-@eq-external-charge-condition). Given (S), the proof of @thm-below-2pi goes through with Vitali's theorem in place of dominated convergence, and proves @prp-continuum-limit in the window.
+With external charges satisfying (-@eq-external-charge-condition), allow a prefactor $C_0$ in (S1), independent of $a$ and $N$. At $N=0$ there are still interactions between the external charges. Given (S), the proof of @thm-below-2pi goes through with Vitali's theorem in place of dominated convergence, and proves @prp-continuum-limit in the window.
 
 **Status of (S).** Both statements hold throughout the window (@thm-cluster-bound), and so does @prp-continuum-limit (@thm-window). The proof has two ingredients. The first is a bound on products of nearest-neighbour distances of points in $\Omega$, @thm-nn-distances. The second is to smear adaptively chosen clusters of charges, called units, with a common radius. This keeps each unit's internal interactions exact, repulsion as well as attraction, and charges self-energy only at the scale that separates the unit from everything else. Capping the smearing radius at the typical interparticle distance $N^{-1/2}$ makes every singular factor local at that scale. The cluster bound in the proof of @thm-nn-distances then applies, with signed exponents.
 
@@ -137,7 +137,9 @@ $$ {#eq-overlap-identity}
 
 :::
 
-When the balls are disjoint, every $\Delta_{kl}$ vanishes and (-@eq-overlap-identity) reduces to @lem-newton. When balls overlap, the overlapping pairs keep their exact short-distance interaction.
+`Toda.Newton.overlap_eq` and `Toda.Newton.overlap_identity` in `lean/toda_lattice/Overlap.lean` prove both identities for arbitrary finite regions. The last term in (-@eq-overlap-identity) is written as half the sum over ordered pairs. `code/check_toda_lean.py` checks these proofs.
+
+When each ball and its exit sites avoid every other ball, every $\Delta_{kl}$ vanishes and (-@eq-overlap-identity) reduces to @lem-newton. When balls overlap, the overlapping pairs keep their exact short-distance interaction.
 
 ::: {#lem-unit-majorant}
 ## Unit majorant
@@ -208,14 +210,20 @@ Induct from the leaves up. If the bound holds for the children of $j$, the integ
 
 :::
 
+**A sharper constant.** The factor $2$ in each numerator can be omitted. Put $d=2h_j$, $C=C_j$ and $z=\min(d-C,d)$. For $0<s\le t$,
+$$
+s^{d-1}\hat s^{-C}\le s^{z-1}t^{d-z}\hat t^{-C}.
+$$
+For $C\ge0$ this follows from $s/\hat s\le t/\hat t$. For $C<0$ use $\hat s\le\hat t$. Integration gives $t^d\hat t^{-C}/z$. The induction with this constant is formalized as `Toda.Scales.Forest.nested_bound` in `lean/toda_lattice/Nested.lean` and checked by `code/check_toda_lean.py`.
+
 For $b\to0$ and $C_j\ge0$ this recovers the formula of Step 3.4 in the proof of @thm-nn-distances, up to the factors 2. The exponents may be negative, which is what signed pair interactions require. The bound was also checked numerically, on four tree shapes with up to four internal nodes, 177 random choices of signed exponents and four choices of $b$ and $t$: in all 708 cases the left side is at most a quarter of the right (`code/nested_check.py`).
 
 ::: {#thm-cluster-bound}
 ## Cluster bound with unit factors
-**[Theorem]** Let $0<\beta^2<\beta^2_{\rm UV}(\hat g)$ and use pointwise Wick ordering. Let external charges $\beta\vec w_m$ sit at fixed distinct interior points $v_m$ and satisfy (-@eq-external-charge-condition). Then there are $p_0>1$ and $C<\infty$ such that, for $1\le p<p_0$, all $N$ and all $a$,
+**[Theorem]** Let $0<\beta^2<\beta^2_{\rm UV}(\hat g)$ and use pointwise Wick ordering. Let external charges $\beta\vec w_m$ sit at fixed distinct interior points $v_m$ and satisfy (-@eq-external-charge-condition). Then there are $p_0>1$ and finite constants $C_0,C$ such that, for $1\le p<p_0$, all $N$ and all $a$,
 
 $$
-\sum_{j\in J^N}\prod_kn_{j_k}\int_{\Omega^N}W_a(u(x))^p\,dx\ \le\ C^N\,N!^{\,p\kappa}.
+\sum_{j\in J^N}\prod_kn_{j_k}\int_{\Omega^N}W_a(u(x))^p\,dx\ \le\ C_0 C^N\,N!^{\,p\kappa}.
 $$ {#eq-cluster-bound}
 
 :::
@@ -231,7 +239,9 @@ $$
 
 the minimum running over the finitely many multisets $S$ of at most $m$ charges, at most one of them external. The constants below depend on $m$, $p$, $\eta$, $K_{\rm t}$, $\beta$, $\Omega$ and the external charges, never on $a$ or $N$.
 
-**Step 1: localization.** Take $\ell=\min(\varepsilon N^{-1/2},\ell_0)$, with $\ell_0\le d_0$ so small that $d_v/\ell_0\ge m$ and $(2-p\bar\gamma)d_v/\ell_0>4p\gamma_{\rm ext}+2$, and raise (-@eq-combined-majorant) to the power $p$. Since $\sum_k\gamma_k\le\bar\gamma N+\gamma_{\rm ext}$ and $N^N\le e^NN!$, the factor $(D/\ell)^{p\sum\gamma_k}$ is at most $C^NN!^{p\kappa}$. The sum over species contributes $(\sum_jn_j)^N$. It remains to show $\int_{\Omega^N}F^p\,dx\le C^N\lvert\Omega\rvert^N$, where $F$ is the product of the $m$-th-neighbour and pair factors in (-@eq-combined-majorant).
+**The external term.** For $N=0$ the fixed points are distinct. By (G2) each interaction converges, so the weight is bounded uniformly over all sufficiently fine meshes. There are only finitely many coarser admissible meshes. A fixed $C_0$ therefore suffices for $1\le p<p_0$. It can be taken to be one without external charges. For two opposite external charges $q,-q$ with $q\ne0$ and positive covariance $c$, the weight to the power $p$ is $\exp(p\lvert q\rvert^2c)>1$, whereas $C^0=1$. See `Toda.external_only` in `lean/toda_lattice/Moments.lean` and `code/check_toda_lean.py`.
+
+**Step 1: localization.** Let $N\ge1$. Take $\ell=\min(\varepsilon N^{-1/2},\ell_0)$, with $\ell_0\le d_0$ so small that $d_v/\ell_0\ge m$ and $(2-p\bar\gamma)d_v/\ell_0>4p\gamma_{\rm ext}+2$, and raise (-@eq-combined-majorant) to the power $p$. Since $\sum_k\gamma_k\le\bar\gamma N+\gamma_{\rm ext}$ and $N^N\le e^NN!$, the factor $(D/\ell)^{p\sum\gamma_k}$ is at most $C^NN!^{p\kappa}$. The sum over species contributes $(\sum_jn_j)^N$. It remains to show $\int_{\Omega^N}F^p\,dx\le C^N\lvert\Omega\rvert^N$, where $F$ is the product of the $m$-th-neighbour and pair factors in (-@eq-combined-majorant).
 
 **Step 2: factorization over clusters.** Join two points when their distance is at most $\ell$, and call the connected components *clusters*. Every non-trivial factor of $F$ involves points of a single cluster: its $m$ nearest neighbours, or both members of a pair, lie within $\ell$ of each other. The units inside a cluster $Q$ are determined by $Q$ alone, with one exception, as follows.
 
@@ -302,11 +312,13 @@ The signed exponents are essential. For example, in $a_4^{(1)}$ a unit $\{\vec\a
 :::
 
 ::: {.proof}
-Here $a$ runs over values with $L_t/a$ and $L_x/a$ integers, and $W_a(u(x))$ is set to $0$ outside the cells. By @thm-cluster-bound with $p=1$, the $N$-th term of $\Xi_a(w,v)$ is at most $C^NN!^{\kappa}/N!$, uniformly in $a$, and this is summable because $\kappa<1$. For each $N$, @thm-cluster-bound with some $p>1$ makes $x\mapsto W_a(u(x))$ uniformly integrable as $a\to0$. For almost every $x$, $W_a(u(x))\to W(x)$ by (G2). Vitali's theorem gives convergence of each term, and Tannery's theorem gives convergence of the series. The limiting terms are positive and finite, and $\lim\Xi_a\ge1$, so the normalized correlation functions converge.
+Here $a$ runs over values with $L_t/a$ and $L_x/a$ integers, and $W_a(u(x))$ is set to $0$ outside the cells. By @thm-cluster-bound with $p=1$, the $N$-th term of $\Xi_a(w,v)$ is at most $C_0 C^NN!^{\kappa}/N!$, uniformly in $a$, and this is summable because $\kappa<1$. For each $N$, @thm-cluster-bound with some $p>1$ makes $x\mapsto W_a(u(x))$ uniformly integrable as $a\to0$. For almost every $x$, $W_a(u(x))\to W(x)$ by (G2). Vitali's theorem gives convergence of each term, and Tannery's theorem gives convergence of the series. The limiting terms are positive and finite, and $\lim\Xi_a\ge1$, so the normalized correlation functions converge.
 
 :::
 
 @thm-window includes the boundary layer that @sec-collapse-thresholds left open: clusters collapsing near a Dirichlet wall are covered by the wall-aware pair scales. Together with @prp-uv-divergence, it shows that pointwise Wick ordering suffices exactly below the first collapse threshold.
+
+**Scope of the formal proof.** `Toda.NN.window` and `Toda.NN.window_ratio` in `lean/toda_lattice/Window.lean` derive convergence on the cylinder from (G2) and (-@eq-cluster-bound) at $p=1$ and one $p>1$. The charges and cell convention are as in the proof below $2\pi$. The Lean statements allow arbitrary charge sizes subject to the two moment bounds. They include the fugacity and $1/N!$ on both sides of each bound. The script `code/check_toda_lean.py` checks this implication. The derivation of the cluster bounds in @thm-cluster-bound remains to be formalized.
 
 *Checks.* The proof of @thm-cluster-bound reuses the combinatorics of @thm-nn-distances, which was checked by enumeration (`code/review614/step3_combinatorics.py`). An adversarial AI review of this section found two gaps in a first version, both now repaired: the upper bound of step 4 of @lem-unit-majorant, and clusters joining several external points. It then tested the argument numerically. @lem-nested-scales held on 13,326 random trees, with up to six internal nodes, signed exponents in $[-6,4]$ and cutoffs down to $10^{-6}$, with the left side at most half the right (`code/review614/lemma613.py`). The bookkeeping of Step 3 was tested on about 25,000 random multi-scale clusters next to a wall, for $a_4^{(1)}$, $c_2^{(1)}$ and $g_2^{(1)}$ inside the window, with and without an external charge, with tight sets found by brute force. Facts (a)–(c), the down-closedness of active sets, and $E_j>0$ held in every sample, and the ratio of the true product of factors to the majorant did not grow with the separation of scales (`code/review614/bookkeeping.py`). The second term of $\Delta_{kl}$ in @lem-unit-majorant was checked to stay bounded with exact lattice Green functions (`code/review614/lattice_delta.py`). The second AI-assisted pass also rechecked the three cases (i)–(iii) of the cumulative exponents. Like @thm-nn-distances, the argument has so far been reviewed only by AI-assisted checks, and a human referee's reading would be valuable.
 

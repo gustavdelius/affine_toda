@@ -24,9 +24,23 @@ kernel G. Neither predicate has been proved for the cylinder here.
   cells for a sequence of meshes fitting both fixed periods exactly.
   Fixed insertions use the site of their containing cell.
 
+## Larger charges
+
+[Overlap.lean](Overlap.lean) proves the exact overlap identity and
+non-negativity for arbitrary Dirichlet regions. [Nested.lean](Nested.lean)
+proves the signed nested-scale integral by recursion over forests, with
+one reciprocal gap per node. [Window.lean](Window.lean) derives convergence
+from G2 and bounds at two moments, one and one strictly above one.
+[ClusterMoment.lean](ClusterMoment.lean) includes the activities and
+the Taylor factorial in both sides of the estimate. A fixed prefactor
+allows for external insertions even at zero particles. The cluster
+estimates themselves remain unproved here.
+
+## Checking the proofs
+
 To check all stages, run `lake exe cache get` and then
 `lake env python3 ../../code/check_toda_lean.py` from this directory.
-The script compiles into a temporary directory and compares the three
+The script compiles into a temporary directory and compares the four
 audits with their recorded outputs, including [audit-limit.txt](audit-limit.txt).
 
 ## Earlier stages

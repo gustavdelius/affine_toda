@@ -3,3 +3,4 @@
 - I. Lattice existence and positivity, 54 audited theorems in lean/toda_lattice at 556a3be5.
 - II. Lattice Newton theorem and nearest-neighbour integral, 68 further audited theorems. Synced both chapters.
 - II. Proved the small-charge square-mesh limit conditional on G1 and G2. AuditLimit covers 48 new theorems. Both Green estimates remain open in Lean.
+- III. Overlap and signed nested integrals, conditional Vitali and series argument. AuditWindow covers 25 new theorems. Corrected the external prefactor at zero particles.

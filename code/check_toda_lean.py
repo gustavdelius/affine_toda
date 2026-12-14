@@ -14,7 +14,8 @@ MODULES = """Gas Sites Cylinder TodaLattice Exit Newton LatticeNewton Walk
 NewtonBound Chain Orders Tail Kernel Scale Nearest CylinderIntegral
 Integrability MilestoneII
 Majorant Cells CellIntegral Series Convergence Distinct Species
-Mesh MeshBound Continuum Correlations Bins Grid SmallCoupling""".split()
+Mesh MeshBound Continuum Correlations Bins Grid SmallCoupling
+Vitali Moments ClusterMoment Window Overlap ScaleIntegral Nested""".split()
 ALLOWED = {"propext", "Classical.choice", "Quot.sound"}
 
 
@@ -50,3 +51,4 @@ if __name__ == "__main__":
         audit("Audit", "audit.txt")
         audit("AuditII", "audit-II.txt")
         audit("AuditLimit", "audit-limit.txt")
+        audit("AuditWindow", "audit-window.txt")
