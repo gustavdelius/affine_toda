@@ -1,6 +1,25 @@
 # Finite-volume affine Toda theory
 
-Start at [FiniteVolume.lean](FiniteVolume.lean). The theorem
+Start at [TodaWindow.lean](TodaWindow.lean). The theorem
+`Toda.Cluster.toda_window` proves convergence of the normalized
+Wick-ordered Gaussian integral, positivity of the continuum coefficients
+and convergence of the series throughout the strict collapse window.
+It assumes positive activities, root norms squared at most two,
+0 < β² < 4π and the strict inequalities `NoCollapse` on finite multisets
+of roots with at most one fixed insertion. It does not assume a cluster
+estimate. The classification of thresholds by affine root system is
+outside this statement.
+
+[WideWindow.lean](WideWindow.lean) gives the general finite-volume limit
+for arbitrary finite charge families including zero activities, the
+convergence of each coefficient and integrability. The cylinder has
+fixed positive lengths. The lattice sequence consists of square grids
+fitting both lengths exactly. Insertions are at the centres of the
+cells containing fixed, distinct interior points.
+
+## The smaller window
+
+The theorem in [FiniteVolume.lean](FiniteVolume.lean)
 `Toda.NN.Grid.finite_volume` proves convergence of the finite-volume
 pointwise Wick-ordered Coulomb gas and vertex correlations for β² < 2π,
 on square meshes fitting the two fixed lengths exactly. It allows finite
@@ -96,8 +115,14 @@ one reciprocal gap per node. [Window.lean](Window.lean) derives convergence
 from G2 (now proved for the square grid) and bounds at two moments, one and one strictly above one.
 [ClusterMoment.lean](ClusterMoment.lean) includes the activities and
 the Taylor factorial in both sides of the estimate. A fixed prefactor
-allows for external insertions even at zero particles. The cluster
-estimates themselves remain unproved here.
+allows for external insertions even at zero particles. [OrderedMoment.lean](OrderedMoment.lean)
+integrates the triangular products. [UniformCluster.lean](UniformCluster.lean)
+sums over assignments of species and proves the cluster estimate on
+meshes covering the insertions. [CollapseGap.lean](CollapseGap.lean) and
+[FiniteGap.lean](FiniteGap.lean) obtain a common strict bound on the
+charge deficit from the individual inequalities. [WideWindow.lean](WideWindow.lean)
+chooses the parameters and applies the convergence and ratio theorems
+to the eventual tail of the sequence.
 
 ## Transfer operator
 
@@ -117,8 +142,8 @@ the concrete trace-class operator and proof of that equality remain open.
 
 To check all stages, run `lake exe cache get` and then
 `lake env python3 ../../code/check_toda_lean.py` from this directory.
-The script compiles into a temporary directory and compares the eleven
-audits with their recorded outputs, including [audit-orders.txt](audit-orders.txt).
+The script compiles into a temporary directory and compares the twelve
+audits with their recorded outputs, including [audit-collapse.txt](audit-collapse.txt).
 
 ## Earlier stages
 
