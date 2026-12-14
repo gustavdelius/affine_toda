@@ -232,7 +232,7 @@ Use the two opposite orders of the integrated points. Write $m=N+M$, $n=m+1$, $A
 
 :::
 
-**Formal proof.** `Toda.NN.integral_bound` in `lean/toda_lattice/Integrability.lean` proves @lem-nn-integral, including almost-everywhere finiteness on the periodic cylinder. `code/check_toda_lean.py` checks both lemmas. The lattice Green function estimates and the continuum limit remain separate steps.
+**Formal proof.** `Toda.NN.integral_bound` in `lean/toda_lattice/Integrability.lean` proves @lem-nn-integral, including almost-everywhere finiteness on the periodic cylinder. `code/check_toda_lean.py` checks both lemmas. The same script checks the conditional limit below.
 
 ::: {.proof}
 ## @thm-below-2pi
@@ -242,6 +242,10 @@ Use the two opposite orders of the integrated points. Write $m=N+M$, $n=m+1$, $A
 4. The limiting terms are positive and finite, and $\lim\Xi_a\ge1$, so the normalized correlation functions converge.
 
 :::
+
+**Scope of the formal proof.** For a sequence of square meshes fitting both sides of the cylinder, `Toda.NN.Grid.square_limit` in `lean/toda_lattice/SmallCoupling.lean` proves convergence of the coefficients, the series and the normalized correlations **assuming (G1) and (G2)**. The script `code/check_toda_lean.py` checks this implication. The two estimates on the lattice Green function remain to be formalized.
+
+The proof takes half-open cells centred on the sites. Every interior point eventually belongs to a cell, including each fixed insertion. The proof applies @lem-newton directly to the labels. If $d$ is a label's capped continuum separation, then $d\le\delta_i+2a$. For each exterior site $y$ this gives $d\le 6\max(a,\lvert y-s_i\rvert)$ by the formula for $\rho_i$. Thus (G1) gives (-@eq-continuum-majorant) even when labels share a site. The exceptional set of coincident continuum points has measure zero by @lem-nn-integral at exponent $1/2$.
 
 ## The threshold is sharp {#sec-threshold-sharp}
 

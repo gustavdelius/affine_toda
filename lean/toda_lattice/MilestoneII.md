@@ -90,6 +90,5 @@ lean -DwarningAsError=true AuditII.lean
 
 The two audit files cover the 54 Milestone I theorems and 68 new theorems.
 See [Milestone I output](audit.txt) and [Milestone II output](audit-II.txt).
-These results do not establish the continuum limit. That would also
-require uniform lattice Green-function estimates, the multiple-occupancy
-bound, the cell comparison and the convergence argument.
+The [subsequent proof](README.md) handles multiple occupancy, the cell comparison
+and convergence under the Green function estimates (G1) and (G2).

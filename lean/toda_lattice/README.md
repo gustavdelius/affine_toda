@@ -1,3 +1,36 @@
+# Finite-volume affine Toda theory
+
+[SmallCoupling.lean](SmallCoupling.lean) ends with
+`Toda.NN.Grid.square_limit`. It proves the finite-volume small-charge
+limit **assuming G1 and G2**. Both are predicates in the statement.
+G1 bounds the inverse Dirichlet lattice Laplacian, including the diagonal.
+G2 identifies the limit along distinct interior points with the supplied
+kernel G. Neither predicate has been proved for the cylinder here.
+
+* [Majorant.lean](Majorant.lean) and [Cells.lean](Cells.lean) use Newton
+  with repeated labels. G1 gives the pointwise Wick estimate.
+  [CellIntegral.lean](CellIntegral.lean) puts it in the exact form used
+  by the nearest-neighbour integral. [Distinct.lean](Distinct.lean)
+  excludes the diagonals using that integral at exponent one half.
+* [Series.lean](Series.lean) proves summability with the shifted factorial.
+  [Convergence.lean](Convergence.lean) proves dominated convergence and
+  Tannery's theorem for densities with this majorant.
+* [Species.lean](Species.lean) uses activities z times the multiplicities
+  and arbitrary real vector charges. [Mesh.lean](Mesh.lean) identifies
+  each coefficient with the exact lattice sum and [MeshBound.lean](MeshBound.lean)
+  controls all species at once. [Continuum.lean](Continuum.lean) and
+  [Correlations.lean](Correlations.lean) prove convergence and normalization.
+* [Bins.lean](Bins.lean) and [Grid.lean](Grid.lean) construct the square
+  cells for a sequence of meshes fitting both fixed periods exactly.
+  Fixed insertions use the site of their containing cell.
+
+To check all stages, run `lake exe cache get` and then
+`lake env python3 ../../code/check_toda_lean.py` from this directory.
+The script compiles into a temporary directory and compares the three
+audits with their recorded outputs, including [audit-limit.txt](audit-limit.txt).
+
+## Earlier stages
+
 See [Milestone II](MilestoneII.md) for the lattice Newton theorem, nearest-neighbour estimate and full verification instructions. The original Milestone I notes follow.
 
 # Finite-lattice existence and Coulomb-gas positivity

@@ -12,7 +12,9 @@ import tempfile
 ROOT = Path(__file__).resolve().parents[1] / "lean" / "toda_lattice"
 MODULES = """Gas Sites Cylinder TodaLattice Exit Newton LatticeNewton Walk
 NewtonBound Chain Orders Tail Kernel Scale Nearest CylinderIntegral
-Integrability MilestoneII""".split()
+Integrability MilestoneII
+Majorant Cells CellIntegral Series Convergence Distinct Species
+Mesh MeshBound Continuum Correlations Bins Grid SmallCoupling""".split()
 ALLOWED = {"propext", "Classical.choice", "Quot.sound"}
 
 
@@ -47,3 +49,4 @@ if __name__ == "__main__":
             print("PASS", module, flush=True)
         audit("Audit", "audit.txt")
         audit("AuditII", "audit-II.txt")
+        audit("AuditLimit", "audit-limit.txt")
