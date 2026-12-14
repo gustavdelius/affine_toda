@@ -483,6 +483,32 @@ $$
 $$
 Here $\Xi_a$ and $\Xi$ are the gas sums without insertions. The diagonal Green function is independent of lattice time by the Fourier expansion. Hence Wick ordering gives the same multiplier on each slice. The cyclic trace identity and cancellation of the scalar in the interaction give the equality. The limit follows from the finite-volume theorem and $\Xi\ge1$. The proof is `thermal_limit` in `lean/toda_lattice/Thermal.lean`. This is a relative free energy at fixed circumference. Extracting a ground energy needs additional control.
 
+### Uniform stability at small coupling
+
+Fix the reference circumference $L_t$ and the spatial length $L$. Keep the Wick factors for this cylinder even when taking a different number of time steps. Write $N=N_t$, $K=T_{a,0}$ and
+$$
+  V_a=\left(\frac{e^{B_a}}{\operatorname{Tr}K^N}\right)^{1/N} T_a .
+$$
+Split the activity of each charge equally between that charge and its negative. Denote the resulting gas sum by $\Xi_a^{\pm}$. We have
+$$
+  \frac{\rho(K)^N}{\operatorname{Tr}K^N}
+  \le \rho(V_a)^N \le \lVert V_a\rVert^N \le \Xi_a^{\pm}.
+$$
+
+For the upper bound let $A$ be the transfer step of the split gas before rescaling. Its half multiplier is the modulus of the original one, since the two Wick factors agree and the two vertices are conjugate. The total activity is unchanged. Taking absolute values in the integral for a matrix element bounds it by the corresponding matrix element of $A$ between the moduli of the two vectors. Hence $\lVert T_a\rVert\le\lVert A\rVert$. The Gaussian Fourier representation of $A$ integrates positive rank-one operators. Thus $A$ is positive and self-adjoint. Include a unit top eigenvector in an orthonormal basis. Its contribution to $\operatorname{Tr} A^N$ is $\lVert A\rVert^N$ and all the others are nonnegative. Apply the cyclic trace identity to the split gas.
+
+For the lower bound write $b=B_a/N$. In the Fourier representation write $T_a=\int |u_p\rangle\langle v_p|\,d\mu(p)$ and use superscript $0$ for the free vectors. The zero-particle term gives
+$$
+  \langle v_p,u_q\rangle\ge e^{-b}\langle v^0_p,u^0_q\rangle>0 .
+$$
+Take a free eigenvector $x$ of eigenvalue $\rho(K)$ and put $f(p)=|\langle v^0_p,x\rangle|$. Then $f$ is nonzero somewhere. For $y=\int f(q)u_q\,d\mu(q)$ the triangle inequality in the free eigenvector equation gives $\langle v_p,y\rangle\ge d f(p)$ with $d=e^{-b}\rho(K)$. Iterating the positive overlap kernel gives $\langle v_p,T_a^k y\rangle\ge d^{k+1} f(p)$. Take $k$th roots at a point where $f(p)>0$ and use the spectral radius formula. This gives $\rho(T_a)\ge d$. The factor $e^{-Nb}$ cancels in the normalization.
+
+If $\beta^2<2\pi$ and $\lVert\alpha_j\rVert^2\le2$, all charges of the split gas have squared norm below $4\pi$. Hence $\Xi_a^{\pm}$ converges along any refining sequence of square meshes. Choose $C\ge0$ with $\Xi_a^{\pm}\le e^{C L_t}$ along the sequence. Since $Na=L_t$ we obtain
+$$
+  \lVert V_a^m\rVert\le e^{Cma}\qquad(m\ge0).
+$$
+The constant is independent of the mesh and the number of steps. The script `code/check_toda_lean.py` checks `toda_stable` in `lean/toda_lattice/StableSteps.lean` and `radius_bounds` in `lean/toda_lattice/RadiusBounds.lean`. The latter writes the scaled radius as the positive scalar times $\rho(T_a)$.
+
 ### A sufficient condition for a continuum vacuum
 
 The following argument isolates an open analytic step. Assume a nonzero complex Hilbert space $\mathcal H$ and a semigroup $U(t)$ of bounded operators on it, with $U(0)=1$ and $(t,x)\mapsto U(t)x$ continuous for $t\ge0$. For each $\tau=1/(n+1)$, $n\ge0$, suppose we have a sequence of lattice cutoffs indexed by $i$. Write $T_i$ for the Gaussian transfer step, $a_i$ for the spacing and $m_i$ for the positive integer with $m_i a_i=\tau$. Choose a bounded embedding $e_i$ of each slice space into $\mathcal H$, a bounded left inverse $p_i$ and a positive normalization $c_i$. Set
@@ -508,7 +534,7 @@ Here is why these conditions suffice.
 
 4. Compatibility passes the lattice symmetry to $U(\tau)$, then to its powers and by continuity to all $U(t)$. Differentiation gives $[Ax,y]=[x,Ay]$ on the domain. For the converse, put $I_t x=\int_0^t U(s)x\,ds$. The semigroup law gives $AI_t x=x-U(t)x$. If $[Aw,y]=[w,z]$ for all $w$ in the domain, testing on $I_t x$ gives $U(t)y=y-I_t z$. Differentiating at zero gives $Ay=z$. This characterizes the graph by closed linear equations and proves Krein self-adjointness. Taking $y=0$ also proves density of the domain.
 
-The script `code/check_toda_lean.py` checks the implications in `lean/toda_lattice/Blocks.lean`, `lean/toda_lattice/Hamiltonian.lean` and `lean/toda_lattice/KreinGenerator.lean`. The outstanding problem is to construct such an evolution for the Wick-ordered Toda cutoffs with a prescribed energy normalization, prove the estimates and identify its correlations with the continuum limits. The fixed-cylinder calculation supplies none of these operator bounds.
+The script `code/check_toda_lean.py` checks the implications in `lean/toda_lattice/Blocks.lean`, `lean/toda_lattice/Hamiltonian.lean` and `lean/toda_lattice/KreinGenerator.lean`. The outstanding problem is to construct such an evolution for the Wick-ordered Toda cutoffs with a prescribed energy normalization, prove the estimates and identify its correlations with the continuum limits. The stability estimate controls bounded time intervals. The relative power bound above concerns arbitrarily long times.
 
 ## Exercises {#sec-continuum-window-exercises}
 

@@ -32,7 +32,8 @@ NuclearTrace DiagonalTrace OpenChain TraceCycle PeriodicTrace CyclicTrace
 LongWord RootThreshold AffineData ShellPack ShellMetric ShellGreen ShellWeight ShellCount ShellXi CollapseWord Divergence
 Reflection Twist BoundaryForm
 TimeReflection Relabel Words ReflectedLimit Pivots GramFactor GramSpace GramSpan Reconstruction
-Translation Operator Dynamics Generator Period VacuumLimit Blocks KreinLimit Thermal SemigroupVacuum CommonVacuum EvolutionVacuum Orbit Hamiltonian Primitive DualGraph KreinGenerator""".split()
+Translation Operator Dynamics Generator Period VacuumLimit Blocks KreinLimit Thermal SemigroupVacuum CommonVacuum EvolutionVacuum Orbit Hamiltonian Primitive DualGraph KreinGenerator
+AbsKernel SignedGas SignedLimit PositiveTrace NormGas StableSteps RadiusOrder FreeOrder RadiusBounds""".split()
 ALLOWED = {"propext", "Classical.choice", "Quot.sound"}
 
 
@@ -84,3 +85,4 @@ if __name__ == "__main__":
         audit("AuditReflection", "audit-reflection.txt")
         audit("AuditReconstruction", "audit-reconstruction.txt")
         audit("AuditDynamics", "audit-dynamics.txt")
+        audit("AuditStability", "audit-stability.txt")

@@ -252,6 +252,10 @@ of independence of the Hilbert topology from the choices is made.
   The construction of such an evolution and approximations for the
   interacting continuum theory remains open.
 
+## Uniform stability
+
+For fixed Wick reference circumference and spatial length, `toda_stable` bounds every power of the normalized transfer step uniformly along the mesh sequence when β² < 2π. `radius_bounds` compares its scaled radius to the free vacuum fraction and the gas with equally weighted charge signs. The proof uses the direct lattice vacuum and the cyclic trace calculation. It does not assume an interacting semigroup. See `AuditStability.lean`.
+
 ## Checking the proofs
 
 To check all stages, run `lake exe cache get`, `lake build` and then
