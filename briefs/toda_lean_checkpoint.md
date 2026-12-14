@@ -24,3 +24,5 @@
 - VIII. Removed relative power control from the vacuum argument and obtained the lower bound by choosing zero free vacuum energy. Viking 39520190 checked 20 theorems.
 - VIII. Derived evolution and the vacuum from convergence on vectors and collective compactness at time one for parity-compatible Wick blocks. Viking 39521181 checked 11 theorems.
 - VIII. Proved the uniform short-time operator norm comparison by complex activity domination and the Schwarz lemma. Viking 39521440 checked 39 theorems.
+- VIII. Derived the densely defined closed Krein self-adjoint Hamiltonian and vacuum from free continuity, free compactness and interacting matrix elements on one compatible refinement. Viking 39521721 checked 28 theorems.
+- Full verification. Viking 39521721 built all 224 Part IX modules with Lean 4.36.0. All 24 axiom reports matched for 905 distinct theorems. The next target is a concrete common free-mode embedding satisfying FreeZero and Refinement.freeCompact. Refinement.elements and correlation identification remain open.

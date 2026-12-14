@@ -601,7 +601,32 @@ a contradiction.
 
 Let $d_i\ge1$ be the leading eigenvalue of $A_i$. The compact spectral argument gives $d_i^{N_i}\to\rho\ge1$, the leading eigenvalue of $D$. Choose unit eigenvectors $v_i$ of $A_i$ at $d_i$. Since $B_i v_i=d_i^{N_i}v_i$, a subsequence of $v_i$ converges to a unit vector $v$. Along it take $k_i=\lfloor t N_i\rfloor$. Then $d_i^{k_i}\to\rho^t$, so $U(t)v=\rho^t v$. The ground energy relative to the free vacuum is $-\log\rho\le0$.
 
-The script `code/check_toda_lean.py` checks `grid_wick` in `lean/toda_lattice/GridWick.lean` and the compactness argument in `lean/toda_lattice/Collective.lean`. Constructing the common embeddings and verifying the two conditions for the interacting theory remain open.
+The script `code/check_toda_lean.py` checks `grid_wick` in `lean/toda_lattice/GridWick.lean` and the compactness argument in `lean/toda_lattice/Collective.lean`. We next reduce these conditions to a question about free evolution and one about matrix elements.
+
+### What remains at small coupling
+
+Measure time in units of the reference circumference, so $L_t=1$ and $a_i=1/N_i$. Use the fixed-cylinder steps $V_{a_i}$ and $V_{a_i,0}$. Suppose $\beta^2<2\pi$ and $\lVert\alpha_j\rVert^2\le2$. Take a refining sequence of square meshes with fixed spatial length, a nonzero common Hilbert space, and parity-compatible embeddings $e_i$ and left inverses $p_i$ as above, both of norm at most one. Write
+$$
+  A_i=e_i V_{a_i}p_i,\qquad G_i=e_i V_{a_i,0}p_i .
+$$
+Positive powers multiply on the slice before embedding. The zeroth powers on the common space are the identity. The following three conditions suffice for the continuum vacuum argument.
+
+1. **Free continuity at zero.** For $k_i\ge0$ integral with $k_i a_i\to0$ and $x_i\to x$, we have $G_i^{k_i} x_i\to x$.
+2. **Free compactness at positive times.** For each $s,M>0$ there is a compact set containing $e_i V_{a_i,0}^{\lfloor s/a_i\rfloor} y$ for every slice vector $y$ of norm at most $M$ and all sufficiently large $i$.
+3. **Interacting matrix elements.** For every $t>0$ there is a bounded operator $U(t)$ such that for all positive integers $k_i$ with $k_i a_i\to t$ and all fixed vectors $x,y$,
+   $$
+     \langle y,A_i^{k_i}x\rangle\longrightarrow\langle y,U(t)x\rangle .
+   $$
+
+Require the limits also along every sequence of indices tending to infinity. Set $U(0)=1$. No semigroup law is assumed.
+
+At zero, the short-time estimate transfers the first condition to $A_i$. At positive time $t$ we claim that the $A_i^{k_i}$ take the unit sphere into a common compact set. Given $\varepsilon>0$, use stability to bound the intermediate vectors on the slice by $M=e^{C(t+1)}$ for all sufficiently large $i$. Choose $0<s<t/2$ so small that the last $j_i=\lfloor s/a_i\rfloor$ interacting steps differ from the same number of free steps by less than $\varepsilon/M$ in norm. Apply this estimate to $V_{a_i}^{k_i-j_i}p_i x$ for $\lVert x\rVert=1$. The second condition puts the final vectors within $\varepsilon$ of a compact set. The finitely many omitted operators are compact. This gives finite nets at every scale, so the closure of the union of the images is compact.
+
+Every convergent subsequence on a fixed vector has the limit prescribed by the matrix elements. Compactness therefore gives strong convergence. Apply the parity argument above to upgrade it to norm convergence. This works at every positive time. Together with continuity at zero this gives the first condition of the single-sequence argument, including varying vectors.
+
+It remains to check that the vacuum survives the fixed-cylinder normalization. Put $r_i=\lVert V_{a_i,0}\rVert$. Self-adjointness gives $F_{a_i}=r_i^{N_i}$. If there were no eventual positive lower bound, choose a subsequence indexed by $j\ge1$ with $r_i^{N_i}<2^{-j}$. Take $k_j=\lceil N_i/j\rceil$. Then $k_j a_i\le 1/j+a_i\to0$, yet $\lVert G_i^{k_j}\rVert\le r_i^{k_j}<1/2$. This contradicts free continuity on any unit vector. The free comparison now bounds the leading eigenvalues of $A_i^{N_i}$ away from zero. The preceding proof gives a real vacuum energy minimal in real part among the eigenvalues. The inequality with zero obtained by subtracting the free vacuum energy need not follow for this choice of normalization.
+
+The script `code/check_toda_lean.py` checks `wick_collective` in `lean/toda_lattice/WickCompact.lean`, the lower bound in `lean/toda_lattice/FreeFraction.lean` and the combined implication `weak_vacuum` in `lean/toda_lattice/WeakVacuum.lean`. For $\beta^2<2\pi$, `toda_reconstruction` in `lean/toda_lattice/WickHamiltonian.lean` includes the closed, densely defined Krein self-adjoint Hamiltonian and convergence of the lattice vacuum energies in its conclusion. The three conditions still have to be proved for a common choice of embeddings. Identifying the limiting correlations with those of the continuum gas is a further step.
 
 ## Exercises {#sec-continuum-window-exercises}
 

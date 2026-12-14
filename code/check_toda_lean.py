@@ -36,7 +36,8 @@ Translation Operator Dynamics Generator Period VacuumLimit Blocks KreinLimit The
 AbsKernel SignedGas SignedLimit PositiveTrace NormGas StableSteps RadiusOrder FreeOrder RadiusBounds
 CompactLevels OuterCircle Persist BlockRadius SpectralLimit NormVacuum WickBlocks WickLimit
 GridEvolution GridOrbit GridVacuum Collective GridWick
-PhaseGas OverlapOrder PhaseOrder TwistGas DiscHalf BoundedMul AnalyticStep DiscStep DiscRescale ShortTime""".split()
+PhaseGas OverlapOrder PhaseOrder TwistGas DiscHalf BoundedMul AnalyticStep DiscStep DiscRescale ShortTime
+CompactTail CompactEnd WickCompact FreeFraction LiftZero PositiveTimes RefiningRows WeakVacuum WickHamiltonian""".split()
 ALLOWED = {"propext", "Classical.choice", "Quot.sound"}
 
 
@@ -92,3 +93,4 @@ if __name__ == "__main__":
         audit("AuditSpectrum", "audit-spectrum.txt")
         audit("AuditGrid", "audit-grid.txt")
         audit("AuditShort", "audit-short.txt")
+        audit("AuditWeak", "audit-weak.txt")

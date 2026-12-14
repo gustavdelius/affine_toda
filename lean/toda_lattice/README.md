@@ -268,6 +268,10 @@ For fixed Wick reference circumference and spatial length, `toda_stable` bounds 
 
 For squared charge lengths below 4π, the interacting and free powers in the fixed-cylinder normalization approach each other in operator norm uniformly as the elapsed time tends to zero. `comparison_time` gives the explicit Schwarz bound and `short_limit` the limit along a refining sequence. See `AuditShort.lean`.
 
+## Matrix elements and the free evolution
+
+`Toda.OS.Refinement.toda_reconstruction` in `WickHamiltonian.lean` works with reference circumference one and a sequence of square meshes in a common Hilbert space. Its remaining analytic inputs are free continuity at zero, free compactness at positive times and convergence of the interacting matrix elements at positive times. It assumes contractive, parity-compatible embeddings and left inverses. It derives the semigroup, symmetry and a closed, densely defined Krein self-adjoint generator with a real minimal vacuum energy. It does not construct the embeddings or prove these inputs. See `AuditWeak.lean`.
+
 ## Checking the proofs
 
 To check all stages, run `lake exe cache get`, `lake build` and then
