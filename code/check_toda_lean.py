@@ -31,7 +31,8 @@ Density VolumeLaw GaussianLaw SliceEnergy SliceRatio
 NuclearTrace DiagonalTrace OpenChain TraceCycle PeriodicTrace CyclicTrace
 LongWord RootThreshold AffineData ShellPack ShellMetric ShellGreen ShellWeight ShellCount ShellXi CollapseWord Divergence
 Reflection Twist BoundaryForm
-TimeReflection Relabel Words ReflectedLimit Pivots GramFactor GramSpace GramSpan Reconstruction""".split()
+TimeReflection Relabel Words ReflectedLimit Pivots GramFactor GramSpace GramSpan Reconstruction
+Translation Operator Dynamics Generator Period VacuumLimit Blocks KreinLimit Thermal SemigroupVacuum CommonVacuum EvolutionVacuum Orbit Hamiltonian Primitive DualGraph KreinGenerator""".split()
 ALLOWED = {"propext", "Classical.choice", "Quot.sound"}
 
 
@@ -82,3 +83,4 @@ if __name__ == "__main__":
         audit("AuditSharp", "audit-sharp.txt")
         audit("AuditReflection", "audit-reflection.txt")
         audit("AuditReconstruction", "audit-reconstruction.txt")
+        audit("AuditDynamics", "audit-dynamics.txt")

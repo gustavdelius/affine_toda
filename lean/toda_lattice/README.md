@@ -230,6 +230,28 @@ isotropic rows. `GramSpace` and `GramSpan` give a signed complex ℓ²
 realization, invariant closed span and a separating family. No assertion
 of independence of the Hilbert topology from the choices is made.
 
+## VIII. Time translation and conditional Hamiltonian reconstruction
+
+* `Thermal.lean` proves the finite-circumference limit of the normalized
+  Tau Ceti trace ratio with the scalar Wick correction and of its logarithm.
+* `time_balance`, `shift_operator` and `generator` treat translations of the
+  word kernel. The infinitesimal result requires norm-Cauchy difference
+  quotients on a mesh. `compact_period` shows the obstruction to compact
+  periodic shifts on an infinite-dimensional closed span.
+* `Cutoff` in `Blocks.lean` uses the Gaussian slice operators of
+  `transfer_vacuum`. Its approximation data include embeddings, left
+  inverses and scalar normalization. `continuum_vacuum` proves convergence
+  of the energies under norm convergence to a nonzero operator at fixed
+  duration and uniform control of the normalized powers.
+* `Evolution` and `Approximation` spell out the hypotheses on the
+  half-line semigroup and its lattice approximants at reciprocal integer
+  times. `hamiltonian_vacuum` constructs a common unit eigenvector and
+  proves minimality in real part among generator eigenvalues. With
+  compatible parity, `reflects_limit`, `krein_graph`, `closed_generator`
+  and `dense_domain` identify the generator with its Krein adjoint.
+  The construction of such an evolution and approximations for the
+  interacting continuum theory remains open.
+
 ## Checking the proofs
 
 To check all stages, run `lake exe cache get`, `lake build` and then

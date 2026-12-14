@@ -18,3 +18,5 @@
 - V. Derived the simply-laced and mixed thresholds from affine data and proved divergence at and above the minimum. Viking 39516547 checked 38 theorems.
 - VI. Proved positivity of the free OS form and the twisted interacting identity in the two-cut representation. Viking 39517449 checked 18 theorems.
 - VII. Proved continuum kernel symmetry, a nondegenerate completed Krein representation for countable families and convergence of the Wick pairings. Viking 39517636 checked 43 theorems.
+- VIII. Proved balance, the fixed-time trace limit and periodic compactness obstruction. Proved generator self-adjointness and vacuum minimum under explicit semigroup and cutoff hypotheses. Construction of the interacting evolution is open. Viking 39518829 checked 66 theorems.
+- Full verification. Viking 39518834 built TodaLattice on Lean 4.36.0. All 19 axiom reports matched the records for 771 distinct theorems.

@@ -457,6 +457,59 @@ Read the successive columns $u$ as coordinates of the vectors $v_i$ in $\ell^2$.
 
 The proof of `reconstruct_limit` in `lean/toda_lattice/Reconstruction.lean` is checked by `code/check_toda_lean.py`. It gives a Krein representation for each chosen family. The construction makes choices of order and pivots. It gives no common Hilbert topology for all choices of insertion times.
 
+## What passes to the Hamiltonian {#sec-time-limit}
+
+### Fixed time circumference
+
+Write $L_t$ for the time circumference and $\tau_s X$ for translation of the times in a list $X$ by $s$. The kernel of @sec-reflected-kernel satisfies
+$$
+  K(\tau_s X,Y)=K(X,\tau_s Y).
+$$
+Indeed reflection reverses the shift. Translate all the integration variables by $s$ and use translation invariance of the Green function. This argument works term by term.
+
+Suppose first that the chosen family contains all its translates by this particular $s$. Sending $v(X)$ to $v(\tau_s X)$ then defines a closable Krein-symmetric operator on the span. To see this, take the closed linear span of these pairs in $H\oplus H$. The identity $[w,y]=[x,z]$ for pairs $(x,w)$ and $(y,z)$ extends to that closed span. If it contains $(0,w)$, then $w$ pairs to zero with every generating vector, so $w=0$. Thus it is a graph. The same proof works for the limits of
+$$
+  \frac{v(X)-v(\tau_{s_m} X)}{s_m},\qquad s_m\downarrow0,
+$$
+if each translate eventually belongs to the family and the quotients are Cauchy in Hilbert norm for each $X$. The empty list gives a fixed vector of square one and its difference quotients vanish. These assertions are checked in `lean/toda_lattice/Dynamics.lean` and `lean/toda_lattice/Generator.lean` by `code/check_toda_lean.py`.
+
+There is an obstruction to identifying a global shift with compact transfer. If a positive integer multiple of $s$ is a period, the corresponding power of a bounded shift on the whole family is the identity on its closed span. Compactness would force that span to be finite dimensional. See `compact_period` in `lean/toda_lattice/Period.lean`. For lists supported in the open half-circle, shifts are generally only local.
+
+The trace does give a limit at fixed $L_t$. Let $N_t=L_t/a$, let $T_a$ and $T_{a,0}$ denote the interacting and free steps of @sec-hamiltonian-structure-krein-space, and write $B_a$ for the sum of the Wick-ordered site activities, including $a^2$. With the normalization of that section,
+$$
+  e^{B_a}\frac{\operatorname{Tr} T_a^{N_t}}{\operatorname{Tr} T_{a,0}^{N_t}}
+  =\Xi_a\longrightarrow\Xi,\qquad
+  -L_t^{-1}\log\Xi_a\longrightarrow -L_t^{-1}\log\Xi .
+$$
+Here $\Xi_a$ and $\Xi$ are the gas sums without insertions. The diagonal Green function is independent of lattice time by the Fourier expansion. Hence Wick ordering gives the same multiplier on each slice. The cyclic trace identity and cancellation of the scalar in the interaction give the equality. The limit follows from the finite-volume theorem and $\Xi\ge1$. The proof is `thermal_limit` in `lean/toda_lattice/Thermal.lean`. This is a relative free energy at fixed circumference. Extracting a ground energy needs additional control.
+
+### A sufficient condition for a continuum vacuum
+
+The following argument isolates an open analytic step. Assume a nonzero complex Hilbert space $\mathcal H$ and a semigroup $U(t)$ of bounded operators on it, with $U(0)=1$ and $(t,x)\mapsto U(t)x$ continuous for $t\ge0$. For each $\tau=1/(n+1)$, $n\ge0$, suppose we have a sequence of lattice cutoffs indexed by $i$. Write $T_i$ for the Gaussian transfer step, $a_i$ for the spacing and $m_i$ for the positive integer with $m_i a_i=\tau$. Choose a bounded embedding $e_i$ of each slice space into $\mathcal H$, a bounded left inverse $p_i$ and a positive normalization $c_i$. Set
+$$
+  B_i=c_i e_i T_i^{m_i}p_i,\qquad
+  r_i=c_i\rho(T_i)^{m_i}.
+$$
+Require
+$$
+  B_i\longrightarrow U(\tau)\ne0\quad\text{in operator norm},\qquad
+  \lVert B_i^k\rVert\le C_\tau r_i^k\quad(k\ge0)
+$$
+with $C_\tau$ independent of $i,k$. For the Krein statement require also a fixed fundamental symmetry $S$ on $\mathcal H$ and compatibility
+$\langle e_i x,Sy\rangle=\langle x,P_i p_i y\rangle$ with lattice field parity $P_i$.
+
+Here is why these conditions suffice.
+
+1. By @thm-vacuum-energy, $r_i$ is a positive eigenvalue of $B_i$. Hence it is bounded by $\lVert B_i\rVert$. Any subsequential limit $r$ belongs to the spectrum of $U(\tau)$ since non-invertibility is closed. The power bound passes to the limit and gives $r>0$ at $k=1$. For any spectral value $z$ we have $|z|^k\le C_\tau r^k$, so $|z|\le r$. Thus all subsequential limits agree. The limit operator is compact, so $r$ is an eigenvalue. The energies $-a_i^{-1}\log\rho(T_i)-\tau^{-1}\log c_i$ converge to $-\tau^{-1}\log r$.
+
+2. Let $\rho$ be the leading eigenvalue at time one. Spectral mapping for powers gives $r^{n+1}=\rho$. Choose a unit eigenvector $v_n$ for each leading eigenvalue at time $1/(n+1)$. All satisfy $U(1)v_n=\rho v_n$. Compactness at time one gives a subsequence converging to a unit vector $v$. Approximating $t$ by $\lfloor t(n+1)\rfloor/(n+1)$ along that subsequence gives $U(t)v=e^{-tE_0}v$ for $E_0=-\log\rho$.
+
+3. Define $A$ by $Ax=-\partial_{t+}U(t)x|_{t=0}$ wherever the norm derivative exists. Then $Av=E_0v$. If $Aw=Ew$ with $w\ne0$, the semigroup law gives zero right derivative of $e^{tE}U(t)w$ at every $t\ge0$. It is constant. Taking $t=1$ gives $e^{-\operatorname{Re}E}\le\rho$. Thus $E_0$ is real and minimal in real part among the eigenvalues. Simplicity is unnecessary.
+
+4. Compatibility passes the lattice symmetry to $U(\tau)$, then to its powers and by continuity to all $U(t)$. Differentiation gives $[Ax,y]=[x,Ay]$ on the domain. For the converse, put $I_t x=\int_0^t U(s)x\,ds$. The semigroup law gives $AI_t x=x-U(t)x$. If $[Aw,y]=[w,z]$ for all $w$ in the domain, testing on $I_t x$ gives $U(t)y=y-I_t z$. Differentiating at zero gives $Ay=z$. This characterizes the graph by closed linear equations and proves Krein self-adjointness. Taking $y=0$ also proves density of the domain.
+
+The script `code/check_toda_lean.py` checks the implications in `lean/toda_lattice/Blocks.lean`, `lean/toda_lattice/Hamiltonian.lean` and `lean/toda_lattice/KreinGenerator.lean`. The outstanding problem is to construct such an evolution for the Wick-ordered Toda cutoffs with a prescribed energy normalization, prove the estimates and identify its correlations with the continuum limits. The fixed-cylinder calculation supplies none of these operator bounds.
+
 ## Exercises {#sec-continuum-window-exercises}
 
 ::: {#exr-window-nonempty}
