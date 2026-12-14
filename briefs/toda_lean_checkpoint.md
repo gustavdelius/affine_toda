@@ -7,3 +7,4 @@
 - IV. Trace normalization, operator symmetries and vacuum theorem conditional on the spectral trace identity and absolute summability. AuditTransfer covers 24 new theorems.
 - II. Proved G1 and G2 by Fourier modes, specialized finite_volume to Toda charges, and identified the normalized Wick integral. AuditGreen covers 73 new theorems.
 - III. Proved G3, G4, the partition into maximal tight units and the m-th neighbour estimate. Corrected the wall restriction in G5. AuditWall covers 31 new theorems.
+- III. Proved the off-diagonal lower bound, G5, two-ball estimates and signed unit majorant for arbitrary finite partitions. AuditUnit covers 38 new theorems.

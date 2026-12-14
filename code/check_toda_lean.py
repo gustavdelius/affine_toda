@@ -19,7 +19,8 @@ Vitali Moments ClusterMoment Window Overlap ScaleIntegral Nested
 Cesaro Peripheral Vacuum Transfer Symmetry Normalization
 Resolvent DirichletMode ModeBounds Cosine FourierGreen FoldModes LowModes TimeTail SpaceTail
 MetricTail GreenLog ContinuumMode Truncation ModeLimit GreenLimit FiniteVolume PositiveTerms WickSeries
-Units Tightness WallModes WallGreen WallImage ModeLower DiagonalMode DiagonalSum DiagonalGreen""".split()
+Units Tightness WallModes WallGreen WallImage ModeLower DiagonalMode DiagonalSum DiagonalGreen
+Gradient LowDifference LowerBand OffDiagonal BallExit Profile LocalLower SpreadLower BallOverlap BallGreen UnitError UnitMajorant""".split()
 ALLOWED = {"propext", "Classical.choice", "Quot.sound"}
 
 
@@ -59,3 +60,4 @@ if __name__ == "__main__":
         audit("AuditTransfer", "audit-transfer.txt")
         audit("AuditGreen", "audit-green.txt")
         audit("AuditWall", "audit-wall.txt")
+        audit("AuditUnit", "audit-unit.txt")

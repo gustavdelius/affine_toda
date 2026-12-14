@@ -165,6 +165,20 @@ m\left(\frac1{4\pi k}-\frac1n-\frac{R_k(i,i)}n\right)
 $$
 For $m\le n$ sum from $k=\lfloor n/m\rfloor+1$ to the end of each half. The error telescopes and costs at most one per half after division by $m$. Each harmonic sum is at least $\ln(m/4)-1$, also when the range is empty. Dropping the other non-negative modes proves (G3) with lower-bound constant $4+(1+\ln4)/(2\pi)$. The script `code/check_toda_lean.py` checks the proofs in `lean/toda_lattice/WallImage.lean` and `lean/toda_lattice/DiagonalGreen.lean`.
 
+### Lower bound off the diagonal
+
+Write $H(b,d)=\ln_+(b/d)/(2\pi)$ for $b\ge0$, $d>0$, and let $u,v$ now denote sites. Uniformly on the cylinder,
+$$
+C_a(u,v)=H(d_v,\hat r)+O(1).
+$$
+The upper bound was just proved. For the lower bound take $b=\min(d_v,L_t)$ and start from the diagonal at $v$. On each half keep the modes through $l=\lfloor L_t/\hat r\rfloor$, or the whole half if shorter. If $j$ is the last retained index (zero for the empty sum), the diagonal bound above, summed only to $j$ with $m$ replaced by $b/a$, gives at least
+$$
+\frac1{4\pi}\left(\ln\frac{(j+1)b}{2L_t}-1\right)-2.
+$$
+Here $j+1\ge L_t/(2\hat r)$. Moving the second site changes the sum by at most $1+\pi/4$. Indeed the spatial change in the unnormalized kernel is bounded by the number of lattice steps. This follows from the formula for $R_k$ using $\sinh y-\sinh x\le e^y(y-x)$ for $0\le x\le y$ and $\sinh z\,e^y\le\sinh(z+y)$ for $z,y\ge0$. For the cosine use $|1-\cos t|\le|t|$ and $R_k/n\le1/(8k)$. Thus each normalized term changes by at most $(1+\pi/4)r/L_t$. The tail bound costs at most two per half. Use non-negativity when $b\le\hat r$. Replacing $b$ by $d_v$ costs at most $H(L_x,L_t)$. The proof is in `lean/toda_lattice/OffDiagonal.lean` and `lean/toda_lattice/Profile.lean`.
+
+For (G5) use the exit decomposition $G_B(x,y)=C_a(x,y)-C_a(\mu_x,y)$ of @lem-overlap. If $r\le\rho/2$, the exit sites lie at least $\rho/2$ from $y$. Thus $C_a(\mu_x,y)\le H(d_y,\rho)+O(1)$. If $\rho\ge a$ and $d_x>\rho$, then $d_y\ge\rho/2$, giving the required lower bound. The upper bound is the case of a zero second radius in the two-ball argument of @lem-unit-majorant. The script `code/check_toda_lean.py` checks both bounds in `lean/toda_lattice/BallGreen.lean`.
+
 ## The corrections are necessary {#sec-corrections-necessary}
 
 ::: {#prp-necessity}

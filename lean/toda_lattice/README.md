@@ -29,6 +29,10 @@ formulation, retaining coincident-site pairs.
   prove G3 and G4, including a sharper upper bound in terms of the smaller
   distance to the walls. [DiagonalSum.lean](DiagonalSum.lean) gives a lower
   bound for every partial sum on the diagonal.
+* [OffDiagonal.lean](OffDiagonal.lean) proves the off-diagonal lower bound.
+  [BallExit.lean](BallExit.lean) controls the exit mass and support.
+  [BallGreen.lean](BallGreen.lean) proves G5 for balls away from the walls
+  and an upper bound for arbitrary balls intersected with the cylinder.
 * [SmallCoupling.lean](SmallCoupling.lean) isolates the convergence proof
   given G1 and G2. The final theorem supplies both from the above results.
 
@@ -57,7 +61,11 @@ formulation, retaining coincident-site pairs.
 [Tightness.lean](Tightness.lean) proves the m-th neighbour bound for a
 capped pseudometric, allowing repeated sites and fewer than m neighbours.
 [Overlap.lean](Overlap.lean) proves the exact overlap identity and
-non-negativity for arbitrary Dirichlet regions. [Nested.lean](Nested.lean)
+non-negativity for arbitrary Dirichlet regions.
+[UnitMajorant.lean](UnitMajorant.lean) bounds the Wick interaction for a
+partition with a common radius on each part. It keeps both signs of the
+inner product. The constant uses a common upper bound on charge norms and
+the number of other labels in each part. [Nested.lean](Nested.lean)
 proves the signed nested-scale integral by recursion over forests, with
 one reciprocal gap per node. [Window.lean](Window.lean) derives convergence
 from G2 (now proved for the square grid) and bounds at two moments, one and one strictly above one.
@@ -84,8 +92,8 @@ the concrete trace-class operator and proof of that equality remain open.
 
 To check all stages, run `lake exe cache get` and then
 `lake env python3 ../../code/check_toda_lean.py` from this directory.
-The script compiles into a temporary directory and compares the seven
-audits with their recorded outputs, including [audit-wall.txt](audit-wall.txt).
+The script compiles into a temporary directory and compares the eight
+audits with their recorded outputs, including [audit-unit.txt](audit-unit.txt).
 
 ## Earlier stages
 
