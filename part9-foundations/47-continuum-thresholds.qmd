@@ -22,7 +22,11 @@ $$
 \beta^2_{\rm UV}(\hat g)=\min_S\ \frac{8\pi(\lvert S\rvert-1)}{\sum_{k\in S}\lvert\vec\alpha_k\rvert^2-\lvert\sum_{k\in S}\vec\alpha_k\rvert^2},
 $$
 
-where the minimum runs over clusters with a positive denominator. Some values:
+where the minimum runs over clusters with a positive denominator.
+
+**Attainment.** The denominator is at most $2\lvert S\rvert$. Thus the ratio is at least $4\pi(1-1/\lvert S\rvert)\ge2\pi$. A pair with inner product at most $-1$ gives a value at most $4\pi$. If no value lies below $4\pi$, that pair attains the minimum. Otherwise choose a value $c<4\pi$. Every cluster with ratio at most $c$ has $\lvert S\rvert\le4\pi/(4\pi-c)$. Only finitely many multisets of the species have this size or less. The script `code/check_toda_lean.py` checks this argument in `lean/toda_lattice/Minimum.lean`.
+
+Some values follow.
 
 - For a pair $(\vec\alpha_i,\vec\alpha_j)$ with $\vec\alpha_i\cdot\vec\alpha_j<0$ the bound is $4\pi/\lvert\vec\alpha_i\cdot\vec\alpha_j\rvert$.
 - For $a_1^{(1)}$ the pair $(\vec\alpha,-\vec\alpha)$ gives $2\pi$. This is the familiar sine-Gordon bound $\beta_{\rm SG}^2<4\pi$, since $\beta_{\rm SG}^2=2\beta^2$.

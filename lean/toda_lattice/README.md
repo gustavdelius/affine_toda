@@ -1,6 +1,16 @@
 # Finite-volume affine Toda theory
 
-Start at [TodaWindow.lean](TodaWindow.lean). The theorem
+Start at [Existence.lean](Existence.lean). The theorem
+`Toda.Cluster.finite_volume_existence` gives both the partition
+series and the series with insertions, and the normalized Wick integral.
+Its inputs include the threshold over all multisets of species with
+positive denominator, the external-charge test, squared root norms at
+most two and a pair of roots with inner product at most −1.
+[Threshold.lean](Threshold.lean) reduces these conditions to the
+strict inequalities below. [Minimum.lean](Minimum.lean) proves the
+infimum is attained and lies between 2π and 4π.
+
+For general charge families see [TodaWindow.lean](TodaWindow.lean). The theorem
 `Toda.Cluster.toda_window` proves convergence of the normalized
 Wick-ordered Gaussian integral, positivity of the continuum coefficients
 and convergence of the series throughout the strict collapse window.
@@ -167,8 +177,8 @@ uses neither this identity nor summability of an eigenvalue list.
 
 To check all stages, run `lake exe cache get` and then
 `lake env python3 ../../code/check_toda_lean.py` from this directory.
-The script compiles into a temporary directory and compares the thirteen
-audits with their recorded outputs, including [audit-krein.txt](audit-krein.txt).
+The script compiles into a temporary directory and compares the fourteen
+audits with their recorded outputs, including [audit-uv.txt](audit-uv.txt).
 
 ## Earlier stages
 

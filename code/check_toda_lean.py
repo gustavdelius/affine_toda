@@ -25,7 +25,8 @@ OrderAverage OrderedLink AverageIntegral OrderScores NeighbourGain GainIntegral 
 Contraction SignedMerge SignedStep SignedBound WallTriangle PairScale ChargeBudget BlockEnergy SignedMajorant
 UnitRadii SiteUnits LinkScore CloseGain ScoreBudget WeightedOrders
 OrderedMoment UniformCluster CollapseGap FiniteGap WideWindow TodaWindow
-ConeRadius ConeOrder PlanePair TraceBound PositivePair MajorVector PairVacuum Wave Waves WeakKernel Parity ParityPair TodaTransfer""".split()
+ConeRadius ConeOrder PlanePair TraceBound PositivePair MajorVector PairVacuum Wave Waves WeakKernel Parity ParityPair TodaTransfer
+Threshold Existence Minimum""".split()
 ALLOWED = {"propext", "Classical.choice", "Quot.sound"}
 
 
@@ -71,3 +72,4 @@ if __name__ == "__main__":
         audit("AuditOrders", "audit-orders.txt")
         audit("AuditCollapse", "audit-collapse.txt")
         audit("AuditKrein", "audit-krein.txt")
+        audit("AuditUV", "audit-uv.txt")
