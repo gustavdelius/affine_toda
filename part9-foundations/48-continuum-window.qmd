@@ -536,6 +536,33 @@ Here is why these conditions suffice.
 
 The script `code/check_toda_lean.py` checks the implications in `lean/toda_lattice/Blocks.lean`, `lean/toda_lattice/Hamiltonian.lean` and `lean/toda_lattice/KreinGenerator.lean`. The outstanding problem is to construct such an evolution for the Wick-ordered Toda cutoffs with a prescribed energy normalization, prove the estimates and identify its correlations with the continuum limits. The stability estimate controls bounded time intervals. The relative power bound above concerns arbitrarily long times.
 
+### Removing the relative power bound
+
+Keep the operator norm convergence at each $\tau=1/(n+1)$. We can drop the relative power bound and the assumption $U(\tau)\ne0$ if the $r_i$ at time one are bounded below by a positive constant for all large $i$.
+
+First, $r_i$ bounds the modulus of every spectral value of $B_i$. Indeed a nonzero spectral value $z$ is an eigenvalue by compactness. Projecting an eigenvector by $p_i$ gives a nonzero eigenvector of $T_i^{m_i}$ with eigenvalue $z/c_i$. Apply spectral mapping for powers.
+
+Pass to a subsequence with $r_i\to r$. As before, $r$ belongs to the spectrum of $D=U(\tau)$. Suppose that $D$ has a spectral value $z$ with $|z|>r$. Choose a closed disc about $z$ on which $|w|>r$, with boundary in the resolvent set of $D$. Such a radius exists by compactness of $D$. Indeed, for distinct eigenvalues $z_j$ bounded away from zero, orthogonalise their eigenvectors in order to obtain unit vectors $x_j$. Then $Dx_j-z_j x_j$ lies in the preceding span. For $k<j$ we have $\lVert Dx_j-Dx_k\rVert\ge|z_j|$, contradicting compactness for an infinite sequence.
+
+For large $i$ the whole disc lies in the resolvent set of $B_i$. The norm of $(w-B_i)^{-1}$ at the centre is bounded by its maximum on the boundary. A subsequence of maximisers converges on that circle, where continuity of inversion gives a finite limit of the norms. Yet for a unit eigenvector $x$ of $D$ at $z$,
+$$
+  x=(z-B_i)^{-1}(D-B_i)x ,
+$$
+which tends to zero along the subsequence. This contradiction proves spectral maximality of $r$. Uniqueness gives convergence of the full sequence. The lower bound at time one gives a positive spectral radius there. Since $U(1)=U(\tau)^{n+1}$, spectral mapping gives positivity at every required time. The rest of the vacuum and Krein arguments apply unchanged.
+
+For the Wick steps there is a useful choice of energy zero. With $b=B_a/N$ as above put
+$$
+  D_a=\frac{e^b}{\rho(K)}T_a,\qquad
+  F_a=\frac{\rho(K)^N}{\operatorname{Tr}K^N}.
+$$
+This sets the free vacuum energy to zero. Take $c_i=(e^{b_i}/\rho(K_i))^{m_i}$. The free comparison gives $r_i\ge1$ for every block, so the lower bound is automatic. The price in the stability estimate is explicit,
+$$
+  F_a\lVert D_a\rVert^N\le\Xi_a^{\pm}.
+$$
+A mesh-independent positive lower bound on $F_a$ would transfer the stability estimate to this normalization.
+
+The script `code/check_toda_lean.py` checks the spectral argument in `lean/toda_lattice/Persist.lean` and `lean/toda_lattice/SpectralLimit.lean`, the generator and parity conclusions in `lean/toda_lattice/NormVacuum.lean`, and the Wick specialization in `lean/toda_lattice/WickLimit.lean`. The theorem `wick_vacuum` still assumes convergence to a common strongly continuous semigroup.
+
 ## Exercises {#sec-continuum-window-exercises}
 
 ::: {#exr-window-nonempty}

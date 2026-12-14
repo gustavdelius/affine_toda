@@ -256,6 +256,10 @@ of independence of the Hilbert topology from the choices is made.
 
 For fixed Wick reference circumference and spatial length, `toda_stable` bounds every power of the normalized transfer step uniformly along the mesh sequence when β² < 2π. `radius_bounds` compares its scaled radius to the free vacuum fraction and the gas with equally weighted charge signs. The proof uses the direct lattice vacuum and the cyclic trace calculation. It does not assume an interacting semigroup. See `AuditStability.lean`.
 
+## Vacuum from norm convergence
+
+`compact_control` proves spectral persistence using the maximum principle. `NormLimit.hamiltonian_vacuum` only requires a positive lower bound on the radii at time one in addition to the semigroup and norm limits. `wick_vacuum` obtains this lower bound from the free comparison when the free vacuum energy is set to zero. The reciprocal-time approach still requires a common evolution and norm convergence. See `AuditSpectrum.lean`.
+
 ## Checking the proofs
 
 To check all stages, run `lake exe cache get`, `lake build` and then
