@@ -34,7 +34,8 @@ Reflection Twist BoundaryForm
 TimeReflection Relabel Words ReflectedLimit Pivots GramFactor GramSpace GramSpan Reconstruction
 Translation Operator Dynamics Generator Period VacuumLimit Blocks KreinLimit Thermal SemigroupVacuum CommonVacuum EvolutionVacuum Orbit Hamiltonian Primitive DualGraph KreinGenerator
 AbsKernel SignedGas SignedLimit PositiveTrace NormGas StableSteps RadiusOrder FreeOrder RadiusBounds
-CompactLevels OuterCircle Persist BlockRadius SpectralLimit NormVacuum WickBlocks WickLimit""".split()
+CompactLevels OuterCircle Persist BlockRadius SpectralLimit NormVacuum WickBlocks WickLimit
+GridEvolution GridOrbit GridVacuum Collective GridWick""".split()
 ALLOWED = {"propext", "Classical.choice", "Quot.sound"}
 
 
@@ -88,3 +89,4 @@ if __name__ == "__main__":
         audit("AuditDynamics", "audit-dynamics.txt")
         audit("AuditStability", "audit-stability.txt")
         audit("AuditSpectrum", "audit-spectrum.txt")
+        audit("AuditGrid", "audit-grid.txt")

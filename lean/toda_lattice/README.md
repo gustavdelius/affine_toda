@@ -260,6 +260,10 @@ For fixed Wick reference circumference and spatial length, `toda_stable` bounds 
 
 `compact_control` proves spectral persistence using the maximum principle. `NormLimit.hamiltonian_vacuum` only requires a positive lower bound on the radii at time one in addition to the semigroup and norm limits. `wick_vacuum` obtains this lower bound from the free comparison when the free vacuum energy is set to zero. The reciprocal-time approach still requires a common evolution and norm convergence. See `AuditSpectrum.lean`.
 
+## One refining sequence
+
+`grid_wick` derives the semigroup law, continuity, Krein symmetry and the vacuum from vector convergence along varying times and collective compactness at time one for parity-compatible Wick blocks. The block times must tend to zero through reciprocal integers. See `AuditGrid.lean`.
+
 ## Checking the proofs
 
 To check all stages, run `lake exe cache get`, `lake build` and then

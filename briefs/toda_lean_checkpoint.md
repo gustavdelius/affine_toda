@@ -22,3 +22,4 @@
 - Full verification. Viking 39518834 built TodaLattice on Lean 4.36.0. All 19 axiom reports matched the records for 771 distinct theorems.
 - VIII. Proved uniform stability at fixed Wick reference circumference for β² < 2π and a lower bound by the free vacuum fraction. Viking 39520145 checked 36 theorems.
 - VIII. Removed relative power control from the vacuum argument and obtained the lower bound by choosing zero free vacuum energy. Viking 39520190 checked 20 theorems.
+- VIII. Derived evolution and the vacuum from convergence on vectors and collective compactness at time one for parity-compatible Wick blocks. Viking 39521181 checked 11 theorems.

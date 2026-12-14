@@ -563,6 +563,25 @@ A mesh-independent positive lower bound on $F_a$ would transfer the stability es
 
 The script `code/check_toda_lean.py` checks the spectral argument in `lean/toda_lattice/Persist.lean` and `lean/toda_lattice/SpectralLimit.lean`, the generator and parity conclusions in `lean/toda_lattice/NormVacuum.lean`, and the Wick specialization in `lean/toda_lattice/WickLimit.lean`. The theorem `wick_vacuum` still assumes convergence to a common strongly continuous semigroup.
 
+### A single refining sequence
+
+We can also work with a single sequence of embedded Wick blocks $A_i$ of duration $1/N_i$, with $N_i\to\infty$. A block may contain several rows. Use the free vacuum normalization and the parity compatibility above. Two analytic conditions suffice.
+
+1. There are bounded operators $U(t)$ such that for every $i_j\to\infty$, $k_j\ge0$ integral, $k_j/N_{i_j}\to t$ and $x_j\to x$ in the common Hilbert space, we have $A_{i_j}^{k_j}x_j\to U(t)x$. Include $t=0$.
+2. All $A_i^{N_i}$ send the unit sphere into a common compact set.
+
+To see this, take zero powers and add the integer parts of $sN_i$ and $tN_i$. The first condition gives $U(0)=1$ and $U(s+t)=U(s)U(t)$. It also gives joint continuity. For $t_j\to t$ and $x_j\to x$ choose $i_j\ge j$ so that both the rounding error in time and the error in approximating $U(t_j)x_j$ are less than $1/(j+1)$. Apply the condition along this diagonal. The Krein symmetry passes to the limit in every matrix element.
+
+Write $B_i=A_i^{N_i}$ and $D=U(1)$. In fact $B_i\to D$ in operator norm. Otherwise choose unit vectors $x_i$ along a subsequence for which $\lVert(B_i-D)x_i\rVert$ stays away from zero. The compact set also contains the image of the unit sphere under $D$. Thus some subsequence of the differences converges to a nonzero $y$. But
+$$
+  \langle (B_i-D)x_i,y\rangle=\langle x_i,S(B_i-D)Sy\rangle\longrightarrow0,
+$$
+a contradiction.
+
+Let $d_i\ge1$ be the leading eigenvalue of $A_i$. The compact spectral argument gives $d_i^{N_i}\to\rho\ge1$, the leading eigenvalue of $D$. Choose unit eigenvectors $v_i$ of $A_i$ at $d_i$. Since $B_i v_i=d_i^{N_i}v_i$, a subsequence of $v_i$ converges to a unit vector $v$. Along it take $k_i=\lfloor t N_i\rfloor$. Then $d_i^{k_i}\to\rho^t$, so $U(t)v=\rho^t v$. The ground energy relative to the free vacuum is $-\log\rho\le0$.
+
+The script `code/check_toda_lean.py` checks `grid_wick` in `lean/toda_lattice/GridWick.lean` and the compactness argument in `lean/toda_lattice/Collective.lean`. Constructing the common embeddings and verifying the two conditions for the interacting theory remain open.
+
 ## Exercises {#sec-continuum-window-exercises}
 
 ::: {#exr-window-nonempty}
