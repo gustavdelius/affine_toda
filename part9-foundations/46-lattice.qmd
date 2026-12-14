@@ -152,13 +152,21 @@ For $N=1$ the link is $T(x_0,x_0)=M(x_0)^2$. In general the two half-potentials 
 
 The script `code/check_toda_lean.py` checks `Toda.Cylinder.cyclic_trace` and the basis independence of the absolutely convergent diagonal sum in `lean/toda_lattice/CyclicTrace.lean`. The proof uses Tau Ceti's nuclear norm in `lean/toda_lattice/NuclearTrace.lean` for both transfer operators and their positive powers. The comparison of Gaussian measures is in `lean/toda_lattice/SliceRatio.lean`. Together with @thm-coulomb-gas this gives $\operatorname{Tr}T^N>0$ for every $N\ge1$ (`Toda.Cylinder.trace_positive`).
 
-The Euclidean counterpart is a twisted reflection positivity. Write $\vartheta$ for time reflection. Since $\overline{V(-\vec\phi)}=V(\vec\phi)$, the interacting measure satisfies
+**Twisted reflection on the lattice.** Cut a time circle of $2(n+1)$ links at opposite slices. Denote their fields by $s=(s_0,s_1)$. Read both halves from $s_0$ to $s_1$, so that time reflection $\vartheta$ interchanges their interior fields $x$ and $y$. Let $B_0(s,x)$ be the product of the free kernels on one half. Write $U(s,x)$ for the product of the two factors $M$ on each of its links. Each interior slice contributes $M^2$ and each cut contributes $M$.
 
+For a bounded continuous observable $F$ of one half put
 $$
-\int\overline{(\vartheta PF)}\,F\,e^{-S}=\langle G,PG\rangle_{\rm OS,0},\qquad G=Fe^{-S_+},
+A_F(s)=\int B_0(s,x)F(s,x)\,d\nu^{\otimes n}(x),\qquad
+\langle F,H\rangle_{\rm OS,0}=\int\overline{A_F(s)}A_H(s)\,d\nu^{\otimes2}(s).
 $$
+This free Osterwalder–Schrader form is positive semidefinite. For the interacting integral, use the same product of spatial Gaussian measures on all slices. Write $d\mu_T$ for this measure times $B_0(s,x)U(s,x)B_0(s,y)U(s,y)$, without dividing by the trace. Then
+$$
+\int\overline{(\vartheta PF)}\,H\,d\mu_T
+=\langle UF,P(UH)\rangle_{\rm OS,0}.
+$$
+Indeed, $\overline{U(-s,-y)}=U(s,y)$. Integrating first over the separate interiors gives the free form with $P$ on its first argument. Invariance of the free measure under parity moves $P$ to the second argument. On the boundary space $L^2(\nu^{\otimes2})$ this is the isometric involution $f(s)\mapsto f(-s)$. For a nonzero field space there are both even and odd boundary functions, so its insertion gives an indefinite form. Positivity holds for the free form before this insertion.
 
-for $F$ supported at positive times, where $\langle\cdot,\cdot\rangle_{\rm OS,0}$ is the (positive) Osterwalder–Schrader form of the free field. The OS reconstruction therefore yields a Krein space with fundamental symmetry $P$, not a Hilbert space. This is the precise form of the statement "the theory is non-unitary", and it closes H4.
+The script `code/check_toda_lean.py` checks the two path integrals in `lean/toda_lattice/Reflection.lean`, the Toda identity `Toda.Reflection.lattice_reflection` in `lean/toda_lattice/Twist.lean` and the boundary inner product in `lean/toda_lattice/BoundaryForm.lean`. This argument constructs the lattice boundary space. Passing to continuum time evolution requires a separate reconstruction.
 
 ## The vacuum energy is real {#sec-vacuum-energy}
 

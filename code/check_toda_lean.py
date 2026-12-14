@@ -29,7 +29,8 @@ ConeRadius ConeOrder PlanePair TraceBound PositivePair MajorVector PairVacuum Wa
 Threshold Existence Minimum
 Density VolumeLaw GaussianLaw SliceEnergy SliceRatio
 NuclearTrace DiagonalTrace OpenChain TraceCycle PeriodicTrace CyclicTrace
-LongWord RootThreshold AffineData ShellPack ShellMetric ShellGreen ShellWeight ShellCount ShellXi CollapseWord Divergence""".split()
+LongWord RootThreshold AffineData ShellPack ShellMetric ShellGreen ShellWeight ShellCount ShellXi CollapseWord Divergence
+Reflection Twist BoundaryForm""".split()
 ALLOWED = {"propext", "Classical.choice", "Quot.sound"}
 
 
@@ -78,3 +79,4 @@ if __name__ == "__main__":
         audit("AuditUV", "audit-uv.txt")
         audit("AuditTrace", "audit-trace.txt")
         audit("AuditSharp", "audit-sharp.txt")
+        audit("AuditReflection", "audit-reflection.txt")

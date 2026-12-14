@@ -16,3 +16,4 @@
 - III. Derived the finite-volume existence theorem directly from the multiset threshold and external test. Proved attainment and the bounds on the threshold. AuditUV covers 13 new theorems.
 - IV. Migrated Part IX to Lean 4.36.0. Proved cyclic_trace, step_basis and trace_positive with Tau Ceti while retaining the direct vacuum proof. Viking job 39516190 verified all 606 theorems, including 49 in AuditTrace.
 - V. Derived the simply-laced and mixed thresholds from affine data and proved divergence at and above the minimum. Viking 39516547 checked 38 theorems.
+- VI. Proved positivity of the free OS form and the twisted interacting identity in the two-cut representation. Viking 39517449 checked 18 theorems.

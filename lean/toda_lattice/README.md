@@ -208,6 +208,16 @@ deleting a node. Individual Dynkin diagrams are not encoded here.
 diverges at and above this minimum. The proof counts separated dyadic
 shells on the lattice. See [audit-sharp.txt](audit-sharp.txt).
 
+## Reflection on an even time circle
+
+[Reflection.lean](Reflection.lean) defines the glued integral using two
+boundary slices and two independent lists of interior fields. The free
+OS form is positive semidefinite. [Twist.lean](Twist.lean) proves the
+Toda identity with parity on the second argument.
+[BoundaryForm.lean](BoundaryForm.lean) realizes it in the complex L² space
+of the cuts for bounded continuous observables. See
+[audit-reflection.txt](audit-reflection.txt).
+
 ## Checking the proofs
 
 To check all stages, run `lake exe cache get`, `lake build` and then
