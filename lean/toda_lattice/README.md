@@ -218,6 +218,18 @@ Toda identity with parity on the second argument.
 of the cuts for bounded continuous observables. See
 [audit-reflection.txt](audit-reflection.txt).
 
+## VII. Reflected continuum correlations
+
+`reconstruct_limit` in `Reconstruction.lean` gives a Hilbert space with a
+fundamental symmetry for each countable family of words satisfying the
+pairwise external tests. Its matrix elements are the limits of the
+normalized Wick integrals on the meshes of `finite_volume_existence`.
+`TimeReflection`, `Relabel` and `Words` establish symmetry of the continuum
+kernel. `Pivots` and `GramFactor` eliminate each row in two steps, including
+isotropic rows. `GramSpace` and `GramSpan` give a signed complex ℓ²
+realization, invariant closed span and a separating family. No assertion
+of independence of the Hilbert topology from the choices is made.
+
 ## Checking the proofs
 
 To check all stages, run `lake exe cache get`, `lake build` and then

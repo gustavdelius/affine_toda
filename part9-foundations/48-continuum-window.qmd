@@ -437,6 +437,26 @@ So (S1) holds for some $\theta<1$ if and only if the renormalized free energy at
 
 **Status of H1–H5.** With Theorems [-@thm-bounded-weight]–[-@thm-vacuum-energy], Theorems [-@thm-below-2pi] and [-@thm-window] close H1–H5 in finite volume for $0<\beta^2<\beta^2_{\rm UV}(\hat g)$, for every affine algebra. @thm-below-2pi gives the simpler proof, with an explicit bound, for $\beta^2<2\pi$; for sine-Gordon this is already the whole range. At and above $\beta^2_{\rm UV}$ further counterterms are needed (@prp-uv-divergence). The infinite-volume limit remains @cnj-correlation-range.
 
+## Reflected continuum correlations {#sec-reflected-kernel}
+
+Fix the spatial interval and the time circle. Choose a countable family $X_i$ of finite lists of vertex insertions. One can take their times in the open positive half of the circle. Reflect the times of $X_i$ through zero, leave its charges unchanged and append $X_j$. Write $K_{ij}$ for the normalized continuum correlation of the resulting list. As in @sec-hamiltonian-structure-krein-space, the field flip cancels the sign from complex conjugation of a vertex. Require the positions in each combined list to be distinct and interior and the combined charges to pass the external insertion test of @thm-window.
+
+The matrix $K$ is real and symmetric. Time reflection preserves the Green function and the integration measure in each term of the gas. A permutation of the external labels then exchanges the lists. By the finite-volume limit, the corresponding normalized lattice integrals converge entry by entry to $K$.
+
+There is a complex Hilbert space $H$ with a linear isometric involution $S$ and vectors $v_i$ of dense linear span with
+$$
+  [v_i,v_j]=\langle v_i,Sv_j\rangle=K_{ij}.
+$$
+Here is a construction that also works when a nonzero row has zero diagonal. Start with the residual matrix $R=K$. At row $i$ with $R_{ii}\ne0$ use the pivot $p=e_i$. If $R_{ii}=0$ and $R_{ij}\ne0$, one of $p=e_i\pm e_j$ has $d=p^tRp\ne0$, since the two values differ by $4R_{ij}$. For each nonzero pivot value put
+$$
+  u=Rp/\sqrt{|d|},\qquad R\longleftarrow R-\operatorname{sgn}(d)uu^t .
+$$
+The update kills $p$. In the two-index case it gives the $i$th diagonal entry $-R_{ij}^2/d\ne0$, so a second pivot $e_i$ kills the row. Skip zero rows. Killed rows stay zero.
+
+Read the successive columns $u$ as coordinates of the vectors $v_i$ in $\ell^2$. Each row ends after at most $2(i+1)$ slots, counting from $i=0$. Telescoping gives the pairing above with $S$ diagonal in the pivot signs. Each active coordinate axis lies in the span. Indeed the combination of rows specified by its pivot has a nonzero entry there and zero entries thereafter. Subtract the earlier axes by induction. Thus $S$ preserves the closed span $H$, and a vector in $H$ pairing to zero with every $v_i$ vanishes. This last condition is stronger than having zero square.
+
+The proof of `reconstruct_limit` in `lean/toda_lattice/Reconstruction.lean` is checked by `code/check_toda_lean.py`. It gives a Krein representation for each chosen family. The construction makes choices of order and pivots. It gives no common Hilbert topology for all choices of insertion times.
+
 ## Exercises {#sec-continuum-window-exercises}
 
 ::: {#exr-window-nonempty}
