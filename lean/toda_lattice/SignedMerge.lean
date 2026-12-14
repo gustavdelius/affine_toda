@@ -16,7 +16,7 @@ theorem energy_contract (a w : I → I → ℝ) (t M : ℝ) (hi : i ∈ s) (hj :
     energy s (contract a i j t) w M + t*M =
     rect (insert j s) (fun k l => a k l * padded w M (redirect i j k) (redirect i j l)) := by
   rw [← contract_total _ (t*M) hi hj]
-  congr 1
+  apply congrArg (fun x : ℝ => x + t*M)
   apply sum_congr rfl
   intro k hk
   apply sum_congr rfl

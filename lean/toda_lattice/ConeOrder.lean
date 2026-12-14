@@ -24,7 +24,7 @@ theorem resolvent_positive (hs : r < s) {x : H} (hx : pos v x) :
   have hsp := hr.trans_lt hs
   have hu : (s:ℂ) ∈ resolventSet ℂ T := by
     apply spectrum.mem_resolventSet_of_spectralRadius_lt
-    rw [rad, ENNReal.coe_nnreal_eq, coe_nnnorm, Complex.norm_real, Real.norm_eq_abs,
+    rw [rad, ENNReal.coe_nnreal_eq, coe_nnNorm, Complex.norm_real, Real.norm_eq_abs,
       abs_of_pos hsp]
     exact (ENNReal.ofReal_lt_ofReal_iff hsp).mpr hs
   let y := resolvent T (s:ℂ) x

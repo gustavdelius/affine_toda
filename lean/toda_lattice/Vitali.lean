@@ -34,8 +34,8 @@ theorem moment_ui {s B : ℝ} (hs : 0 < s) (hm : ∀ k, StronglyMeasurable (F k)
       exact mul_le_mul_of_nonneg_right (Real.rpow_le_rpow hC.le ht' hs.le) (norm_nonneg _)
     · rw [Set.indicator_of_notMem ht, norm_zero]
       exact hp _
-  refine (eLpNorm_mono ((hm k).aestronglyMeasurable.indicator (measurableSet_le measurable_const (hm k).measurable.nnnorm)) hd).trans ?_
-  rw [eLpNorm_one_eq_lintegral_enorm hu.aestronglyMeasurable]
+  refine (eLpNorm_mono ((hm k).aestronglyMeasurable.indicator (measurableSet_le measurable_const (hm k).measurable.nnNorm)) hd).trans ?_
+  rw [eLpNorm_one_eq_lintegral_eNorm hu.aestronglyMeasurable]
   simp_rw [← ofReal_norm]
   rw [← ofReal_integral_eq_lintegral_ofReal hu.norm (Eventually.of_forall (fun _ => norm_nonneg _))]
   simp_rw [Real.norm_eq_abs, abs_of_nonneg (hp _)]
@@ -56,6 +56,6 @@ theorem vitali (hui : UniformIntegrable F 1 μ)
   refine ⟨hg, tendsto_integral_of_L1 g hg.aestronglyMeasurable (Eventually.of_forall hf) ?_⟩
   apply he.congr'
   filter_upwards with k
-  exact eLpNorm_one_eq_lintegral_enorm ((hf k).sub hg).aestronglyMeasurable
+  exact eLpNorm_one_eq_lintegral_eNorm ((hf k).sub hg).aestronglyMeasurable
 
 end Toda

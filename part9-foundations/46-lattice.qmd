@@ -103,7 +103,7 @@ where $\mathcal K$ is the (real, symmetric, positive) Gaussian kernel of the kin
 $$
 Z_\Lambda=\frac{\operatorname{Tr}T^{N_t}}{\operatorname{Tr}\mathcal K^{N_t}}.
 $$
-Indeed, in the cyclic product of kernels the two half-potentials at each slice give one full potential. Removing all of them gives the free Gaussian integral, which normalizes $d\mu_0$. The overall normalization of the one-step kernel cancels in the ratio. The half-step identity and the normalization of the Gaussian integral are checked in `lean/toda_lattice/Normalization.lean` by `code/check_toda_lean.py`.
+The overall normalization of the one-step kernel cancels in the ratio. We prove the formula below using the rank-one expansion of $T$.
 
 ::: {#thm-krein-transfer}
 **[Theorem]**
@@ -137,6 +137,20 @@ Indeed, in the cyclic product of kernels the two half-potentials at each slice g
 :::
 
 The script `code/check_toda_lean.py` checks the kernel identity against arbitrary pairs of $L^2(\nu)$ functions in `lean/toda_lattice/WeakKernel.lean` and the trace-class bound in `lean/toda_lattice/TraceBound.lean`. The formal proof uses the Gaussian representation throughout. In this representation $Pu_p=v_{-p}$, $Pv_p=u_{-p}$ and $\Theta$ fixes both vectors. The proofs in `lean/toda_lattice/ParityPair.lean` and `lean/toda_lattice/Symmetry.lean` give the adjoint identity, commutation, conjugation invariance of the spectrum and equality of the ranks of the generalized eigenspaces.
+
+**The cyclic trace identity.** Put $N=N_t\ge1$. In the notation of @thm-krein-transfer,
+$$
+\operatorname{Tr}T^N=\int\langle v_p,T^{N-1}u_p\rangle\,d\gamma(p).
+$$
+Indeed, sum the diagonal matrix elements of $T^{N-1}T$ in any orthonormal basis. Bessel's inequality bounds each finite sum of absolute values under the integral by $(1+\lVert T^{N-1}\rVert^2)/2$. Dominated convergence and Parseval's identity give the formula.
+
+Expand the remaining $N-1$ kernels. The integrands have absolute value at most one and the measures are probabilities. By Fubini's theorem we may perform the $p$-integral before the slice integrals. The Gaussian characteristic function supplies the link from the last slice to the first. Thus, with $x_N=x_0$,
+$$
+\operatorname{Tr}T^N=\int\prod_{t=0}^{N-1}T(x_{t+1},x_t)\,\prod_{t=0}^{N-1}d\nu(x_t).
+$$
+For $N=1$ the link is $T(x_0,x_0)=M(x_0)^2$. In general the two half-potentials at each slice give $M(x_t)^2$. The spatial terms in the densities of $\nu$ and the temporal terms in the kernels add up to the free lattice action. Hence the trace is $c Z_\Lambda$ for a positive constant $c$ independent of $M$. Setting $M=1$ gives $c=\operatorname{Tr}\mathcal K^N$.
+
+The script `code/check_toda_lean.py` checks `Toda.Cylinder.cyclic_trace` and the basis independence of the absolutely convergent diagonal sum in `lean/toda_lattice/CyclicTrace.lean`. The proof uses Tau Ceti's nuclear norm in `lean/toda_lattice/NuclearTrace.lean` for both transfer operators and their positive powers. The comparison of Gaussian measures is in `lean/toda_lattice/SliceRatio.lean`. Together with @thm-coulomb-gas this gives $\operatorname{Tr}T^N>0$ for every $N\ge1$ (`Toda.Cylinder.trace_positive`).
 
 The Euclidean counterpart is a twisted reflection positivity. Write $\vartheta$ for time reflection. Since $\overline{V(-\vec\phi)}=V(\vec\phi)$, the interacting measure satisfies
 
@@ -190,7 +204,7 @@ The triangle inequality gives $\operatorname{Re}c_p(h)\ge |c_p(Tf)|=r|c_p(f)|$. 
 
 For real $s>r$, $(s-T)^{-1}$ preserves the cone. Indeed, if $sy-Ty$ belongs to it, then $s\operatorname{Re}c_p(T^ny)\ge\operatorname{Re}c_p(T^{n+1}y)$. A negative coordinate of $y$ would force $\lVert T^n\rVert$ to grow at least as fast as a positive constant times $s^n$, contradicting the spectral radius formula. If $r$ were in the resolvent set, continuity would give the same property at $r$. But $(r-T)^{-1}(Th-rh)=-h$ lies outside the cone. Hence $r$ belongs to the spectrum and, by compactness, is an eigenvalue. The energy bound follows from $\operatorname{Re}\log\lambda=\log|\lambda|$.
 
-The script `code/check_toda_lean.py` checks this proof in `lean/toda_lattice/TodaTransfer.lean`, theorem `Toda.Cylinder.transfer_vacuum`. It fixes the Gaussian normalization above. It uses no spectral trace formula. The cyclic trace identity and the Osterwalder–Schrader argument are separate from this proof.
+The script `code/check_toda_lean.py` checks this proof in `lean/toda_lattice/TodaTransfer.lean`, theorem `Toda.Cylinder.transfer_vacuum`. It fixes the Gaussian normalization above. The direct proof uses neither trace identities nor the Osterwalder–Schrader argument.
 
 **An averaging proof.** The last step also follows by averaging powers. List the eigenvalues with multiplicities and divide each by $\rho(T)$ to obtain $z_j$. For $\lvert w\rvert=1$ consider
 $$

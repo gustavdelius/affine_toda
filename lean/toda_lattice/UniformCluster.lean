@@ -73,7 +73,7 @@ theorem cluster_bound (c : Parameters g s p) (hL : 0 < L) (hv : Function.Injecti
   intro b hcov N
   have he : ∑ j : Fin N → J, g.coeff j = (∑ j, g.activity j)^N / N.factorial := by
     simp only [GasData.coeff,← sum_div]
-    congr 1
+    apply congrArg (fun x : ℝ => x / (N.factorial : ℝ))
     simpa using (Fintype.prod_sum (fun (_ : Fin N) (j : J) => g.activity j)).symm
   rw [Mesh.clusterMoment]
   simp only [GasData.moment]

@@ -158,6 +158,30 @@ and [ConeOrder.lean](ConeOrder.lean) force the spectral radius into
 the spectrum. [PairVacuum.lean](PairVacuum.lean) proves the real
 vacuum eigenvalue and the energy bound.
 
+## Cyclic trace identity
+
+[CyclicTrace.lean](CyclicTrace.lean) proves `Toda.Cylinder.cyclic_trace`
+for the same transfer operator, with any positive number of time slices.
+The free trace is strictly positive. Dividing the interacting trace by
+it gives the normalized Gaussian partition function. Combining this
+calculation with Coulomb-gas positivity, `Toda.Cylinder.trace_positive`
+proves strict positivity of every positive power trace.
+
+* [NuclearTrace.lean](NuclearTrace.lean) uses Tau Ceti's nuclear norm
+  to bound the operator by one and prove that all positive powers are
+  nuclear. [DiagonalTrace.lean](DiagonalTrace.lean) computes the trace
+  by integrating the rank-one expansion. `Toda.Cylinder.step_basis`
+  proves absolute convergence and equality with this trace in every
+  Hilbert basis.
+* [OpenChain.lean](OpenChain.lean), [TraceCycle.lean](TraceCycle.lean)
+  and [PeriodicTrace.lean](PeriodicTrace.lean) expand the powers, close
+  the chain and pair the two half-potentials at each slice.
+* [Density.lean](Density.lean), [VolumeLaw.lean](VolumeLaw.lean) and
+  [GaussianLaw.lean](GaussianLaw.lean) identify the Gaussian densities
+  up to positive constants. [SliceEnergy.lean](SliceEnergy.lean) splits
+  the cylinder energy into spatial and temporal terms. This gives the
+  common normalization in [SliceRatio.lean](SliceRatio.lean).
+
 ## Alternative spectral argument
 
 [Normalization.lean](Normalization.lean) checks the parity of the Toda
@@ -169,16 +193,17 @@ involution. [Vacuum.lean](Vacuum.lean) proves the positive-radius result for
 absolutely summable lists with positive power sums by Cesàro averaging.
 `Toda.Cylinder.lattice_vacuum` supplies positivity from the lattice proof
 assuming absolute summability and the equality of the spectral power sums
-with the Gaussian integrals multiplied by the free trace. The spectral
-trace identity itself is not formalized. The direct proof above
-uses neither this identity nor summability of an eigenvalue list.
+with the Gaussian integrals multiplied by the free trace. The identification
+of the operator trace with the sum of eigenvalues (Lidskii’s theorem)
+remains unformalized. The direct proof above uses neither this identity
+nor summability of an eigenvalue list.
 
 ## Checking the proofs
 
-To check all stages, run `lake exe cache get` and then
+To check all stages, run `lake exe cache get`, `lake build` and then
 `lake env python3 ../../code/check_toda_lean.py` from this directory.
-The script compiles into a temporary directory and compares the fourteen
-audits with their recorded outputs, including [audit-uv.txt](audit-uv.txt).
+The script compiles into a temporary directory and compares the fifteen
+audits with their recorded outputs, including [audit-trace.txt](audit-trace.txt).
 
 ## Earlier stages
 
@@ -233,8 +258,9 @@ The field-space weight can be complex.
 
 ## Reproduce
 
-Lean 4.35.0 and Mathlib v4.35.0 (commit
-`56a005855ea17e0b0958f73ec801ae140b0a1679`) are pinned. From this directory
+The package pins Lean 4.36.0, Mathlib
+`fc4f59e577feb1a4956671bc04ac18aaaf8cd842` and Tau Ceti
+`d91980bdc255e6e50506be147ad9bcb88eb9fcc0`. From this directory
 with Lake and the pinned dependencies available, run
 
 ```sh

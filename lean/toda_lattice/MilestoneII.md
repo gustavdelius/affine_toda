@@ -64,8 +64,7 @@ up to a constant depending on the fixed configuration.
 
 ## Reproduction
 
-Use Lean and Mathlib 4.35.0. The package pins the same revisions as
-Milestone I. With Lake and the dependencies available, run
+Use Lean 4.36.0 and the dependencies pinned in [the manifest](lake-manifest.json). With Lake and the dependencies available, run
 
 ```sh
 lake exe cache get

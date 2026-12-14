@@ -67,7 +67,7 @@ theorem correction_symm (a : ℝ) (x y : Site T W) (r s : ℝ) :
   unfold correction overlap spread
   rw [green_symm (network T W) x y]
   simp_rw [sum_mul]
-  congr 1
+  apply congrArg (fun z : ℝ => (laplacian T W)⁻¹ y x - z)
   rw [sum_comm]
   apply sum_congr rfl
   intro z _

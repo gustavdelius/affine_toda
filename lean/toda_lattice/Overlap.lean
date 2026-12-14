@@ -16,7 +16,8 @@ theorem local_equation (h : Network L) (B : Finset S) (y i : S) :
     (system L B *ᵥ (fun x => localGreen L B x y)) i =
       if i ∈ B ∧ i = y then 1 else 0 := by
   have hh := congrArg (fun A : Matrix S S ℝ => A i y) (solve h B)
-  simp only [Matrix.mul_apply, one_apply] at hh
+  change (system L B * (system L B)⁻¹) i y = (1 : Matrix S S ℝ) i y at hh
+  simp only [Matrix.mul_apply, Matrix.one_apply] at hh
   by_cases hy : y ∈ B <;> simp [localGreen, hy, mulVec, dotProduct, hh] <;> grind
 
 theorem local_zero (h : Network L) (B : Finset S) (x y : S) (hx : x ∉ B) :

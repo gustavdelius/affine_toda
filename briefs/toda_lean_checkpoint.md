@@ -14,3 +14,4 @@
 - III. Derived both cluster moments from strict collapse inequalities and proved finite_volume_window and toda_window, including the normalized Gaussian integral. AuditCollapse covers 25 new theorems.
 - IV. Constructed the Gaussian slice operator, proved its kernel, compactness, trace bound, Krein symmetries and transfer_vacuum without spectral hypotheses. AuditKrein covers 56 new theorems.
 - III. Derived the finite-volume existence theorem directly from the multiset threshold and external test. Proved attainment and the bounds on the threshold. AuditUV covers 13 new theorems.
+- IV. Migrated Part IX to Lean 4.36.0. Proved cyclic_trace, step_basis and trace_positive with Tau Ceti while retaining the direct vacuum proof. Viking job 39516190 verified all 606 theorems, including 49 in AuditTrace.

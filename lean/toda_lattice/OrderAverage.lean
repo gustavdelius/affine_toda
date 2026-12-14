@@ -56,7 +56,7 @@ theorem first_equal (hi : i ∈ s) (hj : j ∈ s) :
     average (firstMark s i) = average (firstMark s j) := by
   unfold average
   rw [← Equiv.sum_comp (Equiv.mulRight (swap i j : Perm I)) (firstMark s i)]
-  congr 1
+  apply congrArg (fun x : ℝ => x / (Fintype.card (Perm I) : ℝ))
   apply sum_congr rfl
   intro p _
   have hm (k : I) (hk : k ∈ s) : swap i j k ∈ s := by

@@ -1,7 +1,7 @@
 """Rebuild the Part IX proofs and check the reported axioms.
 
 Run with 'lake env python3 ../../code/check_toda_lean.py' from lean/toda_lattice,
-or use a Lean 4.35.0 environment with the pinned dependencies on LEAN_PATH.
+or use a Lean 4.36.0 environment with the pinned dependencies on LEAN_PATH.
 """
 import os
 from pathlib import Path
@@ -26,7 +26,9 @@ Contraction SignedMerge SignedStep SignedBound WallTriangle PairScale ChargeBudg
 UnitRadii SiteUnits LinkScore CloseGain ScoreBudget WeightedOrders
 OrderedMoment UniformCluster CollapseGap FiniteGap WideWindow TodaWindow
 ConeRadius ConeOrder PlanePair TraceBound PositivePair MajorVector PairVacuum Wave Waves WeakKernel Parity ParityPair TodaTransfer
-Threshold Existence Minimum""".split()
+Threshold Existence Minimum
+Density VolumeLaw GaussianLaw SliceEnergy SliceRatio
+NuclearTrace DiagonalTrace OpenChain TraceCycle PeriodicTrace CyclicTrace""".split()
 ALLOWED = {"propext", "Classical.choice", "Quot.sound"}
 
 
@@ -73,3 +75,4 @@ if __name__ == "__main__":
         audit("AuditCollapse", "audit-collapse.txt")
         audit("AuditKrein", "audit-krein.txt")
         audit("AuditUV", "audit-uv.txt")
+        audit("AuditTrace", "audit-trace.txt")

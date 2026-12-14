@@ -122,7 +122,7 @@ theorem wick_coefficient (C : Matrix S S ℝ) (a : ℝ) (n : J → ℝ) (z : S �
     (∑ w : Fin N → S × J, (∏ k, activity a n z (w k)) *
       wickInteraction C (fun k => (w k).1) (fun k => q (w k).2)) / N.factorial := by
   unfold coefficient
-  congr 1
+  apply congrArg (fun x : ℝ => x / (N.factorial : ℝ))
   apply Finset.sum_congr rfl
   intro w _
   have h (k : Fin N) : activity a n (wickFugacity C q z) (w k) =

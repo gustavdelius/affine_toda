@@ -27,9 +27,9 @@ theorem vacuum (hg : F.positive) (hc : Continuous (fun w : X × X => F.k w.1 w.2
   have : Nontrivial H := ⟨0,F.u p.2,by
     intro he
     simp [k,← he] at h₀⟩
-  obtain ⟨z,hz,hr⟩ := spectrum.exists_nnnorm_eq_spectralRadius F.op
+  obtain ⟨z,hz,hr⟩ := spectrum.exists_nnNorm_eq_spectralRadius F.op
   have rad : spectralRadius ℂ F.op = ENNReal.ofReal ‖z‖ := by
-    rw [← hr,ENNReal.coe_nnreal_eq,coe_nnnorm]
+    rw [← hr,ENNReal.coe_nnreal_eq,coe_nnNorm]
   have hn := radius_pos hg rad (norm_nonneg _) hS.measurableSet
     (ENNReal.toReal_pos hμ.ne' (measure_ne_top μ S)) h₀
     (fun b hb c hc' => hmin (a := (b,c)) ⟨hb,hc'⟩)
@@ -38,7 +38,7 @@ theorem vacuum (hg : F.positive) (hc : Continuous (fun w : X × X => F.k w.1 w.2
     by_contra! h
     apply spectrum.mem_iff.mp hw
     apply spectrum.mem_resolventSet_of_spectralRadius_lt
-    rw [rad,ENNReal.coe_nnreal_eq,coe_nnnorm]
+    rw [rad,ENNReal.coe_nnreal_eq,coe_nnNorm]
     exact (ENNReal.ofReal_lt_ofReal_iff (norm_pos_iff.mpr hw')).mpr h
   rw [Complex.div_ofReal_re, Complex.neg_re, Complex.log_re]
   exact div_le_div_of_nonneg_right

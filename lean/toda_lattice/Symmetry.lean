@@ -42,7 +42,7 @@ theorem conjugate_multiplicity (z : ℂ) :
   have h (w : ℂ) (x : H) (hx : x ∈ E w) : θ x ∈ E (conj w) := by
     obtain ⟨n,hn⟩ := (Module.End.mem_maxGenEigenspace _ _ _).mp hx
     refine (Module.End.mem_maxGenEigenspace _ _ _).mpr ⟨n, ?_⟩
-    rw [Module.End.pow_apply] at hn ⊢
+    rw [pow_apply_eq_iterate] at hn ⊢
     change (shifted T w)^[n] x = 0 at hn
     change (shifted T (conj w))^[n] (θ x) = 0
     rw [← intertwine T θ hs ha hc, hn, hz]

@@ -80,7 +80,8 @@ theorem exit_eq (h : Network L) (B : Finset S) (y i : S) :
     · subst i; simp [mu, mulVec, dotProduct, hy]
     · simp [mu, mulVec, dotProduct, hy, hi]
   · have hh := congrArg (fun A : Matrix S S ℝ => A i y) (solve h B)
-    simp only [Matrix.mul_apply, one_apply] at hh
+    change (system L B * (system L B)⁻¹) i y = (1 : Matrix S S ℝ) i y at hh
+    simp only [Matrix.mul_apply, Matrix.one_apply] at hh
     simp only [mu, hy, ite_false, mulVec, dotProduct, hh]
     split_ifs <;> simp_all
 
@@ -133,7 +134,8 @@ theorem green_column (h : Network L) (y i : S) :
     (L *ᵥ (fun s => L⁻¹ s y)) i = if i = y then 1 else 0 := by
   have hh := congrArg (fun A : Matrix S S ℝ => A i y)
     (mul_nonsing_inv _ ((isUnit_iff_isUnit_det _).mp h.pd.isUnit))
-  simpa [mulVec, dotProduct, Matrix.mul_apply, one_apply] using hh
+  change (L * L⁻¹) i y = (1 : Matrix S S ℝ) i y at hh
+  simpa [mulVec, dotProduct, Matrix.mul_apply, Matrix.one_apply] using hh
 
 theorem green_nonneg (h : Network L) (s y : S) : 0 ≤ L⁻¹ s y :=
   comparison h (x := fun i => L⁻¹ i y)
