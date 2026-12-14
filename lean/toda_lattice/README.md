@@ -126,6 +126,30 @@ to the eventual tail of the sequence.
 
 ## Transfer operator
 
+[TodaTransfer.lean](TodaTransfer.lean) proves
+`Toda.Cylinder.transfer_vacuum` for arbitrary nonnegative site activities.
+The reference measure is the Dirichlet spatial Gaussian at one time
+slice. The kinetic factor is exp(−‖x−y‖²/2). This fixes the scalar
+normalization of the operator and hence the additive energy constant.
+
+[Wave.lean](Wave.lean), [Waves.lean](Waves.lean) and
+[WeakKernel.lean](WeakKernel.lean) identify the matrix elements of the
+operator on complex L² with the double integral against the transfer
+kernel. [PlanePair.lean](PlanePair.lean) and [TraceBound.lean](TraceBound.lean)
+prove compactness and the trace-class criterion via a uniform bound
+of one for all pairs of finite orthonormal systems.
+[Parity.lean](Parity.lean) and [ParityPair.lean](ParityPair.lean) give
+the field parity and antilinear symmetries on equivalence classes.
+
+[PositivePair.lean](PositivePair.lean) proves a positive lower bound
+on spectral growth using the strictly positive Coulomb-gas overlaps.
+[MajorVector.lean](MajorVector.lean), [ConeRadius.lean](ConeRadius.lean)
+and [ConeOrder.lean](ConeOrder.lean) force the spectral radius into
+the spectrum. [PairVacuum.lean](PairVacuum.lean) proves the real
+vacuum eigenvalue and the energy bound.
+
+## Alternative spectral argument
+
 [Normalization.lean](Normalization.lean) checks the parity of the Toda
 multiplier, its factorization into half steps and the free normalization.
 [Transfer.lean](Transfer.lean) and [Symmetry.lean](Symmetry.lean) prove the
@@ -135,15 +159,16 @@ involution. [Vacuum.lean](Vacuum.lean) proves the positive-radius result for
 absolutely summable lists with positive power sums by Cesàro averaging.
 `Toda.Cylinder.lattice_vacuum` supplies positivity from the lattice proof
 assuming absolute summability and the equality of the spectral power sums
-with the Gaussian integrals multiplied by the free trace. Construction of
-the concrete trace-class operator and proof of that equality remain open.
+with the Gaussian integrals multiplied by the free trace. The spectral
+trace identity itself is not formalized. The direct proof above
+uses neither this identity nor summability of an eigenvalue list.
 
 ## Checking the proofs
 
 To check all stages, run `lake exe cache get` and then
 `lake env python3 ../../code/check_toda_lean.py` from this directory.
-The script compiles into a temporary directory and compares the twelve
-audits with their recorded outputs, including [audit-collapse.txt](audit-collapse.txt).
+The script compiles into a temporary directory and compares the thirteen
+audits with their recorded outputs, including [audit-krein.txt](audit-krein.txt).
 
 ## Earlier stages
 
@@ -193,8 +218,8 @@ proves absolute convergence, and puts its value in (0, 1].
   `wick_coefficient` and `wick_moment` show that pointwise Wick ordering
   removes only the diagonal particle indices, including for repeated sites.
 
-The results are at fixed lattice spacing and finite volume. They do not give
-a continuum limit, a positive field-space weight, or a transfer operator.
+These first-stage results concern fixed lattice spacing and finite volume.
+The field-space weight can be complex.
 
 ## Reproduce
 

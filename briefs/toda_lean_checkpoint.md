@@ -12,3 +12,4 @@
 - III. Proved a signed reduction to one nonnegative scale per label under the subset collapse inequalities. AuditSigned covers 32 new theorems.
 - III. Proved the reduction to triangular products including fixed charges and the factorial bound on coarse scales. AuditOrders covers 39 new theorems.
 - III. Derived both cluster moments from strict collapse inequalities and proved finite_volume_window and toda_window, including the normalized Gaussian integral. AuditCollapse covers 25 new theorems.
+- IV. Constructed the Gaussian slice operator, proved its kernel, compactness, trace bound, Krein symmetries and transfer_vacuum without spectral hypotheses. AuditKrein covers 56 new theorems.

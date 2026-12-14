@@ -24,7 +24,8 @@ Gradient LowDifference LowerBand OffDiagonal BallExit Profile LocalLower SpreadL
 OrderAverage OrderedLink AverageIntegral OrderScores NeighbourGain GainIntegral GainScale NthIntegral NthRadius RadiusRegular NthNeighbour
 Contraction SignedMerge SignedStep SignedBound WallTriangle PairScale ChargeBudget BlockEnergy SignedMajorant
 UnitRadii SiteUnits LinkScore CloseGain ScoreBudget WeightedOrders
-OrderedMoment UniformCluster CollapseGap FiniteGap WideWindow TodaWindow""".split()
+OrderedMoment UniformCluster CollapseGap FiniteGap WideWindow TodaWindow
+ConeRadius ConeOrder PlanePair TraceBound PositivePair MajorVector PairVacuum Wave Waves WeakKernel Parity ParityPair TodaTransfer""".split()
 ALLOWED = {"propext", "Classical.choice", "Quot.sound"}
 
 
@@ -69,3 +70,4 @@ if __name__ == "__main__":
         audit("AuditSigned", "audit-signed.txt")
         audit("AuditOrders", "audit-orders.txt")
         audit("AuditCollapse", "audit-collapse.txt")
+        audit("AuditKrein", "audit-krein.txt")
