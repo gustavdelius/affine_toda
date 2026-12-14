@@ -176,10 +176,11 @@ $$
 :::
 
 ::: {.proof}
-1. Order the other units $B_1,B_2,\dots$ by $r_i=\operatorname{dist}(B,B_i)$, so that $r_1=R_B$. Let $S_j=B\cup B_1\cup\dots\cup B_j$. Units are tight, so $\operatorname{diam}B_i\le r_i/K_{\rm t}$ and $\operatorname{diam}B\le r_1/K_{\rm t}$. Hence $\operatorname{diam}S_j\le3r_j$.
-2. Suppose $S_j$ has at most $m$ charges. Then $S_j$ is not tight, by maximality of $B$. So some charge outside $S_j$ lies within $K_{\rm t}\max(\operatorname{diam}S_j,2a)\le3K_{\rm t}\hat r_j$ of $S_j$, and hence $\hat r_{j+1}\le3(K_{\rm t}+1)\hat r_j$.
-3. Let $i_*$ be the first index with $\lvert S_{i_*}\rvert>m$; then $i_*\le m$. The $m$-th nearest other charge of $x_k$ lies in $S_{i_*}$, so $\delta_k^{(m)}\le r_{i_*}+\operatorname{diam}B_{i_*}+\operatorname{diam}B\le2r_{i_*}\le2(3K_{\rm t}+3)^{m-1}\hat R_B$.
-4. If no such index exists, the configuration has at most $m$ charges and $\delta_k^{(m)}=D$. If $D\le2K_{\rm t}a$, then $\hat R_B\ge a\ge D/2K_{\rm t}$, which suffices for $m\ge2$. Otherwise the whole configuration is not tight, so its diameter exceeds $D/K_{\rm t}$, and step 2 gives $\hat R_B\ge D(3K_{\rm t}+3)^{1-m}$.
+Put $r=2\hat R_B$. If $R_B=D$ the claim follows immediately. Otherwise adjoin to $B$ a closest exterior label. All labels of the resulting set $S$ lie within $r$ of $x_k$, by tightness of $B$.
+
+If $S$ has more than $m$ labels we are done. Otherwise $S$ strictly contains $B$ and cannot be tight by maximality. Its diameter is at most $2r$ and $r\ge2a$. Thus either $D\le2K_{\rm t}r$, which suffices by the cap, or another exterior label lies within $2K_{\rm t}r$ of a member of $S$. Adjoin it and replace $r$ by $(3K_{\rm t}+3)r$. All members are again within $r$ of $x_k$. At most $m-1$ such enlargements are needed, since we started with at least two labels. This gives the stated constant.
+
+The script `code/check_toda_lean.py` checks laminarity and the partition in `lean/toda_lattice/Units.lean` and this argument in `lean/toda_lattice/Tightness.lean`. The proof allows several labels at one site.
 
 :::
 

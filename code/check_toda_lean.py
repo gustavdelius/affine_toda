@@ -18,7 +18,8 @@ Mesh MeshBound Continuum Correlations Bins Grid SmallCoupling
 Vitali Moments ClusterMoment Window Overlap ScaleIntegral Nested
 Cesaro Peripheral Vacuum Transfer Symmetry Normalization
 Resolvent DirichletMode ModeBounds Cosine FourierGreen FoldModes LowModes TimeTail SpaceTail
-MetricTail GreenLog ContinuumMode Truncation ModeLimit GreenLimit FiniteVolume PositiveTerms WickSeries""".split()
+MetricTail GreenLog ContinuumMode Truncation ModeLimit GreenLimit FiniteVolume PositiveTerms WickSeries
+Units Tightness WallModes WallGreen WallImage ModeLower DiagonalMode DiagonalSum DiagonalGreen""".split()
 ALLOWED = {"propext", "Classical.choice", "Quot.sound"}
 
 
@@ -57,3 +58,4 @@ if __name__ == "__main__":
         audit("AuditWindow", "audit-window.txt")
         audit("AuditTransfer", "audit-transfer.txt")
         audit("AuditGreen", "audit-green.txt")
+        audit("AuditWall", "audit-wall.txt")

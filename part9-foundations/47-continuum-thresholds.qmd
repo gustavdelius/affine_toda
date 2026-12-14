@@ -106,11 +106,11 @@ The evidence for this conjecture is the sine-Gordon case ($a_1^{(1)}$), where it
 - **(G2)** $C_a(u_a,v_a)\to G_\Omega(x,y)$ whenever $u_a\to x$, $v_a\to y$ and $x\ne y$.
 - **(G3)** If $u$ is at lattice distance $m$ from the nearer Dirichlet row, then $C_a(u,u)\le\frac1{2\pi}\ln(2m)+K$. If moreover $m\le\min(N_x,N_t)/4$, then $C_a(u,u)\ge\frac1{2\pi}\ln m-K$.
 - **(G4)** $C_a(u,v)\le\frac1{4\pi}\ln\big(1+4d_ud_v/\max(\lvert u-v\rvert,a)^2\big)+K$, where $d_u$ is the distance from $u$ to the nearer Dirichlet row.
-- **(G5)** For the lattice ball $B$ of radius $\rho$ about $x$, $G_B(x,y)=\frac1{2\pi}\ln\frac{\rho}{\max(\lvert x-y\rvert,a)}+O(1)$ for $\lvert x-y\rvert\le\rho/2$, and $G_B(x,y)\le c$ for $\lvert x-y\rvert\ge\rho/2$.
+- **(G5)** Let $B$ be the lattice ball of radius $0<\rho\le\min(L_t,L_x)/4$ about $x$, restricted to interior sites. Then $G_B(x,y)\le\frac1{2\pi}\ln_+(\rho/\max(\lvert x-y\rvert,a))+O(1)$, where $\ln_+ u=\max(0,\ln u)$. For $\rho\ge a$, $\rho<d_x$ and $\lvert x-y\rvert\le\rho/2$, the reverse bound holds up to an additive constant.
 
-These follow from domain monotonicity, from the image formula on the half-cylinder (the half-plane Green function $\mathfrak a(u-\bar v)-\mathfrak a(u-v)$, with $\bar v$ the reflection of $v$ in the wall, plus summable periodic images), from comparison with a disc of radius $m$, and from the potential-kernel asymptotics $\mathfrak a(x)=\frac1{2\pi}\ln\lvert x\rvert+O(1)$ [@lawler2010, Thm 4.4.4, rescaled to $-\Delta$]. (G4) is the image bound $G(x,y)=\frac1{4\pi}\ln(1+4d_xd_y/\lvert x-y\rvert^2)$ for the half-plane, and (G5) is the standard asymptotics of Green functions of lattice balls [@lawler2010, Ch. 6].
+The restriction on $d_x$ in the lower bound matters. One lattice step from a wall, domain monotonicity and (G3) bound $G_B(x,x)$ uniformly even when $\rho/a$ tends to infinity. For the upper bound one can enlarge the domain to the full lattice ball. For the lower bound the ball already avoids the walls. The estimates then follow from the lattice potential kernel [@lawler2010, Thm 4.4.4 and Ch. 6], with the normalization for $-\Delta$. For $\rho<a$ the ball has only its centre. We give a separate proof of the first four estimates.
 
-### Fourier proof of (G1) and (G2)
+### Fourier proof of (G1)–(G4)
 
 There is a direct proof for the periodic cylinder. Put $n=L_t/a$, $H=L_x/a$ and write $t,u$ for the integer time coordinates and $i,j\in\{1,\ldots,H-1\}$ for the space coordinates. Let $i_-=\min(i,j)$ and $i_+=\max(i,j)$. For $0\le k<n$ put $s_k=2\sin(\pi k/n)$ and $\eta_k=2\operatorname{arsinh}(s_k/2)$. Then
 $$
@@ -147,6 +147,23 @@ G_\Omega=\frac{X_-(L_x-X_+)}{L_xL_t}
 {\omega_k\sinh(\omega_k L_x)}.
 $$
 At distinct limiting points $r$ stays bounded away from zero. The bound on $r\,|S|$ therefore justifies passing from finite sums to the series even for $X=Y$. The Lean proof uses this series to define $G_\Omega$. The script `code/check_toda_lean.py` checks (G1) in `lean/toda_lattice/GreenLog.lean` and (G2) in `lean/toda_lattice/GreenLimit.lean`.
+
+For the wall estimates put $b=\min(d_u,d_v)$ and $\hat r=\max(r,a)$. Comparison with the zero mode gives $R_k(i,j)\le b/a$. On each half the modes up to $L_t/b$ thus cost at most one. Sum the remaining low modes up to $L_t/\hat r$ by the harmonic bound, and the tail as before. This gives
+$$
+C_a(u,v)\le\frac1{2\pi}\ln_+(b/\hat r)+K,\qquad K=L_x/L_t+8+1/(2\pi).
+$$
+Since $b^2\le d_ud_v$, this proves (G4) and the upper bound in (G3).
+
+For the lower bound take $i=j$ and $m=\min(i,H-i)$. Rewriting the hyperbolic sines as exponentials gives
+$$
+\frac1{2s_k}\le R_k(i,i)+1+\frac{e^{-\eta_k m}}{s_k}.
+$$
+Indeed $\sinh\eta_k\le s_k(1+s_k)$ and the two reflected exponentials in the numerator are at most $e^{-2\eta_km}$ each. Now $m e^{-\eta_km}\le1/s_k$ and $4k/n\le s_k\le2\pi k/n$. Hence
+$$
+m\left(\frac1{4\pi k}-\frac1n-\frac{R_k(i,i)}n\right)
+\le n\left(\frac1k-\frac1{k+1}\right).
+$$
+For $m\le n$ sum from $k=\lfloor n/m\rfloor+1$ to the end of each half. The error telescopes and costs at most one per half after division by $m$. Each harmonic sum is at least $\ln(m/4)-1$, also when the range is empty. Dropping the other non-negative modes proves (G3) with lower-bound constant $4+(1+\ln4)/(2\pi)$. The script `code/check_toda_lean.py` checks the proofs in `lean/toda_lattice/WallImage.lean` and `lean/toda_lattice/DiagonalGreen.lean`.
 
 ## The corrections are necessary {#sec-corrections-necessary}
 

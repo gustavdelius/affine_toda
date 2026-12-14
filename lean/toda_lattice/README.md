@@ -25,6 +25,10 @@ formulation, retaining coincident-site pairs.
   defines the continuum Green kernel by the symmetric Fourier series.
   No alternative characterization via distributional PDEs is assumed
   or proved. [Truncation.lean](Truncation.lean) controls the two limits.
+* [WallImage.lean](WallImage.lean) and [DiagonalGreen.lean](DiagonalGreen.lean)
+  prove G3 and G4, including a sharper upper bound in terms of the smaller
+  distance to the walls. [DiagonalSum.lean](DiagonalSum.lean) gives a lower
+  bound for every partial sum on the diagonal.
 * [SmallCoupling.lean](SmallCoupling.lean) isolates the convergence proof
   given G1 and G2. The final theorem supplies both from the above results.
 
@@ -49,6 +53,9 @@ formulation, retaining coincident-site pairs.
 
 ## Larger charges
 
+[Units.lean](Units.lean) constructs the partition into maximal tight sets.
+[Tightness.lean](Tightness.lean) proves the m-th neighbour bound for a
+capped pseudometric, allowing repeated sites and fewer than m neighbours.
 [Overlap.lean](Overlap.lean) proves the exact overlap identity and
 non-negativity for arbitrary Dirichlet regions. [Nested.lean](Nested.lean)
 proves the signed nested-scale integral by recursion over forests, with
@@ -77,8 +84,8 @@ the concrete trace-class operator and proof of that equality remain open.
 
 To check all stages, run `lake exe cache get` and then
 `lake env python3 ../../code/check_toda_lean.py` from this directory.
-The script compiles into a temporary directory and compares the six
-audits with their recorded outputs, including [audit-green.txt](audit-green.txt).
+The script compiles into a temporary directory and compares the seven
+audits with their recorded outputs, including [audit-wall.txt](audit-wall.txt).
 
 ## Earlier stages
 
