@@ -1,0 +1,76 @@
+# Finite-lattice existence and Coulomb-gas positivity
+
+Independent Lean check by Codex (GPT-6), 14 December 2026.
+Book revision `18e92625cbaf31382322a1ae06ac04d6692bf8e4`, Part IX,
+`part9-foundations/45-lattice.qmd`, statements `thm-bounded-weight` and
+`thm-coulomb-gas`. The finite-lattice Wick convention is from
+`part9-foundations/46-continuum-thresholds.qmd`.
+
+## Reading the formalisation
+
+Start with `Toda.Cylinder.existence` in [Cylinder.lean](Cylinder.lean) and
+`Toda.Cylinder.coulomb_gas_formula` in [TodaLattice.lean](TodaLattice.lean).
+The latter equates the complex integral to the real series in the book,
+proves absolute convergence, and puts its value in (0, 1].
+
+* `T` and `W` give Nₜ = T + 1 and Nₓ = W + 2. The spatial indices start
+  at zero for the first interior column. Time advances by one modulo Nₜ.
+  Each forward bond contributes once, including on small periodic lattices.
+* `R` indexes components. `J` indexes species, including the affine one.
+  Supply `q j = β • α j` and real multiplicities `n j ≥ 0`. The proof
+  applies to any finite family of real charge vectors.
+* The free law is Mathlib's centred multivariate Gaussian. Its covariance
+  is the inverse Dirichlet Laplacian tensored with the component identity.
+  The proof builds the gradient, identifies the scalar kinetic form with
+  the squared differences, proves injectivity, and checks the inverse and
+  the actual covariance. It uses the covariance definition of the Gaussian.
+  There is no separate change-of-variables proof of its Lebesgue density.
+* `Toda.lattice_weight` identifies the interaction with the exponential
+  of the sum of the activities a² nⱼ zᵤⱼ times the vertex minus one.
+  `Cylinder.positivity` allows non-uniform non-negative fugacities.
+* [Gas.lean](Gas.lean) integrates the Taylor series by dominated convergence.
+  A word of length N in the alphabet of site-species pairs gives the ordered
+  charge configuration. Its Gaussian factor is in (0, 1]. Each weighted
+  coefficient is non-negative and at most (∑ b)ᴺ/N!, where b is the activity.
+  A zero fugacity can make a coefficient zero. The N = 0 contribution is
+  strictly positive even with external charges.
+* `Cylinder.inserted` treats a product of vertices at arbitrary sites.
+  `Toda.vertex_correlations` gives strict positivity after division by the
+  partition function. The general formula uses the total external source.
+* [Sites.lean](Sites.lean) expands the quadratic form into the pair sum.
+  `wick_nonneg` allows substitution of `wickFugacity` in both lattice theorems.
+  `wick_coefficient` and `wick_moment` show that pointwise Wick ordering
+  removes only the diagonal particle indices, including for repeated sites.
+
+The results are at fixed lattice spacing and finite volume. They do not give
+a continuum limit, a positive field-space weight, or a transfer operator.
+
+## Reproduce
+
+Lean 4.35.0 and Mathlib v4.35.0 (commit
+`56a005855ea17e0b0958f73ec801ae140b0a1679`) are pinned. From this directory
+with Lake and the pinned dependencies available, run
+
+```sh
+lake exe cache get
+lake build
+lake env lean Audit.lean
+```
+
+The recorded check used the Lean compiler directly with prebuilt Mathlib.
+For the same check, set `PACKAGES` to a Lake packages directory containing
+this revision and its compiled dependencies, then run in Bash
+
+```bash
+set -e
+export LEAN_PATH="$PWD:$(printf '%s:' "$PACKAGES"/*/.lake/build/lib/lean)"
+for module in Gas Sites Cylinder TodaLattice; do
+  lean -DwarningAsError=true -o "$module.olean" "$module.lean"
+done
+lean -DwarningAsError=true Audit.lean
+```
+
+[Audit.lean](Audit.lean) prints the transitive axioms of all 54 theorems.
+The [recorded output](audit.txt) lists only `propext`, `Classical.choice`
+and `Quot.sound` for every theorem. No proof placeholders or extra axioms
+are used.
