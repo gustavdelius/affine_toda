@@ -86,7 +86,7 @@ Each item below gives the property as it holds in a unitary theory, then how it 
 - *In a unitary theory:* Osterwalder–Schrader positivity gives positive Källén–Lehmann spectral densities for local fields.
 - *In imaginary-coupling ATFT:* the lattice reflection identity includes a field flip (@sec-hamiltonian-structure-krein-space). The transfer matrix is self-adjoint for the Krein form. The field $\vec\phi$ is $P$-odd. Through the form-factor expansion, the wrong-sign residues of U5 give negative contributions to spectral densities.
 - *Why it cannot be rescued:* a positive quasi-Hermitian metric may exist on a $\Theta$-unbroken sector, but it is in general non-local, and the local fields are not Hermitian with respect to it. Positivity of *local* spectral densities is not restored.
-- *Scope:* the lattice statement is a [Theorem] (@sec-hamiltonian-structure-krein-space). Continuum Krein self-adjointness follows under the hypotheses of @sec-time-limit. Negative spectral weight in specific channels follows from U5 at the level of [Conjecture], beyond the cases where U5 is established.
+- *Scope:* the lattice statement is a [Theorem] (@sec-hamiltonian-structure-krein-space). For $\beta^2<2\pi$ the finite-volume Hamiltonian obtained along a subsequence is Krein self-adjoint (@thm-subsequence-vacuum). Negative spectral weight in specific channels follows from U5 at the level of [Conjecture], beyond the cases where U5 is established.
 
 **U7. Monotonicity results that rely on reflection positivity.**
 
@@ -106,7 +106,7 @@ Each item below gives the property as it holds in a unitary theory, then how it 
 
 | Property | Status | Scope |
 |---|---|---|
-| real vacuum energy, of minimal real part | @thm-vacuum-energy | every theory, finite lattice volume |
+| real vacuum energy, of minimal real part | @thm-vacuum-energy, @thm-subsequence-vacuum | finite lattice volume and, among eigenvalues, the subsequential continuum limit for $\beta^2<2\pi$ |
 | positive partition function; real, non-negative vertex-operator correlation sums | @thm-coulomb-gas | every theory |
 | conjugation-symmetric spectrum; conserved Krein form | @thm-krein-transfer, @prp-krein-unitarity | every theory |
 | real masses of all asymptotic particles | @prp-hirota-energy (classical); one-loop (@sec-semiclassics); $\lvert q\rvert=1$ in every known exact S-matrix [@delius1995] | every theory |
@@ -121,8 +121,8 @@ In short, imaginary-coupling ATFTs with $r\ge2$ have a protected lattice vacuum,
 | Criterion | Status |
 |---|---|
 | (C1) definition | lattice: Theorems [-@thm-bounded-weight] and [-@thm-coulomb-gas]. Continuum, finite volume: @thm-below-2pi for $\beta^2<2\pi$ and @thm-window for $2\pi\le\beta^2<\beta^2_{\rm UV}$; further counterterms needed at and above $\beta^2_{\rm UV}$ (@prp-uv-divergence). Infinite volume: @cnj-correlation-range |
-| (C2) Euclidean axioms | twisted reflection identity and Krein boundary form on the lattice (@sec-hamiltonian-structure-krein-space). Countable families of reflected continuum insertions have a Krein representation (@sec-reflected-kernel). The time-shift identity holds in the continuum (@sec-time-limit). Construction of the evolution remains open. |
-| (C3) Hamiltonian | $P$-self-adjoint transfer matrix, $\Theta$-symmetry, real vacuum energy on the lattice (@thm-krein-transfer, @thm-vacuum-energy). The continuum Hamiltonian and vacuum argument is conditional (@sec-time-limit). |
+| (C2) Euclidean axioms | twisted reflection identity and Krein boundary form on the lattice (@sec-hamiltonian-structure-krein-space). Countable families of reflected continuum insertions have a Krein representation (@sec-reflected-kernel). The time-shift identity holds in the continuum (@sec-time-limit). Identification of these correlations with those of the evolution in @thm-subsequence-vacuum remains open. |
+| (C3) Hamiltonian | $P$-self-adjoint transfer matrix, $\Theta$-symmetry, real vacuum energy on the lattice (@thm-krein-transfer, @thm-vacuum-energy). For $\beta^2<2\pi$ there is a subsequential finite-volume Hamiltonian with a real vacuum energy (@thm-subsequence-vacuum). |
 | (C4) real masses | classical: @prp-hirota-energy. One-loop: $\Theta$ plus complex translation, with lattice evaluation, and for every folded algebra from the transmission factors (@sec-one-loop-masses-folded). Exact: real in every known S-matrix |
 | (C5) scattering | factorization, Yang–Baxter, crossing, braiding unitarity and bootstrap follow from the universal R-matrix [@delius1995] where S-matrices exist; Krein-unitarity: @prp-krein-unitarity (sketch), exact on the integrable light-cone lattice (@prp-krein-regularization) and for the fundamental-soliton S-matrices of $a_n^{(1)}$ (@prp-krein-fundamental). QFT unitarity needs Hermitian analyticity [@miramontes1999] and fails in $\Theta$-broken sectors. **Incomplete for $f_4^{(1)}$ (H10)** |
 | (C6) predictivity | TBA and TCSA agree with restricted S-matrices, including complex spectra; semiclassics agrees with exact S-matrices once eigenvalues are counted by algebraic multiplicity, which is the net order of the transmission factors (@thm-jordan-chains, Propositions [-@prp-net-count], [-@prp-an-zeros] and [-@prp-hirota-form]), for every folded algebra with a known exact S-matrix (@sec-one-loop-masses-folded); integrable-lattice mass ratios agree exactly with the $a_{2n-1}^{(2)}$ S-matrix (@sec-a2n-lattice) |
@@ -130,7 +130,7 @@ In short, imaginary-coupling ATFTs with $r\ge2$ have a protected lattice vacuum,
 **Conclusion.** Imaginary-coupling ATFTs are valid **non-unitary** quantum field theories.
 
 - Their Euclidean theory is a positive multi-component Coulomb gas.
-- The lattice transfer operator acts on a Krein space with a $PT$-type symmetry. Its vacuum energy is real. The continuum argument in @sec-time-limit is conditional.
+- The lattice transfer operator acts on a Krein space with a $PT$-type symmetry. Its vacuum energy is real. For $\beta^2<2\pi$ reality persists along the subsequence in @thm-subsequence-vacuum.
 - Their asymptotic particles have real masses.
 - Their S-matrices are Krein-unitary and fully consistent.
 

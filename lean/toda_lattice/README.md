@@ -230,7 +230,7 @@ isotropic rows. `GramSpace` and `GramSpan` give a signed complex ℓ²
 realization, invariant closed span and a separating family. No assertion
 of independence of the Hilbert topology from the choices is made.
 
-## VIII. Time translation and conditional Hamiltonian reconstruction
+## VIII. Time translation and Hamiltonian reconstruction
 
 * `Thermal.lean` proves the finite-circumference limit of the normalized
   Tau Ceti trace ratio with the scalar Wick correction and of its logarithm.
@@ -249,8 +249,8 @@ of independence of the Hilbert topology from the choices is made.
   proves minimality in real part among generator eigenvalues. With
   compatible parity, `reflects_limit`, `krein_graph`, `closed_generator`
   and `dense_domain` identify the generator with its Krein adjoint.
-  The construction of such an evolution and approximations for the
-  interacting continuum theory remains open.
+  The single-sequence approach below constructs an evolution at small
+  coupling without the relative power bound of this criterion.
 
 ## Uniform stability
 
@@ -275,6 +275,12 @@ For squared charge lengths below 4π, the interacting and free powers in the fix
 ## Free occupation coordinates
 
 `Sine.basis` diagonalizes the actual spatial Dirichlet form. `Sine.gram`, `Sine.evolution` and `Sine.total` construct a total family of coherent vectors. `Sine.model_exists` embeds each row isometrically in occupation coordinates with any injective labelling. `Sine.Model.diagonal` and `Sine.Model.parity` act on all row vectors. `Sine.share_bounds` gives the uniform free vacuum fraction for any positive reference period. The namespace is `Toda.Cylinder.Sine`. See `AuditFreeModes.lean`.
+
+## A subsequential continuum Hamiltonian
+
+`Toda.Cylinder.Sine.Schedule.hamiltonian_subsequence` in [SubsequenceToda.lean](SubsequenceToda.lean) constructs a positive-time compact evolution along a subsequence of any refining sequence of square meshes. The spatial length is fixed and the Wick reference circumference is one. `Schedule.rational` gives such meshes for every positive rational length. The theorem takes finitely many charges βαⱼ with ‖αⱼ‖² ≤ 2, β² < 2π and positive activities. It gives operator norm convergence at positive times, strong convergence at zero, a closed densely defined Krein self-adjoint Hamiltonian and a real vacuum energy minimal in real part among eigenvalues. The normalized lattice energies converge to it on this subsequence.
+
+`CommonRows.lean` embeds the slices in the closure of their nested occupation spaces. `CommonSign.lean` identifies their parities. `FreeContinuity.lean` and `FreeSmoothing.lean` prove the two free estimates. `TimeLimit.lean` and `TightToda.lean` extract a common subsequence by compactness at countably many times and continuity at zero. Convergence of interacting matrix elements is a consequence. Uniqueness across subsequences and identification with the continuum gas correlations remain open. See [AuditCommon.lean](AuditCommon.lean).
 
 ## Checking the proofs
 

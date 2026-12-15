@@ -532,7 +532,7 @@ The script `code/check_toda_lean.py` checks the comparison of complex activities
 
 ### A sufficient condition for a continuum vacuum
 
-The following argument isolates an open analytic step. Assume a nonzero complex Hilbert space $\mathcal H$ and a semigroup $U(t)$ of bounded operators on it, with $U(0)=1$ and $(t,x)\mapsto U(t)x$ continuous for $t\ge0$. For each $\tau=1/(n+1)$, $n\ge0$, suppose we have a sequence of lattice cutoffs indexed by $i$. Write $T_i$ for the Gaussian transfer step, $a_i$ for the spacing and $m_i$ for the positive integer with $m_i a_i=\tau$. Choose a bounded embedding $e_i$ of each slice space into $\mathcal H$, a bounded left inverse $p_i$ and a positive normalization $c_i$. Set
+We first give a sufficient condition for a prescribed evolution. Assume a nonzero complex Hilbert space $\mathcal H$ and a semigroup $U(t)$ of bounded operators on it, with $U(0)=1$ and $(t,x)\mapsto U(t)x$ continuous for $t\ge0$. For each $\tau=1/(n+1)$, $n\ge0$, suppose we have a sequence of lattice cutoffs indexed by $i$. Write $T_i$ for the Gaussian transfer step, $a_i$ for the spacing and $m_i$ for the positive integer with $m_i a_i=\tau$. Choose a bounded embedding $e_i$ of each slice space into $\mathcal H$, a bounded left inverse $p_i$ and a positive normalization $c_i$. Set
 $$
   B_i=c_i e_i T_i^{m_i}p_i,\qquad
   r_i=c_i\rho(T_i)^{m_i}.
@@ -555,7 +555,7 @@ Here is why these conditions suffice.
 
 4. Compatibility passes the lattice symmetry to $U(\tau)$, then to its powers and by continuity to all $U(t)$. Differentiation gives $[Ax,y]=[x,Ay]$ on the domain. For the converse, put $I_t x=\int_0^t U(s)x\,ds$. The semigroup law gives $AI_t x=x-U(t)x$. If $[Aw,y]=[w,z]$ for all $w$ in the domain, testing on $I_t x$ gives $U(t)y=y-I_t z$. Differentiating at zero gives $Ay=z$. This characterizes the graph by closed linear equations and proves Krein self-adjointness. Taking $y=0$ also proves density of the domain.
 
-The script `code/check_toda_lean.py` checks the implications in `lean/toda_lattice/Blocks.lean`, `lean/toda_lattice/Hamiltonian.lean` and `lean/toda_lattice/KreinGenerator.lean`. The outstanding problem is to construct such an evolution for the Wick-ordered Toda cutoffs with a prescribed energy normalization, prove the estimates and identify its correlations with the continuum limits. The stability estimate controls bounded time intervals. The relative power bound above concerns arbitrarily long times.
+The script `code/check_toda_lean.py` checks the implications in `lean/toda_lattice/Blocks.lean`, `lean/toda_lattice/Hamiltonian.lean` and `lean/toda_lattice/KreinGenerator.lean`. Below we construct a subsequential evolution at small coupling with the fixed-cylinder normalization. Its correlation functions still have to be identified. The stability estimate controls bounded time intervals. The relative power bound above concerns arbitrarily long times.
 
 ### Removing the relative power bound
 
@@ -655,7 +655,7 @@ Let $d_i\ge1$ be the leading eigenvalue of $A_i$. The compact spectral argument 
 
 The script `code/check_toda_lean.py` checks `grid_wick` in `lean/toda_lattice/GridWick.lean` and the compactness argument in `lean/toda_lattice/Collective.lean`. We next reduce these conditions to a question about free evolution and one about matrix elements.
 
-### What remains at small coupling
+### A criterion at small coupling
 
 Measure time in units of the reference circumference, so $L_t=1$ and $a_i=1/N_i$. Use the fixed-cylinder steps $V_{a_i}$ and $V_{a_i,0}$. Suppose $\beta^2<2\pi$ and $\lVert\alpha_j\rVert^2\le2$. Take a refining sequence of square meshes with fixed spatial length, a nonzero common Hilbert space, and parity-compatible embeddings $e_i$ and left inverses $p_i$ as above, both of norm at most one. Write
 $$
@@ -676,9 +676,61 @@ At zero, the short-time estimate transfers the first condition to $A_i$. At posi
 
 Every convergent subsequence on a fixed vector has the limit prescribed by the matrix elements. Compactness therefore gives strong convergence. Apply the parity argument above to upgrade it to norm convergence. This works at every positive time. Together with continuity at zero this gives the first condition of the single-sequence argument, including varying vectors.
 
-It remains to check that the vacuum survives the fixed-cylinder normalization. Put $r_i=\lVert V_{a_i,0}\rVert$. Self-adjointness gives $F_{a_i}=r_i^{N_i}$. If there were no eventual positive lower bound, choose a subsequence indexed by $j\ge1$ with $r_i^{N_i}<2^{-j}$. Take $k_j=\lceil N_i/j\rceil$. Then $k_j a_i\le 1/j+a_i\to0$, yet $\lVert G_i^{k_j}\rVert\le r_i^{k_j}<1/2$. This contradicts free continuity on any unit vector. The free comparison now bounds the leading eigenvalues of $A_i^{N_i}$ away from zero. The preceding proof gives a real vacuum energy minimal in real part among the eigenvalues. The inequality with zero obtained by subtracting the free vacuum energy need not follow for this choice of normalization.
+The explicit bound on $F_a$ guarantees that the vacuum survives the fixed-cylinder normalization. We can also deduce this from free continuity alone. Put $r_i=\lVert V_{a_i,0}\rVert$. Self-adjointness gives $F_{a_i}=r_i^{N_i}$. If there were no eventual positive lower bound, choose a subsequence indexed by $j\ge1$ with $r_i^{N_i}<2^{-j}$. Take $k_j=\lceil N_i/j\rceil$. Then $k_j a_i\le 1/j+a_i\to0$, yet $\lVert G_i^{k_j}\rVert\le r_i^{k_j}<1/2$. This contradicts free continuity on any unit vector. The free comparison now bounds the leading eigenvalues of $A_i^{N_i}$ away from zero. The preceding proof gives a real vacuum energy minimal in real part among the eigenvalues. The inequality with zero obtained by subtracting the free vacuum energy need not follow for this choice of normalization.
 
-The script `code/check_toda_lean.py` checks `wick_collective` in `lean/toda_lattice/WickCompact.lean`, the lower bound in `lean/toda_lattice/FreeFraction.lean` and the combined implication `weak_vacuum` in `lean/toda_lattice/WeakVacuum.lean`. For $\beta^2<2\pi$, `toda_reconstruction` in `lean/toda_lattice/WickHamiltonian.lean` includes the closed, densely defined Krein self-adjoint Hamiltonian and convergence of the lattice vacuum energies in its conclusion. The three conditions still have to be proved for a common choice of embeddings. Identifying the limiting correlations with those of the continuum gas is a further step.
+The script `code/check_toda_lean.py` checks `wick_collective` in `lean/toda_lattice/WickCompact.lean`, the lower bound in `lean/toda_lattice/FreeFraction.lean` and the combined implication `weak_vacuum` in `lean/toda_lattice/WeakVacuum.lean`. For $\beta^2<2\pi$, `toda_reconstruction` in `lean/toda_lattice/WickHamiltonian.lean` includes the closed, densely defined Krein self-adjoint Hamiltonian and convergence of the lattice vacuum energies in its conclusion. We now verify the free conditions on a common space and obtain the matrix element condition on a subsequence.
+
+### Embedding the slices
+
+Use one coordinate for each occupation of the spatial modes, indexed by the positive integers and the field components. Extend a finite occupation by zeros. At every cutoff use the isometry constructed above. When the cutoff increases, extend $u$ by zeros too. The formula for $C(u)$ in occupation coordinates gives exactly the old vector. Totality and closedness of the isometric images imply that the slice spaces are nested in order of increasing spatial width.
+
+Take $\mathcal H$ to be the closure of their union. It contains the unit vector $C(0)$ and is separable, since each slice is separable. Write $e_i$ for the isometry into $\mathcal H$ and $p_i=e_i^*$. The occupation sign is unchanged by extension. It therefore defines a self-adjoint involution $S$ on $\mathcal H$ intertwining every lattice parity. These maps give the required compatibility.
+
+For a finitely supported occupation $n$ put $E(n)=\sum_j j n_j$, counting each component separately. Put $C=dq_* /(1-q_*)^2$ with $q_*=\exp(-1/L)$. On the image of slice $i$, the multiplier $m_i(k,n)$ of the $k$-th free power satisfies
+$$
+  \exp\bigl(-ka_i(C+\pi E(n)/L)\bigr)
+    \le m_i(k,n)\le \exp\bigl(-ka_i E(n)/L\bigr).
+$$
+Indeed the vacuum multiplier per step is $F_{a_i}^{1/N_i}$. The remaining factors are $r_j^{k n_j}$. The two bounds follow from the estimates above.
+
+Every fixed slice is contained in the later images for all sufficiently large $i$, since $L/a_i\to\infty$. On that slice, if $k_i a_i\to0$, the multipliers tend to one in every coordinate. Dominated convergence for the sum of squared coordinates gives strong convergence. The powers are contractions. Approximation by a fixed slice thus proves free continuity at zero also for varying vectors.
+
+For $s>0$ the elapsed time $\lfloor s/a_i\rfloor a_i$ is eventually at least $s/2$. There are only finitely many occupations with $E(n)\le B$. They vanish above mode $B$ and each occupation number is at most $B$. Off this finite set the output from a vector of norm at most $M$ has norm at most $M\exp(-sB/(2L))$. Inside it the outputs lie in a bounded finite-dimensional ball. Taking $B$ large gives total boundedness, hence compact closure. This proves free compactness.
+
+The script `code/check_toda_lean.py` checks the embeddings in `lean/toda_lattice/CommonRows.lean`, parity in `lean/toda_lattice/CommonSign.lean` and the two estimates in `lean/toda_lattice/FreeContinuity.lean` and `lean/toda_lattice/FreeSmoothing.lean`.
+
+### Selecting a continuum evolution
+
+::: {#thm-subsequence-vacuum}
+## A subsequential Hamiltonian at small coupling
+
+**[Theorem]** Fix the Wick reference circumference at one and the spatial interval at length $L>0$. Take finitely many field components and finitely many charges $\beta\alpha_j$ with $\lVert\alpha_j\rVert^2\le2$, $\beta^2<2\pi$ and activities $z w_j$ with $z,w_j>0$. Every refining sequence of square meshes on this cylinder has a subsequence along which the embedded interacting powers converge to a strongly continuous semigroup $U(t)$ on $\mathcal H$. The convergence holds in operator norm for $k_i a_i\to t>0$ and strongly for $k_i a_i\to0$.
+
+The operators $U(t)$ are compact for $t>0$. The Hamiltonian $H$ defined by $U(t)=e^{-tH}$ is closed, densely defined and Krein self-adjoint for $S$. It has a unit eigenvector at a real energy $E_0$ with $E_0\le\operatorname{Re} E$ for every eigenvalue $E$. Along this subsequence $-N_i\log\rho(V_{a_i})\to E_0$.
+:::
+
+::: {.proof}
+Free continuity and free compactness hold by the two estimates just proved. The short-time comparison gives the same continuity at zero for $A_i$. We also have $\lVert A_i^k\rVert\le e^{C' k a_i}$ for a uniform $C'$. The compactness argument using a short free final interval applies to any sequence $k_i a_i\to t>0$, before imposing a limit on the matrix elements. Thus for fixed $x$ the vectors $A_i^{k_i}x$ have compact closure.
+
+Choose a countable dense set $D$ in $\mathcal H$. For every positive rational $p$ put $l_i(p)=\lfloor p/a_i\rfloor+1$. Use compactness and diagonal selection over the countably many pairs $(p,d)$ with $d\in D$ to obtain a single subsequence on which
+$$
+  A_i^{l_i(p)}d\longrightarrow Z(p,d).
+$$
+Relabel this subsequence by $i$. Fix $t>0$ and $x\in\mathcal H$. For $n\ge1$ take positive rationals $p_n<t$ tending to $t$ and $d_n\in D$ tending to $x$. We show that every cluster point $y$ of $A_i^{k_i}x$, for any $k_i a_i\to t$, is the limit of the same sequence $Z(p_n,d_n)$.
+
+Along a subsequence converging to $y$, choose successive indices $i=i(n)$ so large that $l=l_i(p_n)\le k_i$, $|la_i-p_n|<1/n$ and $\lVert A_i^l d_n-Z(p_n,d_n)\rVert<1/n$. The strict inequality $p_n<t$ allows the first choice. Now $(k_i-l)a_i\to0$, so $A_i^{k_i-l}x\to x$. Consequently
+$$
+  \lVert A_i^{k_i}x-Z(p_n,d_n)\rVert
+  \le e^{C'la_i}\lVert A_i^{k_i-l}x-d_n\rVert+1/n\longrightarrow0.
+$$
+This proves the assertion. A cluster point exists by compactness, for instance with $k_i=l_i(t)$. Every subsequence and every choice of the approximating times gives the same limit on $x$. Call it $U(t)x$. Linearity and the bound $\lVert U(t)\rVert\le e^{C't}$ follow by taking limits. In particular the matrix element condition holds on the selected subsequence.
+
+Set $U(0)=1$. The preceding reconstruction argument gives the semigroup, operator norm convergence at positive times, the generator statement and the vacuum. Each positive-time operator is a norm limit of compact operators and is therefore compact.
+:::
+
+Square meshes of the stated kind exist at every rational $L=p/q>0$. Take $N_i=q(i+2)$ and $N_{x,i}=p(i+2)$ for positive integers $p,q$ and $i\ge0$. The script `code/check_toda_lean.py` checks the selection argument in `lean/toda_lattice/TimeClusters.lean` and `lean/toda_lattice/TimeLimit.lean`. It checks the application to the interacting rows in `lean/toda_lattice/TightToda.lean` and `lean/toda_lattice/SubsequenceToda.lean`, including the explicit meshes.
+
+The choice of subsequence in @thm-subsequence-vacuum may depend on the activities and the coupling. Uniqueness across subsequences and identification of the limiting field correlations with the continuum Coulomb gas remain open. In particular, convergence in operator norm at positive times alone does not justify passing to a trace.
 
 ## Exercises {#sec-continuum-window-exercises}
 

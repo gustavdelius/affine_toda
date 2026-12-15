@@ -38,7 +38,8 @@ CompactLevels OuterCircle Persist BlockRadius SpectralLimit NormVacuum WickBlock
 GridEvolution GridOrbit GridVacuum Collective GridWick
 PhaseGas OverlapOrder PhaseOrder TwistGas DiscHalf BoundedMul AnalyticStep DiscStep DiscRescale ShortTime
 CompactTail CompactEnd WickCompact FreeFraction LiftZero PositiveTimes RefiningRows WeakVacuum WickHamiltonian
-SineModes SineBasis SineRates ModeGaussian RowAction GroundForm PacketAction VertexTotal PacketTotal CoherentRow OccupationSum GramIsometry FockVectors FockRow FockNorm FockTrace HeatProduct FreeHeat""".split()
+SineModes SineBasis SineRates ModeGaussian RowAction GroundForm PacketAction VertexTotal PacketTotal CoherentRow OccupationSum GramIsometry FockVectors FockRow FockNorm FockTrace HeatProduct FreeHeat
+PadModes NestedModes CommonRows CommonSign RowPowers OccupationEnergy StrongModes FreeContinuity ModeCutoff FreeSmoothing ModeReconstruction TimeSamples TimeClusters TimeLimit TightToda SubsequenceToda""".split()
 ALLOWED = {"propext", "Classical.choice", "Quot.sound"}
 
 
@@ -96,3 +97,4 @@ if __name__ == "__main__":
         audit("AuditShort", "audit-short.txt")
         audit("AuditWeak", "audit-weak.txt")
         audit("AuditFreeModes", "audit-freemodes.txt")
+        audit("AuditCommon", "audit-common.txt")
