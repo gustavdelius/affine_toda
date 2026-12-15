@@ -36,3 +36,6 @@
 - Full verification. Viking 39533864 built all 283 Part IX modules with Lean 4.36.0 and checked all 27 reports for 1147 distinct theorems.
 - VIII. Proved the periodic Green expansion, open contraction formula, point shift limits and Wick comparison for arbitrary finite lists, including coincident points. The ordered half-row sums still need regrouping before applying these results.
 - Full verification. Viking 39534096 built all 294 Part IX modules with Lean 4.36.0 and checked all 28 reports for 1188 distinct theorems.
+- VIII. Regrouped the ordered half-row sums, proved the exact interval density, bounded it by the periodic gas and verified convergence almost everywhere. This discharges SlabDensities without extra analytical assumptions.
+- VIII. Proved full-sequence interacting convergence and the vacuum-energy limit for β² < 2π. Interleaving identifies evolutions across schedules. Identification of the periodic continuum correlations with interacting thermal traces remains open.
+- Full verification. Viking 39534620 built 316 Part IX modules on Lean 4.36.0 and checked all 29 reports for 1272 distinct theorems.

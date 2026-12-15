@@ -280,7 +280,7 @@ For squared charge lengths below 4π, the interacting and free powers in the fix
 
 `Toda.Cylinder.Sine.Schedule.hamiltonian_subsequence` in [SubsequenceToda.lean](SubsequenceToda.lean) constructs a positive-time compact evolution along a subsequence of any refining sequence of square meshes. The spatial length is fixed and the Wick reference circumference is one. `Schedule.rational` gives such meshes for every positive rational length. The theorem takes finitely many charges βαⱼ with ‖αⱼ‖² ≤ 2, β² < 2π and positive activities. It gives operator norm convergence at positive times, strong convergence at zero, a closed densely defined Krein self-adjoint Hamiltonian and a real vacuum energy minimal in real part among eigenvalues. The normalized lattice energies converge to it on this subsequence.
 
-`CommonRows.lean` embeds the slices in the closure of their nested occupation spaces. `CommonSign.lean` identifies their parities. `FreeContinuity.lean` and `FreeSmoothing.lean` prove the two free estimates. `TimeLimit.lean` and `TightToda.lean` extract a common subsequence by compactness at countably many times and continuity at zero. Convergence of interacting matrix elements is a consequence. Uniqueness across subsequences and identification with the continuum gas correlations remain open. See [AuditCommon.lean](AuditCommon.lean).
+`CommonRows.lean` embeds the slices in the closure of their nested occupation spaces. `CommonSign.lean` identifies their parities. `FreeContinuity.lean` and `FreeSmoothing.lean` prove the two free estimates. `TimeLimit.lean` and `TightToda.lean` extract a common subsequence by compactness at countably many times and continuity at zero. Convergence of interacting matrix elements is a consequence. The full-sequence result below proves uniqueness. Identification with the continuum gas correlations remains open. See [AuditCommon.lean](AuditCommon.lean).
 
 ## Full-sequence free limit and a test for interacting uniqueness
 
@@ -288,11 +288,19 @@ For squared charge lengths below 4π, the interacting and free powers in the fix
 
 For the interacting problem, `Schedule.hamiltonian_of_orders` in [OrderHamiltonian.lean](OrderHamiltonian.lean) gives the full-sequence conclusion under convergence of each strictly positive Taylor order at short reciprocal times. Cauchy's estimate controls the tail uniformly in the cutoff. The zeroth order has been proved. `Schedule.probe_order` in [SlabCoefficient.lean](SlabCoefficient.lean) expresses every order as an explicit nonnegative sum over half rows, sites and species. `Schedule.grid_of_densities` in [SlabCriterion.lean](SlabCriterion.lean) reduces convergence to a comparison with the periodic density and pointwise limits at almost every tuple. The namespace for these results is `Toda.Cylinder.Sine`. See [AuditUniqueness.lean](AuditUniqueness.lean).
 
-[The covariance comparison](SlabLimit.md) gives the analytical argument proposed for the remaining hypotheses. Its status is recorded there.
+[The covariance comparison](SlabLimit.md) gives the analytical argument for these hypotheses and links to its Lean proofs.
 
 ## Periodic and open covariances
 
 [SpatialGreen.lean](SpatialGreen.lean) inverts the cylinder Laplacian mode by mode. [ShiftCov.lean](ShiftCov.lean) identifies the free contraction of two point insertions. Their covariance difference is uniformly bounded up to half the circumference and converges even on the diagonal. See `delta_bound` in [ImageIdentity.lean](ImageIdentity.lean) and `Schedule.delta_limit` in [DeltaLimit.lean](DeltaLimit.lean). [ShiftLimit.lean](ShiftLimit.lean) gives the component bounds and limits. [ImageWick.lean](ImageWick.lean) compares the open quadratic factor with the periodic Wick interaction for any finite list, with bounds and convergence of the correction exponent. The audit is [AuditImages.lean](AuditImages.lean).
+
+## Full-sequence interacting reconstruction
+
+In `Toda.Cylinder.Sine.Schedule`, [FullHamiltonian.lean](FullHamiltonian.lean) proves `full_hamiltonian` for β² < 2π on any refining square-mesh schedule at fixed length and reference circumference one. The hypotheses are precisely the mesh, charge and activity conditions. The evolution converges in norm at positive times and strongly at zero. The closed densely defined Krein self-adjoint generator has a real eigenvalue minimal in real part among its eigenvalues. The scaled lattice vacuum energies converge to it.
+
+[OrderedSum.lean](OrderedSum.lean) regroups repeated choices of half rows. [IntervalSum.lean](IntervalSum.lean) expresses the coefficient as a quadrature. [RatioBound.lean](RatioBound.lean) proves domination by the periodic gas and [IntervalPoint.lean](IntervalPoint.lean) proves convergence of the cell values away from collisions, walls and two endpoint time slices. [DensityLimit.lean](DensityLimit.lean) discharges `SlabDensities` and the positive-order hypothesis. [Interleave.lean](Interleave.lean) compares limits on different schedules. See [AuditInterval.lean](AuditInterval.lean).
+
+Simplicity of the vacuum, identification of periodic continuum correlation functions with interacting thermal traces and removal of the spatial walls remain outside this result.
 
 ## Checking the proofs
 

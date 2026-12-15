@@ -1,6 +1,6 @@
 # The finite-interval covariance comparison
 
-This is a working analytical proof for Milestone VIII. The target in Lean is `Schedule.SlabDensities` in [SlabCriterion.lean](SlabCriterion.lean). The reduction to this statement and the evaluation of the finite sums are checked. The mode calculation, covariance comparison, Wick identity, component bounds and limits below are checked. The regrouping of the differentiated product and the almost-everywhere argument still need formalisation. This draft has not had independent review.
+The target `Schedule.SlabDensities` from [SlabCriterion.lean](SlabCriterion.lean) is proved by `Schedule.all_densities` in [DensityLimit.lean](DensityLimit.lean). The verification uses [AuditInterval.lean](AuditInterval.lean). This account has not had independent review.
 
 ## Geometry and normalization
 
@@ -74,4 +74,6 @@ For fixed $l,u,v$ the estimates on $\Delta_a$ and $p_j$ bound $|R_a|$ by a const
 
 At almost every tuple the points are distinct, spatially interior and off the two endpoint time slices. The latter have zero area by the Lebesgue representation of the time circle. The cell centres converge. Away from time zero, convergence on the circle gives convergence of representatives in $(0,1)$. Thus the time weights converge to the indicators of $(0,t)$. An excluded point eventually makes the density zero. Otherwise every pair of centres has time separation at most $ka$. The off-diagonal Green limit applies to $P_a$, the image estimate applies to all of $R_a$, and `test_limit` gives convergence of $A_a$. There are finitely many species assignments. This proves the required almost-everywhere convergence.
 
-Consequently `SlabDensities` should hold for squared charge norms below $4\pi$. The checked implications `gas_of_densities`, `positive_of_gas` and `hamiltonian_of_orders` would give the full sequence in the Toda regime $\beta^2<2\pi$. Interleaving any two schedules at the same length identifies their limits. This argument does not identify thermal traces of the limiting interacting semigroup with periodic correlation functions.
+[SlabChange.lean](SlabChange.lean) and [SlabExpansion.lean](SlabExpansion.lean) prove the same exponent by induction on the list, adding one charge to any chosen half row. [OrderedSum.lean](OrderedSum.lean) and [IntervalSum.lean](IntervalSum.lean) give the quadrature including the multiplicities and the factorial. [RatioBound.lean](RatioBound.lean) and [IntervalPoint.lean](IntervalPoint.lean) prove the bounds and limits used above.
+
+The comparison and cell limits hold for every finite charge family. The squared charge bound $4\pi$ enters when applying the integrable periodic majorant. The strict inequality holds for Toda charges when $\beta^2<2\pi$ and $\lVert\alpha_j\rVert^2\le2$. [FullHamiltonian.lean](FullHamiltonian.lean) gives the full-sequence limit and identifies the evolution across schedules at the same length by [interleaving](Interleave.lean). This argument does not identify thermal traces of the limiting interacting semigroup with periodic correlation functions.

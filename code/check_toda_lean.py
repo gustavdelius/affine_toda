@@ -41,7 +41,8 @@ CompactTail CompactEnd WickCompact FreeFraction LiftZero PositiveTimes RefiningR
 SineModes SineBasis SineRates ModeGaussian RowAction GroundForm PacketAction VertexTotal PacketTotal CoherentRow OccupationSum GramIsometry FockVectors FockRow FockNorm FockTrace HeatProduct FreeHeat
 PadModes NestedModes CommonRows CommonSign RowPowers OccupationEnergy StrongModes FreeContinuity ModeCutoff FreeSmoothing ModeReconstruction TimeSamples TimeClusters TimeLimit TightToda SubsequenceToda
 DiscOrders CoherentTests ActivityTests TestSelection OrderCriterion ModePeak FullModes ExactHeat HeatLogs HeatLimit FreeTests FreeTestLimit OrderZero OrderHamiltonian FreeEvolution ChargeShift SlabWeights SlabMatrix HalfInsertion SlabDeriv SlabOrders SlabCoefficient SlabQuadrature SlabDominated SlabCriterion
-ImageBound ImageLimit CycleMode SineResolution SpatialGreen CycleImages ImageIdentity DeltaLimit ShiftCov ShiftLimit ImageWick""".split()
+ImageBound ImageLimit CycleMode SineResolution SpatialGreen CycleImages ImageIdentity DeltaLimit ShiftCov ShiftLimit ImageWick
+SlabTimes SlabChange SlabExpansion RowCount OrderedSum BlankLog WickDensity IntervalSum EndpointBound RatioBound IntervalCriterion IntervalSites SiteGaps EndLimit VacuumValue EndSource InteriorLimit PeriodicValue IntervalPoint DensityLimit Interleave FullHamiltonian""".split()
 ALLOWED = {"propext", "Classical.choice", "Quot.sound"}
 
 
@@ -102,3 +103,4 @@ if __name__ == "__main__":
         audit("AuditCommon", "audit-common.txt")
         audit("AuditUniqueness", "audit-uniqueness.txt")
         audit("AuditImages", "audit-images.txt")
+        audit("AuditInterval", "audit-interval.txt")

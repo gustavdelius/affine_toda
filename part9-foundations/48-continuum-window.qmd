@@ -435,7 +435,7 @@ So (S1) holds for some $\theta<1$ if and only if the renormalized free energy at
 
 :::
 
-**Status of H1–H5.** With Theorems [-@thm-bounded-weight]–[-@thm-vacuum-energy], Theorems [-@thm-below-2pi] and [-@thm-window] close H1–H5 in finite volume for $0<\beta^2<\beta^2_{\rm UV}(\hat g)$, for every affine algebra. @thm-below-2pi gives the simpler proof, with an explicit bound, for $\beta^2<2\pi$; for sine-Gordon this is already the whole range. At and above $\beta^2_{\rm UV}$ further counterterms are needed (@prp-uv-divergence). The infinite-volume limit remains @cnj-correlation-range.
+**Status of H1–H5.** Theorems [-@thm-bounded-weight]–[-@thm-vacuum-energy] give the lattice results. For H3, @thm-below-2pi and @thm-window give the finite-volume Euclidean limit for $0<\beta^2<\beta^2_{\rm UV}(\hat g)$. For continuum H4 and H5, @thm-full-vacuum gives the Hamiltonian and real vacuum energy for $\beta^2<2\pi$ at unit Wick reference circumference. For sine-Gordon this is already the whole ultraviolet window. Identification of the continuum correlations with those of this Hamiltonian remains open. At and above $\beta^2_{\rm UV}$ further counterterms are needed (@prp-uv-divergence). The infinite-volume limit remains @cnj-correlation-range.
 
 ## Reflected continuum correlations {#sec-reflected-kernel}
 
@@ -730,7 +730,7 @@ Set $U(0)=1$. The preceding reconstruction argument gives the semigroup, operato
 
 Square meshes of the stated kind exist at every rational $L=p/q>0$. Take $N_i=q(i+2)$ and $N_{x,i}=p(i+2)$ for positive integers $p,q$ and $i\ge0$. The script `code/check_toda_lean.py` checks the selection argument in `lean/toda_lattice/TimeClusters.lean` and `lean/toda_lattice/TimeLimit.lean`. It checks the application to the interacting rows in `lean/toda_lattice/TightToda.lean` and `lean/toda_lattice/SubsequenceToda.lean`, including the explicit meshes.
 
-The choice of subsequence in @thm-subsequence-vacuum may depend on the activities and the coupling. We next reduce uniqueness to a fixed-order limit. Identification of the limiting field correlations with the continuum Coulomb gas remains open. In particular, convergence in operator norm at positive times alone does not justify passing to a trace.
+We next show that the whole sequence converges, by reducing uniqueness to a fixed-order limit and proving it in @thm-full-vacuum. Identification of the limiting field correlations with the continuum Coulomb gas remains open. In particular, convergence in operator norm at positive times alone does not justify passing to a trace.
 
 ### The exact free normalization
 
@@ -796,7 +796,7 @@ Indeed the multiplier on a half row with accumulated charge $q$ is $\exp(\zeta X
 
 The script `code/check_toda_lean.py` checks the charge shift in `lean/toda_lattice/ChargeShift.lean`, the matrix element in `lean/toda_lattice/SlabMatrix.lean` and the differentiated product in `lean/toda_lattice/SlabOrders.lean`. In `lean/toda_lattice/SlabCoefficient.lean`, `probe_order` identifies the sum with the Taylor term once the mesh contains the endpoint modes. The hypothesis `GasLimits` asks for convergence of these real sums at fixed positive order. It suffices for `hamiltonian_of_orders` by `positive_of_gas`.
 
-For this last limit one may use the periodic gas majorant at each order separately. At order $l$ write the sum as $a_i^{2l}\sum_x f_i(x)$ over ordered $l$-tuples of cylinder sites, extending by zero outside the time interval. It suffices to show that the cell values converge almost everywhere and that $|f_i(x)|$ is eventually bounded by $B$ times the periodic gas density at the same sites. The latter includes the species sum and $1/l!$. The constant $B$ can depend on $l,t,u,v$. Indeed the lattice nearest-neighbour bound supplies an integrable majorant at fixed $l$. The cells have area $a_i^2$ and eventually cover every interior point. Dominated convergence applies to the cell functions. The script `code/check_toda_lean.py` checks this implication in `lean/toda_lattice/SlabDominated.lean` and `lean/toda_lattice/SlabCriterion.lean`. Verifying the pointwise hypotheses for the inserted rows remains a separate step.
+For this last limit one may use the periodic gas majorant at each order separately. At order $l$ write the sum as $a_i^{2l}\sum_x f_i(x)$ over ordered $l$-tuples of cylinder sites, extending by zero outside the time interval. It suffices to show that the cell values converge almost everywhere and that $|f_i(x)|$ is eventually bounded by $B$ times the periodic gas density at the same sites. The latter includes the species sum and $1/l!$. The constant $B$ can depend on $l,t,u,v$. Indeed the lattice nearest-neighbour bound supplies an integrable majorant at fixed $l$. The cells have area $a_i^2$ and eventually cover every interior point. Dominated convergence applies to the cell functions. The script `code/check_toda_lean.py` checks this implication in `lean/toda_lattice/SlabDominated.lean` and `lean/toda_lattice/SlabCriterion.lean`. We verify these hypotheses below.
 
 ### The covariance on the time interval
 
@@ -847,6 +847,59 @@ $
 Substitute $C=G-\Delta$ and cancel the $i=j$ terms in the periodic sum. The diagonal of $\Delta$ remains. Distinct particles at the same site still occur in both sums on the right. For fixed charges the second exponential is bounded uniformly in the mesh whenever $ah_{ij}\le1/2$ for all pairs. It converges when the scaled separations and positions converge.
 
 The script `code/check_toda_lean.py` checks the charge contractions in `lean/toda_lattice/ShiftCov.lean` and `lean/toda_lattice/ShiftLimit.lean`, the periodic inverse in `lean/toda_lattice/SpatialGreen.lean`, and the difference and its limit in `lean/toda_lattice/ImageIdentity.lean` and `lean/toda_lattice/DeltaLimit.lean`. The finite-list identity and the estimates on the correction exponent are in `lean/toda_lattice/ImageWick.lean`.
+
+### Regrouping the choices by lattice site
+
+We can now write the density required by the fixed-order test. Suppose $1\le k<N$ and let $z_i=(h_i,x_i)$ run over lattice sites. Write $\eta_k(h)$ for $1$ when $0<h<k$, $1/2$ when $h=0$ or $h=k$, and zero otherwise. For a species assignment let $\lambda_i$ be its activities before Wick ordering and $q_i$ its charges. Denote their shifts by $p_i$. Set
+$$
+ \begin{aligned}
+ A_a &= \lVert V_{a,0}\rVert^k\exp(u\cdot D_k v),\\
+ E_i &= u\cdot D_{k-h_i}p_i-p_i\cdot D_{h_i}v,\\
+ R_a &= \sum_i E_i+\tfrac12\sum_{i,j}\Delta_{ij}\,q_i\cdot q_j .
+ \end{aligned}
+$$
+In $E_i$ take the first gap to be zero if $h_i>k$. The corresponding weight vanishes. The Taylor term is $a^{2l}\sum_z f_a(z)$, with
+$$
+ f_a(z)=\frac{1}{l!}\sum_{\rm species}
+    \left(\prod_i\lambda_i\eta_k(h_i)\right)
+    \exp\left(-\tfrac12\sum_{i\ne j}G_{ij}\,q_i\cdot q_j\right)
+    A_a e^{R_a}.
+$$
+
+To verify the formula, consider the list of half rows with the charges already placed. Let $w_b$ be the shift of the total charge on half row $b$ and $t_b$ the sum of the gaps preceding it. Adding $p$ at time $h$ changes the logarithm of the coherent matrix element by
+$$
+ u\cdot D_{k-h}p-p\cdot D_hv-\tfrac12\lVert p\rVert^2
+ -\sum_b p\cdot D_{|h-t_b|}w_b.
+$$
+At the first half row this follows by expanding the squared norm and propagating $p$ through the later rows. At a later half row remove the first row, apply the same formula to the remaining list with the updated incoming vector and use $D_d D_e=D_{d+e}$. The first row contributes exactly its term in the sum. This proves the formula by induction. It includes the row receiving the new charge.
+
+Starting from the empty configuration gives the endpoint terms and the full quadratic exponent with $C_{ij}$. Indeed the sum of interactions with previous charges counts each pair once, since $D_h$ is symmetric. The norm terms supply the diagonal. Apply the Wick identity above. Each step $r$ from $0$ to $k-1$ supplies a choice at $r$ and one at $r+1$. There are $2\eta_k(h)$ choices at $h$, independently for each insertion. Division by $2^l$ leaves the displayed product of time weights.
+
+The script `code/check_toda_lean.py` checks the insertion formula in `lean/toda_lattice/SlabChange.lean`, the expansion in `lean/toda_lattice/SlabExpansion.lean`, the multiplicities in `lean/toda_lattice/RowCount.lean` and the sum over particles in `lean/toda_lattice/OrderedSum.lean`. The identity with the periodic weights is in `lean/toda_lattice/WickDensity.lean`. The resulting quadrature is `interval_sum` in `lean/toda_lattice/IntervalSum.lean`.
+
+### The full sequence at small coupling
+
+::: {#thm-full-vacuum}
+## The finite-volume Hamiltonian on the full sequence
+
+**[Theorem]** Under the assumptions of @thm-subsequence-vacuum, the embedded powers converge along the whole sequence, in operator norm at positive times and strongly at zero. The real vacuum energy is the limit of $-N_i\log\rho(V_{a_i})$ along the whole sequence. The evolution is the same for all such sequences at fixed $L$ and fixed charges and activities.
+:::
+
+::: {.proof}
+Fix $0<t<1/2$, the order $l$ and the endpoint vectors $u,v$. Put $k=\lfloor t/a\rfloor+1$. Eventually $ka\le1/2$, so $k<N$. We verify the two hypotheses on the cell values of $f_a$.
+
+First, $\lVert V_{a,0}\rVert\le1$ and $D_k$ is a contraction, so $A_a\le e^{\lVert u\rVert\lVert v\rVert}$. Only finitely many components of each shift enter the endpoint terms. Their bounds above are independent of the mesh. Unless the summand vanishes, $ah_{ij}\le ka\le1/2$. Thus the estimate on $\Delta$ bounds the rest of $R_a$, including all coincidences. There are finitely many species assignments. Since $0\le\eta_k\le1$ and the periodic weights are non-negative, we obtain $0\le f_a(z)\le B\rho_{a,l}(z)$, where $\rho_{a,l}$ is the periodic gas density at order $l$ and $B$ is independent of the mesh. Its dependence on $l$ is harmless.
+
+Second, almost every tuple consists of distinct points in the spatial interior, with time coordinates different from $0$ and $t$. The two excluded time slices have zero area. Represent the remaining times by $s_i\in(0,1)$. The cell centres converge to their points. For small $a$ each $s_i$ also belongs to $(-a/2,1-a/2]$, the interval used to assign the time bins. Hence $|ah_i-s_i|\le a/2$. If any $s_i>t$, then $f_a$ eventually vanishes. Otherwise all particles eventually have $0<h_i<k$, so every time weight is one.
+
+In the latter case $A_a$ tends to the free matrix element. Each $E_i$ converges by the fixed-mode limits for the shifts and for propagation through times $t-s_i$ and $s_i$. Also $ah_{ij}\to |s_i-s_j|$. The image sum therefore converges for every pair. The off-diagonal Green limit applies to the periodic weight since the points are distinct. Summing over the finitely many species assignments proves almost-everywhere convergence.
+
+Dominated convergence at each order now gives the fixed-order test, and hence the full-sequence conclusion. Interleave any two refining sequences at the same length. The interleaved sequence still refines. Its limit restricts to the limits along both original sequences, proving independence.
+:::
+
+The script `code/check_toda_lean.py` checks the bounds in `lean/toda_lattice/RatioBound.lean`, the cell limits in `lean/toda_lattice/IntervalSites.lean` and `lean/toda_lattice/SiteGaps.lean`, and the two cases in `lean/toda_lattice/IntervalPoint.lean`. The conclusion uses `all_densities` in `lean/toda_lattice/DensityLimit.lean` and `full_hamiltonian` in `lean/toda_lattice/FullHamiltonian.lean`. The interleaving argument in `lean/toda_lattice/Interleave.lean` gives `same_evolution` in `lean/toda_lattice/FullHamiltonian.lean`.
+
+This proves uniqueness of the limiting evolution for the stated approximation. It leaves open simplicity of the vacuum and identification of the periodic correlation functions with thermal traces of the interacting Hamiltonian.
 
 ## Exercises {#sec-continuum-window-exercises}
 
