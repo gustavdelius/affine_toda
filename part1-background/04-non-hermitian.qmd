@@ -41,6 +41,8 @@ defined so that $[Ax,y]=[x,A^\sharp y]$. An operator with $A^\sharp=A$, equivale
 4. The evolution $U(t)=e^{-iHt}$ preserves the Krein form: $[U(t)x,U(t)y]=[x,y]$.
 :::
 
+**Formal proof.** Complete. `Toda.Krein.multiplicity` and `Toda.Krein.evolution_preserves` in `lean/affine_toda/TodaSpectral/Krein.lean` give the equality of algebraic multiplicities and preservation of the form. The same file proves orthogonality and neutrality. The proof uses the characteristic polynomial, so it includes matrices with Jordan blocks.
+
 ::: {.proof}
 1. $H^\dagger=JHJ$ is similar to $H$, and the spectrum of $H^\dagger$ is the complex conjugate of that of $H$, with the same multiplicities.
 2. With the form antilinear in its first argument, $\bar\lambda[x,y]=[Hx,y]=[x,Hy]=\mu[x,y]$, so $(\bar\lambda-\mu)[x,y]=0$.

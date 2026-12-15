@@ -113,6 +113,8 @@ This scalar factor is not of the form $c\,f$ of @sec-scalar-factor. Let $S_T$ be
 
 **Check: $n=1$.** For sine-Gordon $V_1\otimes V_1$ is spin $\frac12\otimes\frac12$, $T=\lambda$, and the antisymmetric pole at $t=\omega$ corresponds to $\theta=i\pi$, the edge of the physical strip: two solitons do not bind, as they should not. The breather towers of the scalar factor lie at $t=T-k$, $k=1,2,\dots$, which are the poles $\theta=i(\pi-k\xi)$ of the Zamolodchikov S-matrix (@sec-qg-gradation).
 
+**Formal proof.** Partial. `Toda.Crossing.physical_crossing` and `Toda.Crossing.physical_unitarity` in `lean/affine_toda/TodaMatrices/Crossing.lean` give the matrix identities for the rank-one case with the physical sign of $q$ under the scalar relations. `Toda.Crossing.two_crossing` and `Toda.Crossing.two_unitary` in `lean/affine_toda/TodaMatrices/Normalized.lean` include an explicit scalar at $\lambda=2$.
+
 ## Exercises {#sec-sm-construction-exercises}
 
 ::: {#exr-scalar-unitarity}

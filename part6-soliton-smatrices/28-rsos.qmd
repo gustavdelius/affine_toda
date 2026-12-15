@@ -66,6 +66,8 @@ Evidence:
 
 :::
 
+**Formal proof.** Partial. `Toda.RSOS.dimensions_iff` in `lean/affine_toda/TodaExact/Signs.lean` proves the positivity criterion $p'\equiv\pm1\pmod p$. `Toda.RSOS.unitary_iff` in `lean/affine_toda/TodaExact/Kinks.lean` proves the kink criterion at nonzero real rapidity assuming the scalar conjugation law, a nonzero fundamental scalar and both inverse identities for the normalized matrices. Constructing the normalized scalar factor and identifying the perturbed minimal model are separate questions.
+
 ::: {.proof}
 1. Write $r=p'-p$ and $[x]=\sin(\pi rx/p)/\sin(\pi r/p)$. Then $\operatorname{sgn}[x+2]=\operatorname{sgn}[x]$ for all $1\le x\le p-3$ if and only if $r\equiv\pm1\pmod p$. Indeed, for $r=s+kp$ with $1\le s\le p-1$, $\operatorname{sgn}[x]=\pm(-1)^{\lfloor sx/p\rfloor+kx}$, and the increments of $\lfloor sx/p\rfloor$ lie in $\{0,1\}$, so the condition forces them to be constant on $[1,p-2]$, which gives $s\in\{1,p-1\}$.
 2. If $r\equiv\pm1$, every $d_h>0$, so the gauge factors are real. Every weight is a real constant times $[x\pm v]$ or $[x\pm v\pm\tfrac32]$ with $v=3i\theta/2\pi$ imaginary for real $\theta$, so $\overline{w(\theta)}=w(-\theta)$. The gauge is symmetric under exchanging the in and out middle heights. This is Hermitian analyticity, and with braiding unitarity it gives $SS^\dagger=1$ [@miramontes1999]. Products of unitary kink S-matrices are unitary.

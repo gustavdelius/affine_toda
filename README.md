@@ -21,8 +21,10 @@ Each main statement from Part V on carries a status label:
 | **[Theorem]** | Complete proof given in the book but without outside check |
 | **[Proposition, sketch]** | Proof outline that a specialist could complete |
 | **[Established]** / **[Established; reformulated]** | Proved or computed in the cited literature, possibly restated |
-| **[Numerical]** | Checked numerically by a script in this repository, not proved |
+| **[Numerical]** | Checked numerically by a script in this repository, with no proof in the text |
 | **[Conjecture]** | Stated with its supporting evidence |
+
+In Parts I–VIII, **Formal proof.** paragraphs name the Lean theorems for selected results, link their source files and distinguish complete proofs from partial ones. The [book index](lean/affine_toda/BOOK.md) maps the notes to the [Lean project](lean/affine_toda/). The comparison with the printed statements requires mathematical judgement. The status labels describe the printed arguments.
 
 The record of what has been checked, and how, is in [`briefs/`](briefs/) (for example `briefs/referee_textbook.md`, and `briefs/referee_half_line_*.md` for Part VII).
 
@@ -52,6 +54,7 @@ The book's own list of its original results is [Appendix E](appendices/E-origina
 | `figures/`, `part*/figures/` | The committed SVG figures |
 | `lecture-notes/` | Lecture notes that accompany the book, each a Quarto book of its own: `lecture-notes/half-line/` (on Part VII, drafted by Gemini), `lecture-notes/defects/` and `lecture-notes/defects-gemini/` (both on Part VIII; the second was drafted by Gemini), with `lecture-notes/book-links.lua`, which turns `[text](book:<id>)` into links to the published book, and `lecture-notes/_navbar.yml`, the navbar the courses share |
 | `code/` | All the book's check scripts. Flat scripts check Parts I–IV, VII and VIII, appendix A and parts of Part IX; subdirectories hold the larger computations |
+| [`lean/affine_toda/`](lean/affine_toda/) | Formal proofs for Parts I–VIII, with their dependencies, guides and axiom reports |
 | `code/figures/` | Scripts that draw the figures and check the formulas they plot |
 | `code/lectures/` | Check and figure scripts of the lecture notes; see its `README.md` |
 | `code/hirota/`, `oneloop/`, `thimbles/` | Hirota fluctuations, Jordan types, one-loop soliton masses and thimbles (Part V) |
@@ -104,6 +107,8 @@ and likewise for `lecture-notes/defects-gemini` and `lecture-notes/half-line`.
 The GitHub Actions workflow (`.github/workflows/publish.yml`) renders the HTML on each push to `main` and deploys it to GitHub Pages, with the lecture notes of each `lecture-notes/<name>/` under `lectures/<name>/`. It does not render the PDF, because Quarto hangs on the Mermaid figure in chapter 1 on the runner. The PDF is built locally with `./publish-pdf.sh`, which uploads it to the `pdf-latest` release and redeploys the site. That script needs `gh` logged in to GitHub.
 
 ## Running the supporting code
+
+Run `python3 code/check_affine_lean.py --links-only` to check theorem citations without Lean. For a clean build with the pinned dependencies, follow the [Lean instructions](lean/affine_toda/README.md#reproduction).
 
 The scripts are Python 3 and use numpy, scipy, sympy, mpmath and matplotlib (for the figures). Install them with:
 
