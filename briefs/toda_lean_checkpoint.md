@@ -26,3 +26,5 @@
 - VIII. Proved the uniform short-time operator norm comparison by complex activity domination and the Schwarz lemma. Viking 39521440 checked 39 theorems.
 - VIII. Derived the densely defined closed Krein self-adjoint Hamiltonian and vacuum from free continuity, free compactness and interacting matrix elements on one compatible refinement. Viking 39521721 checked 28 theorems.
 - Full verification. Viking 39521721 built all 224 Part IX modules with Lean 4.36.0. All 24 axiom reports matched for 905 distinct theorems. The next target is a concrete common free-mode embedding satisfying FreeZero and Refinement.freeCompact. Refinement.elements and correlation identification remain open.
+- VIII. Diagonalized the row form and the free transfer operator on a total family of coherent vectors. Embedded the slice in occupation coordinates and proved parity and the uniform free vacuum fraction bound. Viking 39533360 checked 91 theorems.
+- Full verification. Viking 39533362 built 242 Part IX modules on Lean 4.36.0 and checked all 25 axiom reports for 996 distinct theorems.

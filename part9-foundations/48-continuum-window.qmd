@@ -580,9 +580,61 @@ This sets the free vacuum energy to zero. Take $c_i=(e^{b_i}/\rho(K_i))^{m_i}$. 
 $$
   F_a\lVert D_a\rVert^N\le\Xi_a^{\pm}.
 $$
-A mesh-independent positive lower bound on $F_a$ would transfer the stability estimate to this normalization.
+The next calculation gives a mesh-independent positive lower bound on $F_a$. This transfers the stability estimate to the free vacuum normalization.
 
 The script `code/check_toda_lean.py` checks the spectral argument in `lean/toda_lattice/Persist.lean` and `lean/toda_lattice/SpectralLimit.lean`, the generator and parity conclusions in `lean/toda_lattice/NormVacuum.lean`, and the Wick specialization in `lean/toda_lattice/WickLimit.lean`. The theorem `wick_vacuum` still assumes convergence to a common strongly continuous semigroup.
+
+### Free evolution in occupation coordinates
+
+We can now bound $F_a$ directly. This calculation works for any reference circumference $P=L_t$. Write $L=L_x$, $N=P/a$, $N_x=L/a$ and let $d$ be the number of field components. In the following sums the index $j$ runs from $1$ to $N_x-1$ and each mode occurs once per component. Put
+$$
+  \theta_j=\frac{j\pi}{N_x},\qquad
+  \lambda_j=4\sin^2(\theta_j/2),\qquad
+  \omega_j=2\operatorname{arsinh}(\sin(\theta_j/2)),\qquad
+  r_j=e^{-\omega_j}.
+$$
+The spatial Dirichlet Laplacian sends $(\sin(i\theta_j))_{1\le i<N_x}$ to $\lambda_j$ times this vector. Indeed the omitted neighbours at $0$ and $N_x$ have value zero, and the two neighbouring sines sum to $2\cos(\theta_j)\sin(i\theta_j)$. The eigenvalues are distinct. Symmetry and dimension counting therefore give an orthonormal basis after normalization, separately in each component.
+
+Write $x_j$ for the resulting row coordinates. The row law $\nu$ has density proportional to $\exp(-\sum_j\lambda_j x_j^2/2)$. The temporal kernel stays $\exp(-\sum_j(x_j-y_j)^2/2)$. Since $2+\lambda_j=r_j^{-1}+r_j$, each summand obeys
+$$
+  \lambda_j y_j^2+(x_j-y_j)^2+(1-r_j)y_j^2
+  =(1-r_j)x_j^2+r_j^{-1}(y_j-r_jx_j)^2.
+$$
+Thus $h(x)=\exp(-\sum_j(1-r_j)x_j^2/2)$ obeys $Kh=\rho h$ for a constant $\rho>0$. The probability law $h^2\,d\nu/\lVert h\rVert_2^2$ has independent coordinates of precision $\kappa_j=r_j^{-1}-r_j$. For a real vector $u$ put
+$$
+  C(u)(x)=\frac{h(x)}{\lVert h\rVert_2}
+    \exp\left(\frac{\lVert u\rVert^2}{2}
+      +i\sum_j\sqrt{\kappa_j}\,u_j x_j\right).
+$$
+The Gaussian characteristic function gives
+$$
+  \langle C(u),C(v)\rangle=e^{u\cdot v},\qquad
+  KC(u)=\rho C(ru),\qquad S C(u)=C(-u),
+$$
+where $(ru)_j=r_j u_j$ and $S$ reverses the field. For the middle identity the completed square gives noise variance $r_j$, and $r_j\kappa_j=1-r_j^2$. These vectors are total. Orthogonality of $f$ to all of them says that the Fourier transform of $\overline f h\,d\nu$ vanishes. The real and imaginary parts have zero Fourier transform by conjugation and reversal of the frequency. Uniqueness for finite positive measures applied to the two sides of each signed measure gives $f=0$ almost everywhere since $h>0$.
+
+Map $C(u)$ to the vector whose coordinate at occupation $n=(n_j)$ is
+$$
+  \prod_j\frac{u_j^{n_j}}{\sqrt{n_j!}},\qquad n_j\in\{0,1,\ldots\}.
+$$
+The exponential series gives the same inner products. Hence the map extends isometrically to the slice. One can use any injective labelling of the occupations and set the other coordinates to zero. In these coordinates $K$ multiplies by $\rho\prod_j r_j^{n_j}$ and parity by $(-1)^{\sum_j n_j}$. Continuity extends both formulas from the total family. In particular $\lVert K\rVert=\rho$, with equality attained at $C(0)$.
+
+Take a finite orthonormal family in the slice. At each occupation the sum of the squared moduli of its coordinates is at most one by Bessel's inequality. Sum the diagonal elements of $K^N$ and then exhaust a Hilbert basis. Including the vacuum for the lower bound gives
+$$
+  1\le\frac{\operatorname{Tr}K^N}{\rho^N}
+  \le\prod_{j=1}^{N_x-1}(1-r_j^N)^{-d}.
+$$
+Here the product displays the component multiplicity explicitly. For $0\le x\le1$ we have $x/2\le\operatorname{arsinh}x\le x$. The lower bound follows from $\operatorname{arsinh}x\ge\log(1+x)\ge x/(1+x)$. The sine chord bound and $\sin t\le t$ give
+$$
+  \frac{j}{L}\le\frac{\omega_j}{a}\le\frac{j\pi}{L},
+  \qquad \lim_{a\to0}\frac{\omega_j}{a}=\frac{j\pi}{L}
+$$
+for fixed $j$, by differentiation at zero. Put $q_*=e^{-P/L}$. Then $r_j^N\le q_*^j$, and $-\log(1-r_j^N)\le q_*^j/(1-q_*)$. Summing the geometric series proves
+$$
+  \exp\left(-\frac{d q_*}{(1-q_*)^2}\right)\le F_a\le1 .
+$$
+
+The script `code/check_toda_lean.py` checks the spatial basis in `lean/toda_lattice/SineBasis.lean`, the coherent vectors in `lean/toda_lattice/CoherentRow.lean`, the isometry in `lean/toda_lattice/FockRow.lean` and the trace estimate in `lean/toda_lattice/FreeHeat.lean`. The lower bound for $F_a$ is independent of the interacting matrix elements.
 
 ### A single refining sequence
 

@@ -272,6 +272,10 @@ For squared charge lengths below 4π, the interacting and free powers in the fix
 
 `Toda.OS.Refinement.toda_reconstruction` in `WickHamiltonian.lean` works with reference circumference one and a sequence of square meshes in a common Hilbert space. Its remaining analytic inputs are free continuity at zero, free compactness at positive times and convergence of the interacting matrix elements at positive times. It assumes contractive, parity-compatible embeddings and left inverses. It derives the semigroup, symmetry and a closed, densely defined Krein self-adjoint generator with a real minimal vacuum energy. It does not construct the embeddings or prove these inputs. See `AuditWeak.lean`.
 
+## Free occupation coordinates
+
+`Sine.basis` diagonalizes the actual spatial Dirichlet form. `Sine.gram`, `Sine.evolution` and `Sine.total` construct a total family of coherent vectors. `Sine.model_exists` embeds each row isometrically in occupation coordinates with any injective labelling. `Sine.Model.diagonal` and `Sine.Model.parity` act on all row vectors. `Sine.share_bounds` gives the uniform free vacuum fraction for any positive reference period. The namespace is `Toda.Cylinder.Sine`. See `AuditFreeModes.lean`.
+
 ## Checking the proofs
 
 To check all stages, run `lake exe cache get`, `lake build` and then

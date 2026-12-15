@@ -37,7 +37,8 @@ AbsKernel SignedGas SignedLimit PositiveTrace NormGas StableSteps RadiusOrder Fr
 CompactLevels OuterCircle Persist BlockRadius SpectralLimit NormVacuum WickBlocks WickLimit
 GridEvolution GridOrbit GridVacuum Collective GridWick
 PhaseGas OverlapOrder PhaseOrder TwistGas DiscHalf BoundedMul AnalyticStep DiscStep DiscRescale ShortTime
-CompactTail CompactEnd WickCompact FreeFraction LiftZero PositiveTimes RefiningRows WeakVacuum WickHamiltonian""".split()
+CompactTail CompactEnd WickCompact FreeFraction LiftZero PositiveTimes RefiningRows WeakVacuum WickHamiltonian
+SineModes SineBasis SineRates ModeGaussian RowAction GroundForm PacketAction VertexTotal PacketTotal CoherentRow OccupationSum GramIsometry FockVectors FockRow FockNorm FockTrace HeatProduct FreeHeat""".split()
 ALLOWED = {"propext", "Classical.choice", "Quot.sound"}
 
 
@@ -94,3 +95,4 @@ if __name__ == "__main__":
         audit("AuditGrid", "audit-grid.txt")
         audit("AuditShort", "audit-short.txt")
         audit("AuditWeak", "audit-weak.txt")
+        audit("AuditFreeModes", "audit-freemodes.txt")
