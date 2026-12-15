@@ -282,6 +282,14 @@ For squared charge lengths below 4π, the interacting and free powers in the fix
 
 `CommonRows.lean` embeds the slices in the closure of their nested occupation spaces. `CommonSign.lean` identifies their parities. `FreeContinuity.lean` and `FreeSmoothing.lean` prove the two free estimates. `TimeLimit.lean` and `TightToda.lean` extract a common subsequence by compactness at countably many times and continuity at zero. Convergence of interacting matrix elements is a consequence. Uniqueness across subsequences and identification with the continuum gas correlations remain open. See [AuditCommon.lean](AuditCommon.lean).
 
+## Full-sequence free limit and a test for interacting uniqueness
+
+`Model.onto` and `exact_share` prove the exact free product formula. `Schedule.free_evolution` gives the limit along the entire schedule with explicit matrix elements for finite-mode coherent vectors. See [FullModes.lean](FullModes.lean), [ExactHeat.lean](ExactHeat.lean) and [FreeEvolution.lean](FreeEvolution.lean).
+
+For the interacting problem, `Schedule.hamiltonian_of_orders` in [OrderHamiltonian.lean](OrderHamiltonian.lean) gives the full-sequence conclusion under convergence of each strictly positive Taylor order at short reciprocal times. Cauchy's estimate controls the tail uniformly in the cutoff. The zeroth order has been proved. `Schedule.probe_order` in [SlabCoefficient.lean](SlabCoefficient.lean) expresses every order as an explicit nonnegative sum over half rows, sites and species. `Schedule.grid_of_densities` in [SlabCriterion.lean](SlabCriterion.lean) reduces convergence to a comparison with the periodic density and pointwise limits at almost every tuple. The namespace for these results is `Toda.Cylinder.Sine`. See [AuditUniqueness.lean](AuditUniqueness.lean).
+
+[The covariance comparison](SlabLimit.md) gives the analytical argument proposed for the remaining hypotheses. Its status is recorded there.
+
 ## Checking the proofs
 
 To check all stages, run `lake exe cache get`, `lake build` and then

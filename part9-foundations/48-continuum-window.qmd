@@ -730,7 +730,73 @@ Set $U(0)=1$. The preceding reconstruction argument gives the semigroup, operato
 
 Square meshes of the stated kind exist at every rational $L=p/q>0$. Take $N_i=q(i+2)$ and $N_{x,i}=p(i+2)$ for positive integers $p,q$ and $i\ge0$. The script `code/check_toda_lean.py` checks the selection argument in `lean/toda_lattice/TimeClusters.lean` and `lean/toda_lattice/TimeLimit.lean`. It checks the application to the interacting rows in `lean/toda_lattice/TightToda.lean` and `lean/toda_lattice/SubsequenceToda.lean`, including the explicit meshes.
 
-The choice of subsequence in @thm-subsequence-vacuum may depend on the activities and the coupling. Uniqueness across subsequences and identification of the limiting field correlations with the continuum Coulomb gas remain open. In particular, convergence in operator norm at positive times alone does not justify passing to a trace.
+The choice of subsequence in @thm-subsequence-vacuum may depend on the activities and the coupling. We next reduce uniqueness to a fixed-order limit. Identification of the limiting field correlations with the continuum Coulomb gas remains open. In particular, convergence in operator norm at positive times alone does not justify passing to a trace.
+
+### The exact free normalization
+
+We first identify the free limit along the whole sequence. At fixed mesh the isometry into the occupation space is onto when the coordinates consist of just the occupations at that mesh. To see this, write $M_n(u)=\prod_j u_j^{n_j}/\sqrt{n_j!}$. A vector $x$ perpendicular to all the coherent vectors satisfies
+$$
+  \sum_n M_n(u)x_n=0
+$$
+for every real $u$. The series converges absolutely by Cauchy–Schwarz. Replacing just $u_j$ by $e^{-1}u_j$ multiplies the summand by $e^{-n_j}$. By iteration and linearity we can multiply by any polynomial in these factors and still get zero.
+
+Fix an occupation $m$. Use the polynomial
+$$
+  P_m(n)=\prod_j\left(1-(e^{-n_j}-e^{-m_j})^2\right).
+$$
+It lies in $[0,1]$ and equals one exactly at $m$. Multiply by $P_m(n)^k$ and let $k\to\infty$. Dominated convergence leaves $M_m(u)x_m=0$. Taking every $u_j=1$ gives $x_m=0$. This proves density. The range of the isometry is closed.
+
+We can therefore take the trace in the occupation basis. For $N$ rows and $d$ field components,
+$$
+  \operatorname{Tr}K^N=\rho^N\prod_{j=1}^{N_x-1}(1-r_j^N)^{-d},
+  \qquad F_a=\prod_{j=1}^{N_x-1}(1-r_j^N)^d .
+$$
+Keep the unit reference circumference. Put $\nu_j=j\pi/L$ and
+$$
+  B_L=\sum_{j\ge1}\log(1-e^{-\nu_j}).
+$$
+For fixed $j$, $r_j^N\to e^{-\nu_j}$. Extend the lattice logarithms by zero above the spatial cutoff. Their absolute values are bounded by $q_*^j/(1-q_*)$ with $q_*=e^{-1/L}$. Hence $F_a\to e^{d B_L}>0$. For $ka\to t$, the free vacuum multiplier $F_a^{ka}$ tends to $e^{td B_L}$.
+
+Take two real mode vectors $u,v$ with finite support. Iterating the coherent-vector formula gives
+$$
+  \langle C(u),G_i^{k_i}C(v)\rangle
+    \longrightarrow \exp\left(td B_L+\sum_j u_j v_j e^{-t\nu_j}\right).
+$$
+In the sum we count each component separately. This fixes the free evolution on the common space. Indeed the union of the coherent families is total there. Every subsequence has a further convergent subsequence by the compactness argument with empty charge set. All limits have the displayed matrix elements. Thus the whole sequence converges in norm at positive times and strongly at zero.
+
+The script `code/check_toda_lean.py` checks totality in `lean/toda_lattice/FullModes.lean`, the trace in `lean/toda_lattice/ExactHeat.lean`, the product limit in `lean/toda_lattice/HeatLimit.lean` and the free evolution in `lean/toda_lattice/FreeEvolution.lean`.
+
+### A fixed-order test for uniqueness
+
+Under the assumptions of @thm-subsequence-vacuum, take $D_i(\zeta)$ from the short-time comparison with $R=2$. For $t>0$ set $k_i=\lfloor t/a_i\rfloor+1$ and
+$$
+  f_i(\zeta)=\langle C(u),e_i D_i(\zeta)^{k_i}p_i C(v)\rangle,
+  \qquad b_{i,l}=\frac{f_i^{(l)}(0)}{2^l l!}.
+$$
+These quantities depend on $t,u,v$. Here $u,v$ have finite support as above. We have $f_i(1/2)=\sum_{l\ge0} b_{i,l}$. The term $b_{i,0}$ is the free matrix element just computed.
+
+It suffices to prove convergence of $b_{i,l}$ for each fixed $l\ge1$, each such pair $u,v$ and $t=1/(n+1)$ for all sufficiently large $n$. Indeed, for $|\zeta|\le1$ the short-time argument bounds $|f_i(\zeta)|$ by $M=\lVert C(u)\rVert\lVert C(v)\rVert e^{C_2(t+1)}$ for all sufficiently large $i$. Cauchy's estimate gives $|b_{i,l}|\le M2^{-l}$. Dominated convergence then gives convergence at the physical activity. No bound uniform in the endpoint vectors is needed.
+
+Two subsequential evolutions now agree at these reciprocal times by totality. They agree at all non-negative integer multiples by the semigroup law. Approximation from below by such multiples and strong continuity give equality at every $t\ge0$. Apply @thm-subsequence-vacuum to every subsequence. Each has a further subsequence with this same evolution. The convergence statements and vacuum-energy limit therefore hold on the full sequence under the fixed-order hypothesis.
+
+The script `code/check_toda_lean.py` checks the Taylor bound in `lean/toda_lattice/DiscOrders.lean` and `lean/toda_lattice/ActivityTests.lean`, uniqueness in `lean/toda_lattice/TestSelection.lean` and the zeroth order in `lean/toda_lattice/OrderZero.lean`. The implication `hamiltonian_of_orders` in `lean/toda_lattice/OrderHamiltonian.lean` still requires the positive-order limits. The earlier convergence of periodic gas coefficients does not directly give them. The matrix elements have coherent boundary vectors at the two ends of a time interval.
+
+### The positive orders as finite sums
+
+Here is an explicit version of the remaining limits. Work on one mesh and let $B$ be the orthogonal change from row coordinates to sine coordinates. A row charge $q$ acts by multiplication by $e^{i q\cdot x}$. Put $p_j=(Bq)_j/\sqrt{\kappa_j}$. From the definition of the coherent vector this multiplication sends
+$$
+   C(v)\longmapsto
+   \exp(-v\cdot p-\lVert p\rVert^2/2)\,C(v+p).
+$$
+Following the charge by $h$ free steps adds the factor $\lVert V_{a,0}\rVert^h$ and replaces the parameter $v+p$ by $D_h(v+p)$, where $(D_hw)_j=r_j^h w_j$. Start at $v$. At the end pair with $C(u)$, giving the factor $\exp(u\cdot w)$ for the final parameter $w$. This computes a strictly positive real matrix element for every ordered list of charges and free gaps. Zero gaps and repeated charges are allowed.
+
+To compute $b_{i,l}$, take $k_i$ successive pairs of half rows in order from the ket to the bra. The free gaps after the two halves of each pair are $1,0$. Start with charge zero on each half row. Make $l$ ordered choices, each of a half row, an interior site and a species. Add the charge of the species at that site to the charge of the chosen half row. For each list of choices multiply the matrix element above by the product of their row activities, including the area and Wick factors. Sum over all choices and divide by $2^l l!$.
+
+Indeed the multiplier on a half row with accumulated charge $q$ is $\exp(\zeta X)e^{i q\cdot x}$. Differentiation inserts $X$. Its vertex expansion makes one more choice of site and species. The product rule sums over the half rows. Iteration and evaluation at zero give the stated sum. All summands are non-negative. In particular the two end rows each carry only half the activity of an interior row after the division by $2^l$.
+
+The script `code/check_toda_lean.py` checks the charge shift in `lean/toda_lattice/ChargeShift.lean`, the matrix element in `lean/toda_lattice/SlabMatrix.lean` and the differentiated product in `lean/toda_lattice/SlabOrders.lean`. In `lean/toda_lattice/SlabCoefficient.lean`, `probe_order` identifies the sum with the Taylor term once the mesh contains the endpoint modes. The hypothesis `GasLimits` asks for convergence of these real sums at fixed positive order. It suffices for `hamiltonian_of_orders` by `positive_of_gas`.
+
+For this last limit one may use the periodic gas majorant at each order separately. At order $l$ write the sum as $a_i^{2l}\sum_x f_i(x)$ over ordered $l$-tuples of cylinder sites, extending by zero outside the time interval. It suffices to show that the cell values converge almost everywhere and that $|f_i(x)|$ is eventually bounded by $B$ times the periodic gas density at the same sites. The latter includes the species sum and $1/l!$. The constant $B$ can depend on $l,t,u,v$. Indeed the lattice nearest-neighbour bound supplies an integrable majorant at fixed $l$. The cells have area $a_i^2$ and eventually cover every interior point. Dominated convergence applies to the cell functions. The script `code/check_toda_lean.py` checks this implication in `lean/toda_lattice/SlabDominated.lean` and `lean/toda_lattice/SlabCriterion.lean`. Verifying the pointwise hypotheses for the inserted rows remains a separate step.
 
 ## Exercises {#sec-continuum-window-exercises}
 

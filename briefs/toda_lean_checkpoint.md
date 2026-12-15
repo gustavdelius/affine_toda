@@ -31,3 +31,6 @@
 - VIII. Constructed parity-compatible slice embeddings into the common space, proved free continuity and compactness and reduced reconstruction to matrix elements. Viking 39533435 checked 50 theorems.
 - VIII. Used compactness and short-time control to select a single subsequence for all positive times and all vectors. Constructed a finite-volume Hamiltonian and real vacuum energy for β² < 2π. Viking 39533445 checked 65 theorems including the 15 selection and application results.
 - Full verification. Viking 39533448 built all 258 Part IX modules on Lean 4.36.0 and checked all 26 axiom reports for 1061 distinct theorems. Uniqueness across subsequences and identification of continuum correlations remain open.
+- VIII. Verified exact free normalization, full free convergence and the reduction of interacting uniqueness to positive Taylor orders. Viking 39533806 checked the inserted-row formula, Taylor identification and dominated quadrature.
+- VIII. Reduced all remaining integral convergence to the pointwise SlabDensities comparison. The analytical proof draft is in lean/toda_lattice/SlabLimit.md. The image-kernel calculation and the regrouping of the ordered sums are next.
+- Full verification. Viking 39533864 built all 283 Part IX modules with Lean 4.36.0 and checked all 27 reports for 1147 distinct theorems.
