@@ -9,6 +9,8 @@
 
 This chapter gives the imaginary-coupling theories a non-perturbative definition on a lattice and proves four structural theorems about it. The proofs are short and use only the positivity of the fugacities and the symmetry $\Theta$ of @sec-real-imaginary. They are the field-theoretic versions of the finite-dimensional statements of @sec-non-hermitian.
 
+**Formal proofs.** Most statements of this chapter and of the next two chapters also have formal proofs. They are written in the proof assistant Lean 4 with its mathematics library Mathlib, and are in `lean/toda_lattice/`. Every theorem, proposition and lemma in these three chapters is followed by a line **Formal proof.** It names the Lean theorem and says whether that theorem proves the statement completely or in part, or that there is no formal proof. "Complete" means that the Lean theorem, read with its definitions, implies the printed statement under hypotheses no stronger than the printed ones. Often it proves more. This comparison of the printed and the formal statement was made by reading them; it is not itself checked by machine. The script `code/check_toda_lean.py` rebuilds the proofs and checks the axioms they use. Each audited theorem depends only on the three standard axioms of Lean's classical logic: propositional extensionality, choice and the soundness of quotients. So no step is left unproved. The longer paragraphs headed **Details of the formal proof** or **Scope of the formal proof** describe how a formal proof differs from the printed one. The lattices of @sec-definition have a spacing that divides both lengths of the cylinder. They become arbitrarily fine only when the ratio of the two lengths is rational. The continuum limits of @sec-continuum-limit and @sec-continuum-window are therefore statements about such cylinders, in print and in Lean.
+
 ## Definition {#sec-definition}
 
 Fix a lattice spacing $a$ and integers $N_t$ and $N_x$. Let
@@ -42,6 +44,8 @@ and $\int F\,e^{-a^2\sum V}d\mu_0$ exist for every $F\in L^1(d\mu_0)$.
 
 :::
 
+**Formal proof.** Complete: `Toda.Cylinder.existence` in `lean/toda_lattice/Cylinder.lean`, for arbitrary real charge vectors and for non-negative fugacities that may depend on the site.
+
 ::: {.proof}
 $\operatorname{Re}V(\vec\phi)=-z\sum_jn_j(\cos\beta\vec\alpha_j\cdot\vec\phi-1)\ge0$. So $\lvert e^{-a^2\sum V}\rvert=e^{-a^2\sum\operatorname{Re}V}\le1$.
 
@@ -62,6 +66,8 @@ Each Gaussian factor lies in $(0,1]$. The coefficients are non-negative and the 
 
 :::
 
+**Formal proof.** Complete: `Toda.Cylinder.coulomb_gas_formula` in `lean/toda_lattice/TodaLattice.lean`, with the bound on each Gaussian factor in `Toda.boltzmann_bounds` in `lean/toda_lattice/Gas.lean`.
+
 More generally, for any real vectors $\vec w_1,\dots,\vec w_M$ and sites $v_1,\dots,v_M$, the quantity
 
 $$
@@ -81,7 +87,7 @@ The exponent is minus a positive-semidefinite quadratic form (the covariance $C\
 
 :::
 
-**Formal proof.** The Lean project in `lean/toda_lattice/` proves @thm-bounded-weight and @thm-coulomb-gas for arbitrary real vector charges. `Gas.lean` proves the integrability and Gaussian expansion. `Cylinder.lean` constructs the covariance as the inverse of the Dirichlet lattice Laplacian. `Toda.Cylinder.coulomb_gas_formula` in `TodaLattice.lean` gives (-@eq-coulomb-gas), including the constant term in the potential. `code/check_toda_lean.py` rebuilds the proofs and checks their axiom dependencies.
+**Details of the formal proof.** The Lean project in `lean/toda_lattice/` proves @thm-bounded-weight and @thm-coulomb-gas for arbitrary real vector charges. `Gas.lean` proves the integrability and Gaussian expansion. `Cylinder.lean` constructs the covariance as the inverse of the Dirichlet lattice Laplacian. `Toda.Cylinder.coulomb_gas_formula` in `TodaLattice.lean` gives (-@eq-coulomb-gas), including the constant term in the potential. `code/check_toda_lean.py` rebuilds the proofs and checks their axiom dependencies.
 
 **Interpretation.** Integrating out the free field turns the imaginary-coupling ATFT into the grand-canonical ensemble of a **multi-component lattice Coulomb gas**. The charges are the affine roots $\beta\vec\alpha_j$, the fugacities $a^2zn_j$ are positive, and the Boltzmann weights are real. The "complex action" is a property of the field representation, not of the statistical model: the natural observables (vertex operators) have positive, real correlation sums.
 
@@ -114,6 +120,8 @@ The overall normalization of the one-step kernel cancels in the ratio. We prove 
 4. The spectrum of $T$, with algebraic multiplicities, is invariant under complex conjugation.
 
 :::
+
+**Formal proof.** Partial: `Toda.Cylinder.transfer_vacuum` in `lean/toda_lattice/TodaTransfer.lean` proves all four parts for the transfer operator on $L^2(\nu)$, the Gaussian representation of the proof below. The unitary map from $L^2(\nu)$ to Lebesgue space, which carries this operator, its parity and its conjugation to $T$, $P$ and $\Theta$, is not formalized.
 
 ::: {.proof}
 1. Write $x,y$ for two fields on a spatial slice. Let $\nu$ be the centred spatial Gaussian with covariance the inverse Dirichlet Laplacian tensored with the identity in field space. Its density contains the spatial-gradient term. Multiplication by the square root of this density maps $L^2(\nu)$ unitarily onto the Lebesgue space. In the Gaussian representation we choose the overall constant so that the kernel is
@@ -174,6 +182,8 @@ The script `code/check_toda_lean.py` checks the two path integrals in `lean/toda
 **[Theorem]** The spectral radius $\rho(T)$ is positive and is an eigenvalue of $T$. Consequently the lattice vacuum energy $E_0=-a^{-1}\ln\rho(T)$ is real, and every energy $E=-a^{-1}\ln\lambda$ with $\lambda\in\sigma(T)\setminus\{0\}$ satisfies $\operatorname{Re}E\ge E_0$.
 
 :::
+
+**Formal proof.** Partial: `Toda.Cylinder.transfer_vacuum` in `lean/toda_lattice/TodaTransfer.lean` proves the statement for the transfer operator on $L^2(\nu)$, as for @thm-krein-transfer. The unitary map to Lebesgue space, which preserves the spectrum, is not formalized.
 
 ::: {.proof}
 By Lidskii's theorem,

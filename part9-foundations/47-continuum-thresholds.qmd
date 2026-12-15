@@ -97,6 +97,8 @@ Pointwise Wick ordering removes exactly the diagonal terms $k=l$; pairs $k\ne l$
 
 :::
 
+**Formal proof.** Complete: `Toda.Cluster.finite_volume_existence` in `lean/toda_lattice/Existence.lean` proves both parts, for any real vectors $\vec\alpha_j$ with $\lvert\vec\alpha_j\rvert^2\le2$ of which two have inner product at most $-1$. Its scope is described after @thm-window.
+
 Condition (-@eq-external-charge-condition) says that no cluster collapsing onto an external charge is divergent. Each ingredient of the proposition is necessary: @prp-necessity shows that part 1 fails for a site-independent Wick constant when $\beta^2\ge2\pi$, that $Z_\Lambda$ itself tends to zero, and that part 2 fails whenever (-@eq-external-charge-condition) is violated with $\lvert S\rvert=1$. @prp-uv-divergence shows that part 1 fails for $\beta^2\ge\beta^2_{\rm UV}$.
 
 ::: {#cnj-correlation-range}
@@ -196,6 +198,8 @@ For (G5) use the exit decomposition $G_B(x,y)=C_a(x,y)-C_a(\mu_x,y)$ of @lem-ove
 
 :::
 
+**Formal proof.** None.
+
 ::: {.proof}
 1. By (G3), sites with $m\ge\min(N_x,N_t)/4$ have $C_a(u,u)\ge\frac1{2\pi}\ln\frac{\min(N_x,N_t)}4-K$. They occupy a fixed fraction of $\Omega$, so $a^2\sum_uz_{a,j}(u)\ge c\,z\,a^{-\kappa\lvert\vec\alpha_j\rvert^2}\to\infty$.
 2. By @thm-coulomb-gas every term of (-@eq-coulomb-gas) is positive, so the series is at least its $N=1$ term. Keep only a long simple root $\vec\alpha_{j_0}$, which every affine algebra has; then $\lvert q_{j_0}\rvert^2=2\beta^2$. By (G3), a site at lattice distance $m\le N_x/2$ from a wall has $C_a(u,u)\le\frac1{2\pi}\ln(2m)+K$. There are $L_t/a$ such sites for each $m$, so the $N=1$ term is at least
@@ -222,6 +226,8 @@ Then parts 1 and 2 of @prp-continuum-limit hold, for every affine algebra. Unifo
 
 :::
 
+**Formal proof.** Complete: `Toda.NN.Grid.finite_volume` in `lean/toda_lattice/FiniteVolume.lean` proves parts 1 and 2 for any real vectors with $\lvert\vec\alpha_j\rvert^2\le2$. `Toda.NN.term_pos` and `Toda.NN.term_bound` in `lean/toda_lattice/PositiveTerms.lean` give the positivity of the terms and the bound, the latter on every mesh whose cells contain the insertion points, which includes every sufficiently fine mesh.
+
 For sine-Gordon, $\beta^2_{\rm UV}=2\pi$, so @thm-below-2pi covers the whole range of @prp-continuum-limit, consistent with @frohlich1976.
 
 ::: {#lem-newton}
@@ -234,6 +240,8 @@ $$
 
 :::
 
+**Formal proof.** Complete: `Toda.Cylinder.newton_bound` in `lean/toda_lattice/NewtonBound.lean`, also for coincident sites.
+
 ::: {.proof}
 1. For $y\notin B_i$, the function $C_a(\cdot,y)$ is discrete harmonic on $B_i$ and vanishes on the Dirichlet rows. By optional stopping, $\sum_{y'}\mu_i(y')C_a(y',y)=C_a(s_i,y)$.
 2. The support of $\mu_i$ lies outside $B_i$, within distance $\rho_i+a$ of $s_i$. Since $\rho_i+\rho_{i'}+a<\lvert s_i-s_{i'}\rvert$, each point of $\operatorname{supp}\mu_{i'}$ lies outside $B_i$. Applying step 1 twice gives $C_a(\mu_i,\mu_{i'})=C_a(s_i,s_{i'})$ for $i\ne i'$.
@@ -242,7 +250,7 @@ $$
 
 :::
 
-**Formal proof.** In `lean/toda_lattice/NewtonBound.lean`, `Toda.Cylinder.newton_bound` also allows coincident sites. Each label at such a site has $\delta_i=0$, so its ball is empty and its charge stays at the site. The exterior maximum includes zero to account for killing. `Walk.lean` obtains the exit law by taking the limit of finite walks.
+**Details of the formal proof.** In `lean/toda_lattice/NewtonBound.lean`, `Toda.Cylinder.newton_bound` also allows coincident sites. Each label at such a site has $\delta_i=0$, so its ball is empty and its charge stays at the site. The exterior maximum includes zero to account for killing. `Walk.lean` obtains the exit law by taking the limit of finite walks.
 
 ::: {#lem-multiple-sites}
 ## Multiply occupied sites
@@ -253,6 +261,8 @@ $$
 where $\delta_s$ is as in @lem-newton and $k(s)$ is the charge at a singly occupied site.
 
 :::
+
+**Formal proof.** Complete, in a stronger form: `Toda.Cylinder.Mode.log_bound` in `lean/toda_lattice/GreenLog.lean` proves (G1), and given (G1), `Toda.Cylinder.wick_majorant` in `lean/toda_lattice/Majorant.lean` proves $W_a(u)\le\prod_k(6De^{2\pi K}/d_k)^{\gamma_k}$ for any $0<d_k\le D$ with $d_k\le\delta_k+2a$. Here $\delta_k$ is the separation of @lem-newton, taken to be zero for a charge that shares its site. The lemma is the case $d_k=\delta_s$ at singly occupied sites and $d_k=a$ at multiply occupied ones.
 
 ::: {.proof}
 1. Let $Q_s$ be the total charge at site $s$. Split the exponent of $W_a$ into on-site pairs and inter-site pairs, and apply @lem-newton to the inter-site part. The contribution of site $s$ is then at most
@@ -285,6 +295,8 @@ with $C$ depending only on $\gamma$ and $\Omega$.
 
 :::
 
+**Formal proof.** Complete: `Toda.NN.integral_bound` in `lean/toda_lattice/Integrability.lean`.
+
 ::: {.proof}
 Use the two opposite orders of the integrated points. Write $m=N+M$, $n=m+1$, $A=\max(1,d_0^{-2})$ and $k(x,y)=1/(n\lvert x-y\rvert^2)$. Work off the diagonals. Let $b_i$ be the maximum of $A$ and all $k(x_i,v_j)$. Let $u_i$ be the maximum of $b_i$ and all $k(x_i,x_l)$ with $l<i$. Define $w_i$ in the same way with $l>i$.
 
@@ -307,7 +319,7 @@ Use the two opposite orders of the integrated points. Write $m=N+M$, $n=m+1$, $A
 
 :::
 
-**Formal proof.** `Toda.NN.integral_bound` in `lean/toda_lattice/Integrability.lean` proves @lem-nn-integral, including almost-everywhere finiteness on the periodic cylinder. `code/check_toda_lean.py` checks both lemmas. The same script checks the finite-volume limit below.
+**Details of the formal proof.** `Toda.NN.integral_bound` in `lean/toda_lattice/Integrability.lean` proves @lem-nn-integral, including almost-everywhere finiteness on the periodic cylinder. `code/check_toda_lean.py` checks both lemmas. The same script checks the finite-volume limit below.
 
 ::: {.proof}
 ## @thm-below-2pi
@@ -328,6 +340,8 @@ The proof takes half-open cells centred on the sites. Every interior point event
 **[Theorem]** With pointwise Wick ordering and $\beta^2\ge\beta^2_{\rm UV}(\hat g)$, $\Xi_a\to\infty$ as $a\to0$. So additional counterterms are necessary at and above the first collapse threshold.
 
 :::
+
+**Formal proof.** Complete: `Toda.Cluster.Shell.uv_divergence` in `lean/toda_lattice/Divergence.lean`, along any sequence of meshes with $a\to0$ and for any real vectors with $\lvert\vec\alpha_j\rvert^2\le2$ of which two have inner product at most $-1$.
 
 ::: {.proof}
 1. Pick a cluster $S=(j_1,\dots,j_n)$ with $\kappa D(S)\ge2(n-1)$, where $D(S)=\sum_k\lvert\vec\alpha_{j_k}\rvert^2-\lvert\sum_k\vec\alpha_{j_k}\rvert^2>0$. Every term of (-@eq-wicked-partition) is positive, so $\Xi_a$ is at least the $n$-th term restricted to the species sequence of $S$ and to configurations in $B^n$, for a small closed disc $B\subset\Omega$.

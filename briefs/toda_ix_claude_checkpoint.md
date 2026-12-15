@@ -90,3 +90,4 @@ Outputs that contain FAIL lines and have **not** been analysed (script bug or re
 - CORRECTION: the coordinator's rejection of item2b F3 was wrong. 48:685 does say "nested in order of increasing spatial width"; the earlier grep needed 60 characters after the match and the phrase ends the line. F3 is verified and integrated.
 - Edited: ch. 45, 47, 48, 50, Outlook, App. E, references.bib (trotter1958), code/README.md, lean/toda_lattice/README.md; regenerated part9-foundations/figures/ch45_f33_gap_map.svg (6 PASS).
 - Reviewer scripts rerun from briefs/toda_ix_claude_scripts/: all 29 reproduce their recorded PASS/FAIL counts. check-refs passes; HTML scratch render clean. Integration recorded in the report.
+- Follow-up: GKR Remark (1) and Jakóbczyk–Strocchi read from editor-supplied PDFs; ch. 48 Notes updated ("closed surfaces" removed, J–S cited, new key jakobczyk1988).

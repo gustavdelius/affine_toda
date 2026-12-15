@@ -26,6 +26,8 @@ Each main statement from Part V on carries a status label:
 
 In Parts I–VIII, **Formal proof.** paragraphs name the Lean theorems for selected results, link their source files and distinguish complete proofs from partial ones. The [book index](lean/affine_toda/BOOK.md) maps the notes to the [Lean project](lean/affine_toda/). The comparison with the printed statements requires mathematical judgement. The status labels describe the printed arguments.
 
+In chapters 46–48 (Part IX) a line **Formal proof.** after each theorem, proposition and lemma says whether a Lean proof in [`lean/toda_lattice/`](lean/toda_lattice/) covers the printed statement completely, in part, or not at all. The status label is not changed by a formal proof.
+
 The record of what has been checked, and how, is in [`briefs/`](briefs/) (for example `briefs/referee_textbook.md`, and `briefs/referee_half_line_*.md` for Part VII).
 
 ## Contents
@@ -55,6 +57,7 @@ The book's own list of its original results is [Appendix E](appendices/E-origina
 | `lecture-notes/` | Lecture notes that accompany the book, each a Quarto book of its own: `lecture-notes/half-line/` (on Part VII, drafted by Gemini), `lecture-notes/defects/` and `lecture-notes/defects-gemini/` (both on Part VIII; the second was drafted by Gemini), with `lecture-notes/book-links.lua`, which turns `[text](book:<id>)` into links to the published book, and `lecture-notes/_navbar.yml`, the navbar the courses share |
 | `code/` | All the book's check scripts. Flat scripts check Parts I–IV, VII and VIII, appendix A and parts of Part IX; subdirectories hold the larger computations |
 | [`lean/affine_toda/`](lean/affine_toda/) | Formal proofs for Parts I–VIII, with their dependencies, guides and axiom reports |
+| [`lean/toda_lattice/`](lean/toda_lattice/) | Formal proofs for Part IX, including the finite-volume limit and the continuum Hamiltonian |
 | `code/figures/` | Scripts that draw the figures and check the formulas they plot |
 | `code/lectures/` | Check and figure scripts of the lecture notes; see its `README.md` |
 | `code/hirota/`, `oneloop/`, `thimbles/` | Hirota fluctuations, Jordan types, one-loop soliton masses and thimbles (Part V) |

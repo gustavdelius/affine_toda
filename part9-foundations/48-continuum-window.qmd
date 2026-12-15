@@ -21,6 +21,8 @@ By @sec-collapse-thresholds this window is non-empty for every algebra except $a
 
 :::
 
+**Formal proof.** None.
+
 ::: {.proof}
 Near the diagonal, $e^{2\beta^2G_\Omega(x,y)}\ge c\lvert x-y\rvert^{-\beta^2/\pi}$, which is not integrable in two dimensions for $\beta^2\ge2\pi$. The lattice statements follow by Fatou and (G2).
 
@@ -50,6 +52,8 @@ $$
 with $C$ depending only on $m$, $\gamma$ and $\Omega$.
 
 :::
+
+**Formal proof.** Complete: `Toda.NN.nth_neighbour_integral` in `lean/toda_lattice/NthNeighbour.lean`.
 
 For $m=1$ this is @lem-nn-integral. The exponent $\gamma/2$ is the natural one, since typical $m$-th-neighbour distances are of order $N^{-1/2}$. The range of $\gamma$ is the local-integrability range: a collapse of $m+1$ points costs $r^{-(m+1)\gamma}$ against a measure $r^{2m}$. We give two proofs. The first averages the one-point integration argument over all orders. The second introduces the cluster decomposition used later.
 
@@ -151,6 +155,8 @@ $$ {#eq-overlap-identity}
 
 :::
 
+**Formal proof.** Complete: `Toda.Newton.overlap_eq` and `Toda.Newton.overlap_identity` in `lean/toda_lattice/Overlap.lean`, for any lattice Laplacian with killing and any regions in place of the balls.
+
 ::: {.proof}
 1. By the strong Markov property at the exit time from $B_k$, $C_a(x_k,y)-C_a(\mu_k,y)=G_{B_k}(x_k,y)$ for $y\in B_k$, and $0$ for $y\notin B_k$.
 2. Apply this with $y=x_l$. Then apply it with the roles of $k$ and $l$ exchanged, inside the $\mu_k$-average, using the symmetry of $C_a$. This gives the formula for $\Delta_{kl}$.
@@ -173,6 +179,8 @@ $$
 with $c$ depending only on $m$, $\beta$, $\Omega$ and the external charges, and not on the radii. The bound keeps both the attractive pairs ($D_{kl}>0$) and the repulsive pairs ($D_{kl}<0$) inside each set.
 
 :::
+
+**Formal proof.** Complete: `Toda.Cylinder.Mode.unit_majorant` in `lean/toda_lattice/UnitMajorant.lean`, with radii up to $D$ in place of $d_0$.
 
 ::: {.proof}
 1. Apply @lem-overlap, giving every charge of $B$ the radius $\rho'_B$ centred at its own position, and drop $-\frac12\langle\nu,C_a\nu\rangle\le0$.
@@ -219,6 +227,8 @@ $$
 $$
 
 :::
+
+**Formal proof.** Complete: `Toda.Cluster.Geometry.tightness` in `lean/toda_lattice/Tightness.lean`, for any capped pseudometric.
 
 ::: {.proof}
 Put $r=2\hat R_B$. If $R_B=D$ the claim follows immediately. Otherwise adjoin to $B$ a closest exterior label. All labels of the resulting set $S$ lie within $r$ of $x_k$, by tightness of $B$.
@@ -296,6 +306,8 @@ where $h$ and $C$ refer to the root.
 
 :::
 
+**Formal proof.** Complete, with the sharper constant below: `Toda.Scales.Forest.nested_bound` in `lean/toda_lattice/Nested.lean`, also for forests.
+
 ::: {.proof}
 Induct from the leaves up. If the bound holds for the children of $j$, the integrand at $j$ is at most a constant times $s^{2h_j-1}\hat s^{-C_j}$. For $t\le b$ the integral of this is $b^{-C_j}t^{2h_j}/2h_j$. For $t>b$ it is at most $b^{E_j}/2h_j+t^{E_j}/E_j\le2t^{E_j}/\min(E_j,2h_j)$, and $t^{E_j}=t^{2h_j}\hat t^{-C_j}$.
 
@@ -318,6 +330,8 @@ $$
 $$ {#eq-cluster-bound}
 
 :::
+
+**Formal proof.** Partial: `Toda.Cluster.cluster_bound` in `lean/toda_lattice/UniformCluster.lean`, with the range of $p$ from `Toda.Cluster.parameters` in `lean/toda_lattice/WideWindow.lean`. It covers only meshes whose cells contain the insertion points, which includes every sufficiently fine mesh, and it gives the constants for each $p$ separately.
 
 For $p=1$ this is (S1) with $\theta=\kappa$. For each $N$, a bound in $L^p$ with $p>1$, uniform in $a$, gives uniform integrability, which is (S2).
 
@@ -402,6 +416,8 @@ The signed exponents are essential. For example, in $a_4^{(1)}$ a unit $\{\vec\a
 
 :::
 
+**Formal proof.** Complete: `Toda.Cluster.finite_volume_existence` in `lean/toda_lattice/Existence.lean`. Its scope is described below.
+
 ::: {.proof}
 Here $a$ runs over values with $L_t/a$ and $L_x/a$ integers, and $W_a(u(x))$ is set to $0$ outside the cells. By @thm-cluster-bound with $p=1$, the $N$-th term of $\Xi_a(w,v)$ is at most $C_0 C^NN!^{\kappa}/N!$, uniformly in $a$, and this is summable because $\kappa<1$. For each $N$, @thm-cluster-bound with some $p>1$ makes $x\mapsto W_a(u(x))$ uniformly integrable as $a\to0$. For almost every $x$, $W_a(u(x))\to W(x)$ by (G2). Vitali's theorem gives convergence of each term, and Tannery's theorem gives convergence of the series. The limiting terms are positive and finite, and $\lim\Xi_a\ge1$, so the normalized correlation functions converge.
 
@@ -421,6 +437,8 @@ Here $a$ runs over values with $L_t/a$ and $L_x/a$ integers, and $W_a(u(x))$ is 
 2. Conversely, if $\log\Xi_a(z)\le A(1+z^\rho)$ for all $z>0$ and all $a$, then $c_N(a)\le e^A(eA\rho)^{N/\rho}N!^{\,1-1/\rho}$ for $N\ge1$, which is (S1) with $\theta=1-1/\rho$.
 
 :::
+
+**Formal proof.** None.
 
 So (S1) holds for some $\theta<1$ if and only if the renormalized free energy at real fugacity grows at most polynomially in $z$, uniformly in $a$. In other words, (S1) is a stability bound. By @thm-cluster-bound it holds with $\theta=\kappa$, that is $\sup_a\log\Xi_a(z)\le A(1+z^{1/(1-\kappa)})$.
 
@@ -710,6 +728,8 @@ The script `code/check_toda_lean.py` checks the embeddings in `lean/toda_lattice
 The operators $U(t)$ are compact for $t>0$. The Hamiltonian $H$ defined by $U(t)=e^{-tH}$ is closed, densely defined and Krein self-adjoint for $S$. It has a unit eigenvector at a real energy $E_0$ with $E_0\le\operatorname{Re} E$ for every eigenvalue $E$. Along this subsequence $-N_i\log\rho(V_{a_i})\to E_0$.
 :::
 
+**Formal proof.** Complete: `Toda.Cylinder.Sine.Schedule.hamiltonian_subsequence` in `lean/toda_lattice/SubsequenceToda.lean`.
+
 ::: {.proof}
 Free continuity and free compactness hold by the two estimates just proved. The short-time comparison gives the same continuity at zero for $A_i$. We also have $\lVert A_i^k\rVert\le e^{C' k a_i}$ for a uniform $C'$. The compactness argument using a short free final interval applies to any sequence $k_i a_i\to t>0$, before imposing a limit on the matrix elements. Thus for fixed $x$ the vectors $A_i^{k_i}x$ have compact closure.
 
@@ -887,6 +907,8 @@ The script `code/check_toda_lean.py` checks the insertion formula in `lean/toda_
 **[Theorem]** Under the assumptions of @thm-subsequence-vacuum, the embedded powers converge along the whole sequence, in operator norm at positive times and strongly at zero. The real vacuum energy is the limit of $-N_i\log\rho(V_{a_i})$ along the whole sequence. The evolution is the same for all such sequences at fixed $L$ and fixed charges and activities.
 :::
 
+**Formal proof.** Complete: `Toda.Cylinder.Sine.Schedule.full_hamiltonian` and `Toda.Cylinder.Sine.Schedule.same_evolution` in `lean/toda_lattice/FullHamiltonian.lean`.
+
 ::: {.proof}
 Fix $0<t<1/2$, the order $l$ and the endpoint vectors $u,v$. Put $k=\lfloor t/a\rfloor+1$. Eventually $ka\le1/2$, so $k<N$. We verify the two hypotheses on the cell values of $f_a$.
 
@@ -917,4 +939,4 @@ The physical coupling $g=zR_\Omega^{x}$ of @sec-wick-ordering-statement has mass
 
 The cluster expansions used here are in the tradition of constructive field theory for Coulomb gases [@benfatto1982]. The window results are new here and have not yet been independently refereed (open problem 1 of @sec-open-problems).
 
-Approximating a semigroup by powers of operators on approximating spaces goes back to Trotter [-@trotter1958]. @sec-time-limit replaces convergence of generators by compactness and convergence of matrix elements. Guillarmou, Kupiainen and Rhodes [-@guillarmou2025] construct compactified imaginary Liouville theory for $\lVert q\rVert^2<4\pi$ in our normalization. Its Hamiltonian, the generator of dilations, is not self-adjoint. Yao [-@yao2026] extends the construction to higher-rank imaginary Toda theory. Both are conformal theories on closed surfaces, with no mass term and no walls. @thm-subsequence-vacuum and @thm-full-vacuum give a Krein self-adjoint Hamiltonian and a real vacuum energy for the massive theory on a Dirichlet interval. They are new here for non-Hermitian potentials. For sine-Gordon, whose potential is real, this coupling range belongs to classical constructive field theory [@frohlich1976]. Both theorems rest on the finite-volume limit of @thm-below-2pi.
+Approximating a semigroup by powers of operators on approximating spaces goes back to Trotter [-@trotter1958]. @sec-time-limit replaces convergence of generators by compactness and convergence of matrix elements. Without reflection positivity, Euclidean correlations still give a semigroup that is symmetric for an indefinite inner product, as Jakóbczyk and Strocchi [-@jakobczyk1988] showed in the axiomatic setting; @sec-reflected-kernel and @sec-time-limit realize this in a concrete model. Guillarmou, Kupiainen and Rhodes [-@guillarmou2025] construct compactified imaginary Liouville theory for $\lVert q\rVert^2<4\pi$ in our normalization, with Segal's gluing axioms. Its Hamiltonian, the generator of the semigroup of annuli, is not self-adjoint; they announce that it has discrete spectrum and non-trivial Jordan blocks. Yao [-@yao2026] extends the construction to higher-rank imaginary Toda theory. Both are conformal theories, with no mass term and no Dirichlet walls. @thm-subsequence-vacuum and @thm-full-vacuum give a Krein self-adjoint Hamiltonian and a real vacuum energy for the massive theory on a Dirichlet interval. They are new here for non-Hermitian potentials. For sine-Gordon, whose potential is real, this coupling range belongs to classical constructive field theory [@frohlich1976]. Both theorems rest on the finite-volume limit of @thm-below-2pi.
