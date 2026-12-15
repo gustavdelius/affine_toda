@@ -290,6 +290,10 @@ For the interacting problem, `Schedule.hamiltonian_of_orders` in [OrderHamiltoni
 
 [The covariance comparison](SlabLimit.md) gives the analytical argument proposed for the remaining hypotheses. Its status is recorded there.
 
+## Periodic and open covariances
+
+[SpatialGreen.lean](SpatialGreen.lean) inverts the cylinder Laplacian mode by mode. [ShiftCov.lean](ShiftCov.lean) identifies the free contraction of two point insertions. Their covariance difference is uniformly bounded up to half the circumference and converges even on the diagonal. See `delta_bound` in [ImageIdentity.lean](ImageIdentity.lean) and `Schedule.delta_limit` in [DeltaLimit.lean](DeltaLimit.lean). [ShiftLimit.lean](ShiftLimit.lean) gives the component bounds and limits. [ImageWick.lean](ImageWick.lean) compares the open quadratic factor with the periodic Wick interaction for any finite list, with bounds and convergence of the correction exponent. The audit is [AuditImages.lean](AuditImages.lean).
+
 ## Checking the proofs
 
 To check all stages, run `lake exe cache get`, `lake build` and then

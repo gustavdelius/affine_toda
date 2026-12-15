@@ -40,7 +40,8 @@ PhaseGas OverlapOrder PhaseOrder TwistGas DiscHalf BoundedMul AnalyticStep DiscS
 CompactTail CompactEnd WickCompact FreeFraction LiftZero PositiveTimes RefiningRows WeakVacuum WickHamiltonian
 SineModes SineBasis SineRates ModeGaussian RowAction GroundForm PacketAction VertexTotal PacketTotal CoherentRow OccupationSum GramIsometry FockVectors FockRow FockNorm FockTrace HeatProduct FreeHeat
 PadModes NestedModes CommonRows CommonSign RowPowers OccupationEnergy StrongModes FreeContinuity ModeCutoff FreeSmoothing ModeReconstruction TimeSamples TimeClusters TimeLimit TightToda SubsequenceToda
-DiscOrders CoherentTests ActivityTests TestSelection OrderCriterion ModePeak FullModes ExactHeat HeatLogs HeatLimit FreeTests FreeTestLimit OrderZero OrderHamiltonian FreeEvolution ChargeShift SlabWeights SlabMatrix HalfInsertion SlabDeriv SlabOrders SlabCoefficient SlabQuadrature SlabDominated SlabCriterion""".split()
+DiscOrders CoherentTests ActivityTests TestSelection OrderCriterion ModePeak FullModes ExactHeat HeatLogs HeatLimit FreeTests FreeTestLimit OrderZero OrderHamiltonian FreeEvolution ChargeShift SlabWeights SlabMatrix HalfInsertion SlabDeriv SlabOrders SlabCoefficient SlabQuadrature SlabDominated SlabCriterion
+ImageBound ImageLimit CycleMode SineResolution SpatialGreen CycleImages ImageIdentity DeltaLimit ShiftCov ShiftLimit ImageWick""".split()
 ALLOWED = {"propext", "Classical.choice", "Quot.sound"}
 
 
@@ -100,3 +101,4 @@ if __name__ == "__main__":
         audit("AuditFreeModes", "audit-freemodes.txt")
         audit("AuditCommon", "audit-common.txt")
         audit("AuditUniqueness", "audit-uniqueness.txt")
+        audit("AuditImages", "audit-images.txt")

@@ -798,6 +798,56 @@ The script `code/check_toda_lean.py` checks the charge shift in `lean/toda_latti
 
 For this last limit one may use the periodic gas majorant at each order separately. At order $l$ write the sum as $a_i^{2l}\sum_x f_i(x)$ over ordered $l$-tuples of cylinder sites, extending by zero outside the time interval. It suffices to show that the cell values converge almost everywhere and that $|f_i(x)|$ is eventually bounded by $B$ times the periodic gas density at the same sites. The latter includes the species sum and $1/l!$. The constant $B$ can depend on $l,t,u,v$. Indeed the lattice nearest-neighbour bound supplies an integrable majorant at fixed $l$. The cells have area $a_i^2$ and eventually cover every interior point. Dominated convergence applies to the cell functions. The script `code/check_toda_lean.py` checks this implication in `lean/toda_lattice/SlabDominated.lean` and `lean/toda_lattice/SlabCriterion.lean`. Verifying the pointwise hypotheses for the inserted rows remains a separate step.
 
+### The covariance on the time interval
+
+Take time circumference one, $N=1/a$ rows and $M=L/a$ spatial intervals. Number the interior sites and the spatial modes from $1$ to $M-1$. Write
+$$
+ b_j(x)=\sqrt{2/M}\sin(\pi jx/M),\qquad
+ \omega_j=2\operatorname{arsinh}\bigl(\sin(\pi j/(2M))\bigr),\qquad
+ r_j=e^{-\omega_j},\qquad \kappa_j=2\sinh\omega_j.
+$$
+The squared sines sum to $M/2$ by the geometric sum of the $M$-th roots of unity of frequency $j$. Thus a charge $q$ at site $x$ gives the shift $p_j=b_j(x)q/\sqrt{\kappa_j}$. For a second charge $q'$ at $y$ and a gap of $h$ steps we get
+$$
+  p\cdot D_h p'=(q\cdot q')C_a(h;x,y),\qquad
+  C_a(h;x,y)=\sum_j b_j(x)b_j(y)r_j^h/\kappa_j.
+$$
+This is the covariance between insertions in the free vacuum. The periodic Green function used for Wick ordering is instead
+$$
+ G_a(h;x,y)=\sum_j\frac{b_j(x)b_j(y)}{\kappa_j}
+                   \frac{r_j^h+r_j^{N-h}}{1-r_j^N},\qquad 0\le h<N.
+$$
+Indeed on each sine mode the time operator subtracts both shifts from multiplication by $r_j+r_j^{-1}$. It annihilates the last fraction away from zero. At zero it gives
+$$
+ \frac{(r_j+r_j^{-1})(1+r_j^N)-2(r_j+r_j^{N-1})}{1-r_j^N}
+ =\kappa_j.
+$$
+Completeness of the sine basis gives the required unit source.
+
+For $\Delta_a=G_a-C_a$ the numerator of the last fraction becomes $r_j^{N-h}+r_j^{N+h}$. If $0\le ah\le1/2$ then the absolute contribution of mode $j$ is at most
+$$
+ \frac{2e^{-j/(2L)}}{1-e^{-1/L}}.
+$$
+Indeed $\omega_j\ge j/M$ gives $2/(M\kappa_j)\le 1/j\le1$, and $N-h\ge N/2$. This bound is summable even at coincident sites. For $ah\to s$, $ax\to X$ and $ay\to Y$, put $\nu_j=j\pi/L$. Since $\omega_j/a\to\nu_j$ and $\kappa_j/a\to2\nu_j$, dominated convergence gives
+$$
+ \Delta_a(h;x,y)\longrightarrow
+ \sum_{j\ge1}\frac{\sin(\nu_j X)\sin(\nu_j Y)}{L\nu_j}
+       \frac{e^{-(1-s)\nu_j}+e^{-(1+s)\nu_j}}{1-e^{-\nu_j}}.
+$$
+We extend missing modes by zero. Each component of $p_j$ is bounded in absolute value by the corresponding absolute charge component divided by $\sqrt j$. For fixed $j$ the vector tends to $q\sin(\nu_j X)/\sqrt{L\nu_j}$. These bounds control the individual contractions that enter the fixed-order comparison.
+
+For a list of $l$ particles put $h_{ij}=|h_i-h_j|$, where $h_i$ is the row of particle $i$, and write $C_{ij}=C_a(h_{ij};x_i,x_j)$, with the same convention for $G$ and $\Delta$. The Wick factors give the identity
+$
+ \begin{aligned}
+ &\left(\prod_i e^{G_{ii}\lVert q_i\rVert^2/2}\right)
+    \exp\left(-\tfrac12\sum_{i,j} C_{ij}\,q_i\cdot q_j\right)\\
+ &\quad=\exp\left(-\tfrac12\sum_{i\ne j} G_{ij}\,q_i\cdot q_j\right)
+         \exp\left(\tfrac12\sum_{i,j}\Delta_{ij}\,q_i\cdot q_j\right).
+ \end{aligned}
+$
+Substitute $C=G-\Delta$ and cancel the $i=j$ terms in the periodic sum. The diagonal of $\Delta$ remains. Distinct particles at the same site still occur in both sums on the right. For fixed charges the second exponential is bounded uniformly in the mesh whenever $ah_{ij}\le1/2$ for all pairs. It converges when the scaled separations and positions converge.
+
+The script `code/check_toda_lean.py` checks the charge contractions in `lean/toda_lattice/ShiftCov.lean` and `lean/toda_lattice/ShiftLimit.lean`, the periodic inverse in `lean/toda_lattice/SpatialGreen.lean`, and the difference and its limit in `lean/toda_lattice/ImageIdentity.lean` and `lean/toda_lattice/DeltaLimit.lean`. The finite-list identity and the estimates on the correction exponent are in `lean/toda_lattice/ImageWick.lean`.
+
 ## Exercises {#sec-continuum-window-exercises}
 
 ::: {#exr-window-nonempty}

@@ -1,6 +1,6 @@
 # The finite-interval covariance comparison
 
-This is a working analytical proof for Milestone VIII. The target in Lean is `Schedule.SlabDensities` in [SlabCriterion.lean](SlabCriterion.lean). The reduction to this statement and the evaluation of the finite sums are checked. The verification of the hypotheses below still needs formalisation and independent review.
+This is a working analytical proof for Milestone VIII. The target in Lean is `Schedule.SlabDensities` in [SlabCriterion.lean](SlabCriterion.lean). The reduction to this statement and the evaluation of the finite sums are checked. The mode calculation, covariance comparison, Wick identity, component bounds and limits below are checked. The regrouping of the differentiated product and the almost-everywhere argument still need formalisation. This draft has not had independent review.
 
 ## Geometry and normalization
 
@@ -43,6 +43,8 @@ $$
  \qquad \nu_j=j\pi/L.
 $$
 This follows from $\omega_j/a\to\nu_j$ and $\kappa_j/a\to2\nu_j$. Extend absent modes by zero and use dominated convergence. The same estimates give $\|p_j\|\le\|q\|/\sqrt j$ and $p_j\to q\sin(\nu_jX)/\sqrt{L\nu_j}$ for fixed $j$. Only finitely many of these coordinates meet the endpoint vectors.
+
+The Lean proofs use the weaker summable majorant obtained by dropping $1/j$ in the image bound. See [ImageIdentity.lean](ImageIdentity.lean), [DeltaLimit.lean](DeltaLimit.lean) and [ShiftLimit.lean](ShiftLimit.lean). The indices of modes in Lean start at zero. For finite lists, [ImageWick.lean](ImageWick.lean) proves the Wick substitution below and bounds the correction exponent, including the diagonal.
 
 ## Collecting a fixed Taylor order
 
