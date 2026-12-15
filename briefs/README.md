@@ -218,3 +218,7 @@ The two-phase referee pass on `lecture-notes/half-line/` (branch `claude/referee
 |---|---|
 | `halfline_book_findings_integration.md` | Verdict, evidence and change for each finding (Rule 1 record) |
 | `halfline_book_findings_scripts/` | The integrator's own checks (`verify_findings.py`) and its log |
+
+## Part IX continuum Hamiltonian · 2026-12-15
+
+[Claude handover and review brief](toda_ix_claude_handover.md) for `codex/toda-lattice-lean` at `3c8b285`. Pending independent review of `lean/toda_lattice/`, the Part IX chapters on the twelve gaps, lattice, thresholds, continuum window and unitarity, and Appendix E. The main targets are `thm-subsequence-vacuum` and `thm-full-vacuum`. See the [proof checkpoint](toda_lean_checkpoint.md). The requested report is `briefs/toda_ix_claude_report.md`.
