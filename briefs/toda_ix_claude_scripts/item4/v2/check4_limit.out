@@ -1,0 +1,11 @@
+PASS continuum Delta (book display) = sum_{n!=0} strip Green at time |s+n| (L=3/2,2/3,sqrt2; incl. X=Y, s=0,1/2)  max err 9.86e-32
+PASS L=3/2 s=1/4,X=L/3,Y=2L/3: Delta_a -> continuum  errs 1.48e-05 3.70e-06 9.25e-07 2.31e-07 5.79e-08 ratios 3.99 4.00 4.00 4.00
+PASS L=3/2 diagonal s=0,X=Y=L/2: Delta_a -> continuum  errs 9.15e-05 2.28e-05 5.71e-06 1.43e-06 3.57e-07 ratios 4.01 4.00 4.00 4.00
+PASS L=3/2 s=1/2,X=Y=L/6: Delta_a -> continuum  errs 1.59e-04 3.94e-05 9.83e-06 2.46e-06 6.14e-07 ratios 4.03 4.01 4.00 4.00
+PASS L=2/3 s=1/4,X=L/3,Y=2L/3: Delta_a -> continuum  errs 2.70e-05 6.74e-06 1.69e-06 4.21e-07 1.05e-07 ratios 4.00 4.00 4.00 4.00
+PASS L=2/3 diagonal s=0,X=Y=L/2: Delta_a -> continuum  errs 3.10e-05 7.74e-06 1.94e-06 4.84e-07 1.21e-07 ratios 4.00 4.00 4.00 4.00
+PASS L=2/3 s=1/2,X=Y=L/6: Delta_a -> continuum  errs 4.70e-05 1.17e-05 2.91e-06 7.28e-07 1.82e-07 ratios 4.03 4.01 4.00 4.00
+PASS |p_j| <= |q|/sqrt(j) (per component), M<30
+PASS p_1 -> sin(nu X)/sqrt(L nu) (L=3/2, X=1/2)  2.2e-04 1.4e-05 8.7e-07 5.5e-08
+PASS p_2 -> sin(nu X)/sqrt(L nu) (L=3/2, X=1/2)  6.2e-04 3.9e-05 2.5e-06 1.5e-07
+PASS p_5 -> sin(nu X)/sqrt(L nu) (L=3/2, X=1/2)  2.3e-03 1.6e-04 9.7e-06 6.1e-07

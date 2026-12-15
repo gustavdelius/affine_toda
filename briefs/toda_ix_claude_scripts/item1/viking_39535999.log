@@ -1,0 +1,215 @@
+Job 39535999 on node011.viking2.yor.alces.network with 4 CPUs in /users/gwd2/scratch/affine-toda-lean/runs/job.q2gbMMN5
+Tue 15 Dec 14:05:41 UTC 2026
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Lake version 5.0.0-src+611c117 (Lean version 4.36.0)
+Restoring dependency archive
+Restoring project artifacts
+Checking ProbeItem1.lean
+⚠ [6477/6499] Replayed Gas
+warning: Gas.lean: imports `Mathlib.Probability.Distributions.Gaussian.Multivariate` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Gas.lean: imports `Mathlib.MeasureTheory.Integral.DominatedConvergence` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [6478/6499] Ran Gas:irArts
+warning: Gas.lean: imports `Mathlib.Probability.Distributions.Gaussian.Multivariate` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Gas.lean: imports `Mathlib.MeasureTheory.Integral.DominatedConvergence` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [6479/6499] Replayed Sites
+warning: Sites.lean: imports `Mathlib.Analysis.Matrix.Order` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [6480/6499] Ran Sites:irArts
+warning: Sites.lean: imports `Mathlib.Analysis.Matrix.Order` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [6483/6499] Replayed Exit
+warning: Exit.lean: imports `Mathlib.Analysis.InnerProductSpace.PiL2` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Exit.lean: imports `Mathlib.LinearAlgebra.Matrix.PosDef` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Exit.lean: imports `Mathlib.Tactic.Linarith` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [6484/6499] Ran Exit:irArts
+warning: Exit.lean: imports `Mathlib.Analysis.InnerProductSpace.PiL2` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Exit.lean: imports `Mathlib.LinearAlgebra.Matrix.PosDef` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Exit.lean: imports `Mathlib.Tactic.Linarith` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [6501/7122] Replayed NewtonBound
+warning: NewtonBound.lean: imports `Mathlib.Analysis.Normed.Lp.ProdLp` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: NewtonBound.lean: imports `Mathlib.Analysis.Normed.Group.AddCircle` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [6502/7122] Ran NewtonBound:irArts
+warning: NewtonBound.lean: imports `Mathlib.Analysis.Normed.Lp.ProdLp` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: NewtonBound.lean: imports `Mathlib.Analysis.Normed.Group.AddCircle` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [6503/7122] Replayed Chain
+warning: Chain.lean: imports `Mathlib.MeasureTheory.Integral.Marginal` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Chain.lean: imports `Mathlib.Analysis.SpecialFunctions.Pow.NNReal` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Chain.lean: imports `Mathlib.MeasureTheory.Function.SpecialFunctions.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Chain.lean: imports `Mathlib.Tactic.Linarith` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [6504/7122] Ran Chain:irArts
+warning: Chain.lean: imports `Mathlib.MeasureTheory.Integral.Marginal` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Chain.lean: imports `Mathlib.Analysis.SpecialFunctions.Pow.NNReal` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Chain.lean: imports `Mathlib.MeasureTheory.Function.SpecialFunctions.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Chain.lean: imports `Mathlib.Tactic.Linarith` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [6517/7122] Replayed Tail
+warning: Tail.lean: imports `Mathlib.Analysis.SpecialFunctions.Pow.Integral` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Tail.lean: imports `Mathlib.Analysis.SpecialFunctions.ImproperIntegrals` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [6518/7122] Ran Tail:irArts
+warning: Tail.lean: imports `Mathlib.Analysis.SpecialFunctions.Pow.Integral` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Tail.lean: imports `Mathlib.Analysis.SpecialFunctions.ImproperIntegrals` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [6525/7122] Replayed CylinderIntegral
+warning: CylinderIntegral.lean: imports `Mathlib.MeasureTheory.Integral.IntervalIntegral.Periodic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [6526/7122] Ran CylinderIntegral:irArts
+warning: CylinderIntegral.lean: imports `Mathlib.MeasureTheory.Integral.IntervalIntegral.Periodic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [6533/7122] Replayed Series
+warning: Series.lean: imports `Mathlib.Analysis.Normed.Group.Tannery` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Series.lean: imports `Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [6534/7122] Ran Series:irArts
+warning: Series.lean: imports `Mathlib.Analysis.Normed.Group.Tannery` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Series.lean: imports `Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [6571/7122] Replayed DirichletMode
+warning: DirichletMode.lean: imports `Mathlib.Analysis.SpecialFunctions.Arsinh` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [6572/7122] Ran DirichletMode:irArts
+warning: DirichletMode.lean: imports `Mathlib.Analysis.SpecialFunctions.Arsinh` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [6579/7122] Replayed FoldModes
+warning: FoldModes.lean: imports `Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [6580/7122] Ran FoldModes:irArts
+warning: FoldModes.lean: imports `Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [6589/7122] Replayed LowModes
+warning: LowModes.lean: imports `Mathlib.NumberTheory.Harmonic.Bounds` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: LowModes.lean: imports `Mathlib.Analysis.Real.Pi.Bounds` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [6590/7122] Ran LowModes:irArts
+warning: LowModes.lean: imports `Mathlib.NumberTheory.Harmonic.Bounds` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: LowModes.lean: imports `Mathlib.Analysis.Real.Pi.Bounds` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [6615/7122] Replayed Transfer
+warning: Transfer.lean: imports `Mathlib.Analysis.InnerProductSpace.Adjoint` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [6616/7122] Ran Transfer:irArts
+warning: Transfer.lean: imports `Mathlib.Analysis.InnerProductSpace.Adjoint` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [6617/7122] Replayed Symmetry
+warning: Symmetry.lean: imports `Mathlib.LinearAlgebra.Eigenspace.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [6618/7122] Ran Symmetry:irArts
+warning: Symmetry.lean: imports `Mathlib.LinearAlgebra.Eigenspace.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [6721/7122] Replayed ConeRadius
+warning: ConeRadius.lean: imports `Mathlib.Analysis.Normed.Operator.Compact.FredholmAlternative` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: ConeRadius.lean: imports `Mathlib.Analysis.Normed.Algebra.GelfandFormula` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [6722/7122] Ran ConeRadius:irArts
+warning: ConeRadius.lean: imports `Mathlib.Analysis.Normed.Operator.Compact.FredholmAlternative` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: ConeRadius.lean: imports `Mathlib.Analysis.Normed.Algebra.GelfandFormula` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [6729/7122] Replayed PlanePair
+warning: PlanePair.lean: imports `Mathlib.Analysis.Convex.Integral` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [6730/7122] Ran PlanePair:irArts
+warning: PlanePair.lean: imports `Mathlib.Analysis.Convex.Integral` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [6864/7122] Replayed NuclearTrace
+warning: NuclearTrace.lean: imports `Mathlib.Analysis.InnerProductSpace.l2Space` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: NuclearTrace.lean: imports `Mathlib.MeasureTheory.Measure.SeparableMeasure` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [6865/7122] Ran NuclearTrace:irArts
+warning: NuclearTrace.lean: imports `Mathlib.Analysis.InnerProductSpace.l2Space` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: NuclearTrace.lean: imports `Mathlib.MeasureTheory.Measure.SeparableMeasure` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [6900/7122] Replayed VertexTotal
+warning: VertexTotal.lean: imports `Mathlib.MeasureTheory.Function.AEEqOfLIntegral` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [6901/7122] Ran VertexTotal:irArts
+warning: VertexTotal.lean: imports `Mathlib.MeasureTheory.Function.AEEqOfLIntegral` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [6938/7122] Replayed Vitali
+warning: Vitali.lean: imports `Mathlib.MeasureTheory.Function.UniformIntegrable` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [6939/7122] Ran Vitali:irArts
+warning: Vitali.lean: imports `Mathlib.MeasureTheory.Function.UniformIntegrable` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [6940/7122] Replayed Moments
+warning: Moments.lean: imports `Mathlib.Analysis.MeanInequalitiesPow` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [6941/7122] Ran Moments:irArts
+warning: Moments.lean: imports `Mathlib.Analysis.MeanInequalitiesPow` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [6948/7122] Replayed ScaleIntegral
+warning: ScaleIntegral.lean: imports `Mathlib.Analysis.SpecialFunctions.Integrals.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [6949/7122] Ran ScaleIntegral:irArts
+warning: ScaleIntegral.lean: imports `Mathlib.Analysis.SpecialFunctions.Integrals.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [7080/7122] Replayed PositiveTrace
+warning: PositiveTrace.lean: imports `Mathlib.Analysis.CStarAlgebra.Spectrum` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PositiveTrace.lean: imports `Mathlib.Analysis.CStarAlgebra.ContinuousLinearMap` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [7081/7122] Ran PositiveTrace:irArts
+warning: PositiveTrace.lean: imports `Mathlib.Analysis.CStarAlgebra.Spectrum` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PositiveTrace.lean: imports `Mathlib.Analysis.CStarAlgebra.ContinuousLinearMap` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [7127/7347] Replayed BoundedMul
+warning: BoundedMul.lean: imports `Mathlib.Topology.ContinuousMap.Bounded.Normed` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: BoundedMul.lean: imports `Mathlib.Analysis.SpecialFunctions.ExpDeriv` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: BoundedMul.lean: imports `Mathlib.Analysis.Complex.Schwarz` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [7128/7347] Ran BoundedMul:irArts
+warning: BoundedMul.lean: imports `Mathlib.Topology.ContinuousMap.Bounded.Normed` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: BoundedMul.lean: imports `Mathlib.Analysis.SpecialFunctions.ExpDeriv` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: BoundedMul.lean: imports `Mathlib.Analysis.Complex.Schwarz` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [7149/7347] Replayed EvolutionVacuum
+warning: EvolutionVacuum.lean: imports `Mathlib.Analysis.SpecialFunctions.ExpDeriv` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: EvolutionVacuum.lean: imports `Mathlib.Analysis.Complex.RealDeriv` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [7150/7347] Ran EvolutionVacuum:irArts
+warning: EvolutionVacuum.lean: imports `Mathlib.Analysis.SpecialFunctions.ExpDeriv` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: EvolutionVacuum.lean: imports `Mathlib.Analysis.Complex.RealDeriv` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [7155/7347] Replayed Hamiltonian
+warning: Hamiltonian.lean: imports `Mathlib.Analysis.InnerProductSpace.Calculus` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Hamiltonian.lean: imports `Mathlib.Topology.Algebra.Module.LinearPMap` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [7156/7347] Ran Hamiltonian:irArts
+warning: Hamiltonian.lean: imports `Mathlib.Analysis.InnerProductSpace.Calculus` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Hamiltonian.lean: imports `Mathlib.Topology.Algebra.Module.LinearPMap` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [7157/7347] Replayed Primitive
+warning: Primitive.lean: imports `Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [7158/7347] Ran Primitive:irArts
+warning: Primitive.lean: imports `Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [7167/7347] Replayed CompactLevels
+warning: CompactLevels.lean: imports `Mathlib.Analysis.Complex.AbsMax` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CompactLevels.lean: imports `Mathlib.Analysis.InnerProductSpace.Projection.FiniteDimensional` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [7168/7347] Ran CompactLevels:irArts
+warning: CompactLevels.lean: imports `Mathlib.Analysis.Complex.AbsMax` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CompactLevels.lean: imports `Mathlib.Analysis.InnerProductSpace.Projection.FiniteDimensional` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [7259/7347] Replayed DiscOrders
+warning: DiscOrders.lean: imports `Mathlib.Analysis.Complex.TaylorSeries` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: DiscOrders.lean: imports `Mathlib.Analysis.Complex.Liouville` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [7260/7347] Ran DiscOrders:irArts
+warning: DiscOrders.lean: imports `Mathlib.Analysis.Complex.TaylorSeries` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: DiscOrders.lean: imports `Mathlib.Analysis.Complex.Liouville` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [7285/7347] Replayed SiteGaps
+warning: SiteGaps.lean: imports `Mathlib.Data.Nat.Dist` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [7286/7347] Ran SiteGaps:irArts
+warning: SiteGaps.lean: imports `Mathlib.Data.Nat.Dist` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [7299/7347] Replayed ImageIdentity
+warning: ImageIdentity.lean: imports `Mathlib.Data.Nat.Dist` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [7300/7347] Ran ImageIdentity:irArts
+warning: ImageIdentity.lean: imports `Mathlib.Data.Nat.Dist` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+@Schedule.full_hamiltonian : ∀ {L : ℝ} {J R : Type} [inst : Fintype J] [inst_1 : Fintype R] [inst_2 : DecidableEq R]
+  (b : Schedule L) (α : J → Toda.Field R) (β z : ℝ) (w : J → ℝ) (hz : 0 < z) (hw : ∀ (j : J), 0 < w j),
+  (∀ (j : J), ‖α j‖ ^ 2 ≤ 2) →
+    β ^ 2 < 2 * Real.pi →
+      have g := background α β z w hz hw;
+      ∃ U,
+        PositiveTimes ((b.rows R).step g) b.t U ∧
+          GridLimit ((b.rows R).step g) b.t U ∧
+            (∀ (t : ℝ), 0 < t → IsCompactOperator ⇑(U t)) ∧
+              Evolution U ∧
+                Reflects U (S R) ∧
+                  (hamiltonian U).domain.topologicalClosure = ⊤ ∧
+                    (hamiltonian U).IsClosed ∧
+                      (∀ (x y : H R), (x, y) ∈ (hamiltonian U).graph ↔ dualPair U (S R) x y) ∧
+                        ∃ E₀ v,
+                          ‖v‖ = 1 ∧
+                            Filter.Tendsto (fun i => -(↑(b.t i) + 1) * Real.log (scaledRadius ((b.rows R).m i) g))
+                                Filter.atTop (nhds E₀) ∧
+                              (v, ↑E₀ • v) ∈ (hamiltonian U).graph ∧
+                                ∀ (E : ℂ) (x : H R), x ≠ 0 → (x, E • x) ∈ (hamiltonian U).graph → E₀ ≤ E.re
+@Schedule.same_evolution : ∀ {L : ℝ} {J R : Type} [inst : Fintype J] [inst_1 : Fintype R] [inst_2 : DecidableEq R]
+  (b c : Schedule L) (g : GasData J R 0),
+  (∀ (j : J), ‖g.charge j‖ ^ 2 < 4 * Real.pi) →
+    ∀ {U V : ℝ → H R →L[ℂ] H R},
+      GridLimit ((b.rows R).step g) b.t U → GridLimit ((c.rows R).step g) c.t V → ∀ {t : ℝ}, 0 ≤ t → U t = V t
+'Toda.Cylinder.Sine.Schedule.full_hamiltonian' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Toda.Cylinder.Sine.Schedule.same_evolution' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Toda.Cylinder.Sine.Schedule.rational' depends on axioms: [propext, Classical.choice, Quot.sound]
+'probe_schedule_rational' depends on axioms: [propext, Classical.choice, Quot.sound]
+'probe_instance' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+real	0m22.253s
+user	0m6.946s
+sys	0m6.932s
+
+============================
+ Job utilisation efficiency
+============================
+
+Job ID: 39535999
+Cluster: viking2.yor.alces.network
+User/Group: gwd2/clusterusers
+State: COMPLETED (exit code 0)
+Nodes: 1
+Cores per node: 4
+CPU Utilized: 00:00:54
+CPU Efficiency: 24.11% of 00:03:44 core-walltime
+Job Wall-clock time: 00:00:56
+Memory Utilized: 125.34 MB
+Memory Efficiency: 0.77% of 16.00 GB
+ Requested wall clock time: 00:15:00
+    Actual wall clock time: 00:00:56
+Wall clock time efficiency: 6.2%
+           Job queued time: 00:00:17

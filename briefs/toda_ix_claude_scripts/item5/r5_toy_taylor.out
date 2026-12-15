@@ -1,0 +1,13 @@
+PASS toy Taylor = ordered sum/(2^l l!)  k=1 l=0  0.7284975056-0.01223704557j vs 0.7284975056-0.01223704557j
+PASS toy Taylor = ordered sum/(2^l l!)  k=1 l=1  1.818961864+2.432753405j vs 1.818961864+2.432753405j
+PASS toy Taylor = ordered sum/(2^l l!)  k=1 l=2  0.3752338701+2.589121882j vs 0.3752338701+2.589121882j
+PASS toy Taylor = ordered sum/(2^l l!)  k=1 l=3  -0.3614591454+0.04934292289j vs -0.3614591454+0.04934292289j
+PASS toy Taylor = ordered sum/(2^l l!)  k=2 l=0  1.640441846+1.018052548j vs 1.640441846+1.018052548j
+PASS toy Taylor = ordered sum/(2^l l!)  k=2 l=1  4.218163888+6.083894237j vs 4.218163888+6.083894237j
+PASS toy Taylor = ordered sum/(2^l l!)  k=2 l=2  0.9893313379+9.25247684j vs 0.9893313379+9.25247684j
+PASS toy Taylor = ordered sum/(2^l l!)  k=2 l=3  -2.438952053+2.81855066j vs -2.438952053+2.81855066j
+PASS toy Taylor = ordered sum/(2^l l!)  k=3 l=0  2.522265931+1.660711466j vs 2.522265931+1.660711466j
+PASS toy Taylor = ordered sum/(2^l l!)  k=3 l=1  7.744854006+11.77140587j vs 7.744854006+11.77140587j
+PASS toy Taylor = ordered sum/(2^l l!)  k=3 l=2  2.083149675+24.54632967j vs 2.083149675+24.54632967j
+PASS toy Taylor = ordered sum/(2^l l!)  k=3 l=3  -9.962439968+15.76334901j vs -9.962439968+15.76334901j
+PASS f(1/2) = sum_l f^(l)(0)/(2^l l!) (physical activity), k=2: 8.71650268+19.65894472j vs 8.71650268+19.65894472j

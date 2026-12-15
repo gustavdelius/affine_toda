@@ -1,0 +1,12 @@
+PASS: periodic Green mode formula = inverse cylinder Laplacian, N=6, M=9 (max err 3.9e-16)
+PASS: periodic Green mode formula = inverse cylinder Laplacian, N=2, M=3 (max err 8.3e-17)
+PASS: periodic Green mode formula = inverse cylinder Laplacian, N=1, M=3 (max err 1.7e-16)
+PASS: 0 <= slabRatio <= ratioCap and slabRatio = 0 when some h_i > k, on 3240 configurations
+  l=1: max slabRatio/ratioCap by N=4..128: 1.107e-11 1.223e-11 1.292e-11 1.312e-11 1.342e-11 1.411e-11
+PASS: l=1: ratio/cap stays below 1 and does not grow with N
+  l=2: max slabRatio/ratioCap by N=4..128: 2.004e-27 2.361e-27 2.708e-27 2.709e-27 2.647e-27 2.783e-27
+PASS: l=2: ratio/cap stays below 1 and does not grow with N
+  l=3: max slabRatio/ratioCap by N=4..128: 1.620e-59 1.990e-59 1.362e-59 1.446e-59 2.391e-59 1.745e-59
+PASS: l=3: ratio/cap stays below 1 and does not grow with N
+PASS: |Delta_a(h;x,y)| <= sum_n capImage = 10.390 for ah<=1/2 incl. h=0, x=y, walls (max 0.1495)
+OVERALL PASS

@@ -85,8 +85,6 @@ The book's conventions are in `01-introduction.qmd`, section `sec-conventions`. 
 
 ## Running agents (for coordinating sessions)
 
-- **Concurrency.** Run at most two or three agents at a time; more hit the usage limits.
-- **Every agent prompt says "Do not spawn subagents."** Referees that spawned helpers once exhausted the quota overnight.
 - **Checkpoints.** Long agents append one line per finished item to `briefs/<task>_checkpoint.md`, so that a fresh agent can resume from it and `git diff`.
 - **Scratch space.** Give each worker its own scratch subdirectory. Copy its scripts to `briefs/<task>_scripts/` as soon as it reports, because scratchpads are temporary.
 - **Skills.** Repository skills `integrate-referee-report` and `write-referee-brief` live in `.claude/skills/` and are symlinked in `.agents/skills/` for Codex and Gemini.

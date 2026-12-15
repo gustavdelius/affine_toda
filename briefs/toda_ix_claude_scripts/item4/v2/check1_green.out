@@ -1,0 +1,54 @@
+PASS N=1 M=2: inv(D^T D) = Lean spatial_green, = book G_a(h mod N), = book G_a(|dh|); diag t-indep  errs 2.2e-16 1.1e-16 1.1e-16 0.0e+00
+PASS N=1 M=3: inv(D^T D) = Lean spatial_green, = book G_a(h mod N), = book G_a(|dh|); diag t-indep  errs 1.1e-16 1.7e-16 1.7e-16 0.0e+00
+PASS N=1 M=4: inv(D^T D) = Lean spatial_green, = book G_a(h mod N), = book G_a(|dh|); diag t-indep  errs 3.9e-16 3.3e-16 3.3e-16 0.0e+00
+PASS N=1 M=5: inv(D^T D) = Lean spatial_green, = book G_a(h mod N), = book G_a(|dh|); diag t-indep  errs 5.6e-16 6.7e-16 6.7e-16 0.0e+00
+PASS N=1 M=6: inv(D^T D) = Lean spatial_green, = book G_a(h mod N), = book G_a(|dh|); diag t-indep  errs 5.6e-16 4.4e-16 4.4e-16 0.0e+00
+PASS N=1 M=7: inv(D^T D) = Lean spatial_green, = book G_a(h mod N), = book G_a(|dh|); diag t-indep  errs 6.7e-16 1.1e-15 1.1e-15 0.0e+00
+PASS N=1 M=8: inv(D^T D) = Lean spatial_green, = book G_a(h mod N), = book G_a(|dh|); diag t-indep  errs 5.0e-16 5.0e-16 5.0e-16 0.0e+00
+PASS N=2 M=2: inv(D^T D) = Lean spatial_green, = book G_a(h mod N), = book G_a(|dh|); diag t-indep  errs 1.1e-16 5.6e-17 5.6e-17 0.0e+00
+PASS N=2 M=3: inv(D^T D) = Lean spatial_green, = book G_a(h mod N), = book G_a(|dh|); diag t-indep  errs 1.1e-16 1.1e-16 1.1e-16 5.6e-17
+PASS N=2 M=4: inv(D^T D) = Lean spatial_green, = book G_a(h mod N), = book G_a(|dh|); diag t-indep  errs 1.1e-16 1.7e-16 1.7e-16 1.1e-16
+PASS N=2 M=5: inv(D^T D) = Lean spatial_green, = book G_a(h mod N), = book G_a(|dh|); diag t-indep  errs 3.3e-16 2.2e-16 2.2e-16 1.1e-16
+PASS N=2 M=6: inv(D^T D) = Lean spatial_green, = book G_a(h mod N), = book G_a(|dh|); diag t-indep  errs 3.3e-16 3.3e-16 3.3e-16 0.0e+00
+PASS N=2 M=7: inv(D^T D) = Lean spatial_green, = book G_a(h mod N), = book G_a(|dh|); diag t-indep  errs 4.4e-16 4.4e-16 4.4e-16 1.1e-16
+PASS N=2 M=8: inv(D^T D) = Lean spatial_green, = book G_a(h mod N), = book G_a(|dh|); diag t-indep  errs 1.1e-15 1.0e-15 1.0e-15 2.2e-16
+PASS N=3 M=2: inv(D^T D) = Lean spatial_green, = book G_a(h mod N), = book G_a(|dh|); diag t-indep  errs 5.6e-17 5.6e-17 5.6e-17 5.6e-17
+PASS N=3 M=3: inv(D^T D) = Lean spatial_green, = book G_a(h mod N), = book G_a(|dh|); diag t-indep  errs 1.1e-16 1.7e-16 1.7e-16 1.1e-16
+PASS N=3 M=4: inv(D^T D) = Lean spatial_green, = book G_a(h mod N), = book G_a(|dh|); diag t-indep  errs 1.1e-16 1.1e-16 1.1e-16 5.6e-17
+PASS N=3 M=5: inv(D^T D) = Lean spatial_green, = book G_a(h mod N), = book G_a(|dh|); diag t-indep  errs 2.2e-16 2.2e-16 2.2e-16 2.2e-16
+PASS N=3 M=6: inv(D^T D) = Lean spatial_green, = book G_a(h mod N), = book G_a(|dh|); diag t-indep  errs 2.2e-16 3.3e-16 3.3e-16 1.1e-16
+PASS N=3 M=7: inv(D^T D) = Lean spatial_green, = book G_a(h mod N), = book G_a(|dh|); diag t-indep  errs 3.3e-16 3.3e-16 3.3e-16 3.3e-16
+PASS N=3 M=8: inv(D^T D) = Lean spatial_green, = book G_a(h mod N), = book G_a(|dh|); diag t-indep  errs 1.0e-15 1.0e-15 1.0e-15 4.4e-16
+PASS N=4 M=2: inv(D^T D) = Lean spatial_green, = book G_a(h mod N), = book G_a(|dh|); diag t-indep  errs 5.6e-17 1.1e-16 1.1e-16 5.6e-17
+PASS N=4 M=3: inv(D^T D) = Lean spatial_green, = book G_a(h mod N), = book G_a(|dh|); diag t-indep  errs 5.6e-17 6.9e-17 6.9e-17 5.6e-17
+PASS N=4 M=4: inv(D^T D) = Lean spatial_green, = book G_a(h mod N), = book G_a(|dh|); diag t-indep  errs 2.8e-16 1.7e-16 1.7e-16 2.2e-16
+PASS N=4 M=5: inv(D^T D) = Lean spatial_green, = book G_a(h mod N), = book G_a(|dh|); diag t-indep  errs 2.2e-16 1.7e-16 1.7e-16 2.2e-16
+PASS N=4 M=6: inv(D^T D) = Lean spatial_green, = book G_a(h mod N), = book G_a(|dh|); diag t-indep  errs 2.2e-16 3.1e-16 3.1e-16 1.1e-16
+PASS N=4 M=7: inv(D^T D) = Lean spatial_green, = book G_a(h mod N), = book G_a(|dh|); diag t-indep  errs 2.8e-16 3.3e-16 3.3e-16 3.3e-16
+PASS N=4 M=8: inv(D^T D) = Lean spatial_green, = book G_a(h mod N), = book G_a(|dh|); diag t-indep  errs 5.6e-16 5.6e-16 5.6e-16 2.2e-16
+PASS N=5 M=2: inv(D^T D) = Lean spatial_green, = book G_a(h mod N), = book G_a(|dh|); diag t-indep  errs 1.1e-16 5.6e-17 5.6e-17 0.0e+00
+PASS N=5 M=3: inv(D^T D) = Lean spatial_green, = book G_a(h mod N), = book G_a(|dh|); diag t-indep  errs 1.1e-16 1.1e-16 1.1e-16 5.6e-17
+PASS N=5 M=4: inv(D^T D) = Lean spatial_green, = book G_a(h mod N), = book G_a(|dh|); diag t-indep  errs 1.7e-16 1.1e-16 1.1e-16 5.6e-17
+PASS N=5 M=5: inv(D^T D) = Lean spatial_green, = book G_a(h mod N), = book G_a(|dh|); diag t-indep  errs 1.7e-16 1.7e-16 1.7e-16 1.7e-16
+PASS N=5 M=6: inv(D^T D) = Lean spatial_green, = book G_a(h mod N), = book G_a(|dh|); diag t-indep  errs 2.2e-16 2.8e-16 2.8e-16 2.2e-16
+PASS N=5 M=7: inv(D^T D) = Lean spatial_green, = book G_a(h mod N), = book G_a(|dh|); diag t-indep  errs 3.3e-16 3.3e-16 3.3e-16 2.2e-16
+PASS N=5 M=8: inv(D^T D) = Lean spatial_green, = book G_a(h mod N), = book G_a(|dh|); diag t-indep  errs 4.4e-16 4.4e-16 4.4e-16 2.2e-16
+PASS N=6 M=2: inv(D^T D) = Lean spatial_green, = book G_a(h mod N), = book G_a(|dh|); diag t-indep  errs 5.6e-17 4.2e-17 4.2e-17 0.0e+00
+PASS N=6 M=3: inv(D^T D) = Lean spatial_green, = book G_a(h mod N), = book G_a(|dh|); diag t-indep  errs 1.7e-16 1.1e-16 1.1e-16 1.1e-16
+PASS N=6 M=4: inv(D^T D) = Lean spatial_green, = book G_a(h mod N), = book G_a(|dh|); diag t-indep  errs 1.7e-16 1.1e-16 1.1e-16 1.1e-16
+PASS N=6 M=5: inv(D^T D) = Lean spatial_green, = book G_a(h mod N), = book G_a(|dh|); diag t-indep  errs 1.1e-16 1.7e-16 1.7e-16 1.7e-16
+PASS N=6 M=6: inv(D^T D) = Lean spatial_green, = book G_a(h mod N), = book G_a(|dh|); diag t-indep  errs 2.2e-16 2.2e-16 2.2e-16 2.2e-16
+PASS N=6 M=7: inv(D^T D) = Lean spatial_green, = book G_a(h mod N), = book G_a(|dh|); diag t-indep  errs 1.7e-16 1.9e-16 1.9e-16 1.1e-16
+PASS N=6 M=8: inv(D^T D) = Lean spatial_green, = book G_a(h mod N), = book G_a(|dh|); diag t-indep  errs 3.9e-16 3.9e-16 3.9e-16 2.2e-16
+PASS N=7 M=2: inv(D^T D) = Lean spatial_green, = book G_a(h mod N), = book G_a(|dh|); diag t-indep  errs 1.1e-16 1.1e-16 1.1e-16 5.6e-17
+PASS N=7 M=3: inv(D^T D) = Lean spatial_green, = book G_a(h mod N), = book G_a(|dh|); diag t-indep  errs 1.1e-16 5.6e-17 5.6e-17 1.1e-16
+PASS N=7 M=4: inv(D^T D) = Lean spatial_green, = book G_a(h mod N), = book G_a(|dh|); diag t-indep  errs 1.7e-16 1.1e-16 1.1e-16 1.7e-16
+PASS N=7 M=5: inv(D^T D) = Lean spatial_green, = book G_a(h mod N), = book G_a(|dh|); diag t-indep  errs 1.7e-16 1.7e-16 1.7e-16 1.1e-16
+PASS N=7 M=6: inv(D^T D) = Lean spatial_green, = book G_a(h mod N), = book G_a(|dh|); diag t-indep  errs 1.9e-16 2.5e-16 2.5e-16 1.7e-16
+PASS N=7 M=7: inv(D^T D) = Lean spatial_green, = book G_a(h mod N), = book G_a(|dh|); diag t-indep  errs 2.2e-16 3.3e-16 3.3e-16 2.2e-16
+PASS N=7 M=8: inv(D^T D) = Lean spatial_green, = book G_a(h mod N), = book G_a(|dh|); diag t-indep  errs 2.8e-16 3.9e-16 3.9e-16 2.2e-16
+PASS N=1: Laplacian = spatial Dirichlet second difference (time edges vanish)
+PASS N=2: Laplacian = I_2 (x) S + [[2,-2],[-2,2]] (x) I (doubled bond)
+PASS lattice images: G_a(h) = sum_{n in Z} C_a(|h+nN|)  err 5.6e-16
+PASS C_a(h;x,y) = infinite-time lattice Green (N=120, M=4, h<=5)  err 1.1e-16
+PASS Delta_a = inv(Lap) - C_a(|dh|) matches (r^{N-h}+r^{N+h})/(1-r^N)/kappa, all N<=7, M<=7 incl. h=0, x=y  err 8.9e-16

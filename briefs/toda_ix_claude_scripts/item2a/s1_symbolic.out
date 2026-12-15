@@ -1,0 +1,10 @@
+PASS 2+lambda_j = 1/r_j + r_j
+PASS completed square (line 600)
+PASS precision of h^2 dnu is kappa = 1/r - r
+PASS r*kappa = 1 - r^2
+PASS K[h e^{ipy}](x) = rho h(x) e^{i r p x} e^{-r p^2/2}: mean r x, noise variance r
+PASS one-mode rho = sqrt(lambda r) = 1 - r
+PASS <C(u),C(v)> = exp(u v)  (first slot conjugated)
+PASS <C(u),C(v)> = exp(u v)  (second slot conjugated: same value for real u,v)
+PASS K C(u) = rho C(r u)
+PASS S C(u) = C(-u)

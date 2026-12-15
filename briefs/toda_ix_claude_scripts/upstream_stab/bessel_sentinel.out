@@ -1,0 +1,2 @@
+PASS [B] split-gas truncation K=4 -> 6: 3.016255238495 -> 3.016255282595, rel change 1.46e-08 (below the 1e-7 accuracy of the comparisons)
+PASS [C] split-gas truncation K=5 -> 7: 6.035183626792 -> 6.035183806973, rel change 2.99e-08 (below the 1e-7 accuracy of the comparisons)

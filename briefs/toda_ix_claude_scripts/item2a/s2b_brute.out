@@ -1,0 +1,29 @@
+PASS (a) sin(i theta_j) are eigenvectors of Dirichlet Laplacian with lambda_j, distinct, orthogonal; 2+lam=1/r+r (Nx=2..13) 
+PASS (b) Nx=2: top Nystrom eigenvalue = rho = prod sqrt(lam_j r_j) = prod(1-r_j) num=0.732050807569 pred=0.732050807569
+PASS (c) Nx=2: first 12 eigenvalues = rho*prod r_j^n_j (occupation spectrum, multiplicity one each) maxdiff=2.22e-16
+PASS (d) Nx=2: Tr K^N = rho^N prod(1-r_j^N)^-1 for N=1..7 (Nystrom and Gaussian determinant, seam N=1,2 included) worst rel diff=2.00e-15
+PASS (e0) Nx=2: ||h||^2 = prod sqrt(lam_j/kappa_j); h^2 dnu has precision kappa_j in mode j 
+PASS (f) Nx=2: <C(u),C(v)> = exp(u.v) by quadrature 
+PASS (g) Nx=2: K C(v) = rho C(r v) in L^2(nu) by quadrature of the kernel worst L2 err=4.03e-16
+PASS (h) Nx=2: S C(u) = C(-u) 
+PASS (i) Nx=2: <C(u),V0^k C(v)> = F^(k/N) exp(sum u_j v_j r_j^k), F=prod(1-r_j^N), V0=K/(Tr K^N)^(1/N) 
+PASS (j) Nx=2: eigenvector of eigenvalue rho*r^n has field parity (-1)^(sum n_j) (first 8) 
+PASS (b) Nx=3: top Nystrom eigenvalue = rho = prod sqrt(lam_j r_j) = prod(1-r_j) num=0.489042784626 pred=0.489042784626
+PASS (c) Nx=3: first 12 eigenvalues = rho*prod r_j^n_j (occupation spectrum, multiplicity one each) maxdiff=2.22e-16
+PASS (d) Nx=3: Tr K^N = rho^N prod(1-r_j^N)^-1 for N=1..7 (Nystrom and Gaussian determinant, seam N=1,2 included) worst rel diff=3.55e-15
+PASS (e0) Nx=3: ||h||^2 = prod sqrt(lam_j/kappa_j); h^2 dnu has precision kappa_j in mode j 
+PASS (f) Nx=3: <C(u),C(v)> = exp(u.v) by quadrature 
+PASS (g) Nx=3: K C(v) = rho C(r v) in L^2(nu) by quadrature of the kernel worst L2 err=3.88e-16
+PASS (h) Nx=3: S C(u) = C(-u) 
+PASS (i) Nx=3: <C(u),V0^k C(v)> = F^(k/N) exp(sum u_j v_j r_j^k), F=prod(1-r_j^N), V0=K/(Tr K^N)^(1/N) 
+PASS (j) Nx=3: eigenvector of eigenvalue rho*r^n has field parity (-1)^(sum n_j) (first 8) 
+PASS (b) Nx=4: top Nystrom eigenvalue = rho = prod sqrt(lam_j r_j) = prod(1-r_j) num=0.311687865215 pred=0.311687913387
+PASS (c) Nx=4: first 12 eigenvalues = rho*prod r_j^n_j (occupation spectrum, multiplicity one each) maxdiff=4.31e-06
+PASS (d) Nx=4: Tr K^N = rho^N prod(1-r_j^N)^-1 for N=1..7 (Nystrom and Gaussian determinant, seam N=1,2 included) worst rel diff=9.85e-07
+PASS (e0) Nx=4: ||h||^2 = prod sqrt(lam_j/kappa_j); h^2 dnu has precision kappa_j in mode j 
+FAIL (f) Nx=4: <C(u),C(v)> = exp(u.v) by quadrature 
+PASS (g) Nx=4: K C(v) = rho C(r v) in L^2(nu) by quadrature of the kernel worst L2 err=5.46e-05
+PASS (h) Nx=4: S C(u) = C(-u) 
+FAIL (i) Nx=4: <C(u),V0^k C(v)> = F^(k/N) exp(sum u_j v_j r_j^k), F=prod(1-r_j^N), V0=K/(Tr K^N)^(1/N) 
+PASS (j) Nx=4: eigenvector of eigenvalue rho*r^n has field parity (-1)^(sum n_j) (first 8) 
+PASS (k) d=2, Nx=2: Tr K^N = rho^N prod_j (1-r_j^N)^(-d), rho = prod_j (1-r_j)^d 

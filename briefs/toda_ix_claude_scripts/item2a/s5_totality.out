@@ -1,0 +1,5 @@
+PASS sum_n M_n(u) M_n(v) = exp(u.v) (truncated at 30 per mode, D=3) 
+PASS M_n(r u) = prod_j r_j^{n_j} M_n(u) and M_n(-u) = (-1)^{sum n} M_n(u) 
+PASS P_m(n) in [0,1], P_m(m)=1, P_m(n)<1 for n != m (grid 30^3) 
+PASS M_n(u with u_j -> u_j/e) = e^{-n_j} M_n(u) 
+PASS sum_n P_m(n)^k M_n(1) x_n -> M_m(1) x_m as k grows: 1.5e-01, 3.5e-02, 9.4e-03, 1.5e-04, 9.1e-05, 2.7e-05, 2.5e-12 (target 1.210e-03)

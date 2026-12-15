@@ -1,0 +1,33 @@
+PASS  hypotheses give |q_j|^2 < 4 pi: |q|^2=[3.4, 2.21]
+PASS  N=1 W=0 Wick diagonal G(u,u) independent of time (mass_time): G(u,u) rows [[0.5]]
+PASS  N=1 W=0 sum of cylinder activities = N * row mass: B=2.7585749256
+PASS  N=1 W=0 scaleFactor*Tr(rowStep^N) = latticeXi (thermal_eq/scaled_trace): trace 5.8289630900+2.2e-16i  series 5.8289630901  gaussian 5.8289630901
+PASS  N=1 W=0 -N log scaledRadius = -N log rho(V_a) = -B + log Tr K^N - N log rho(T): E=-1.6542255340
+PASS  N=1 W=0 freeShare <= scaledRadius^N <= ||V_a||^N <= Xi^+- (radius_bounds, normalized_norm): 0.732051 <= 5.229029 <= 6.509680 <= 7.164768
+PASS  N=1 W=0 same reference scalar for every power k: rho(V^k)=scaledRadius^k (k=3): 142.9759739828 vs 142.9759739828
+PASS  N=2 W=0 Wick diagonal G(u,u) independent of time (mass_time): G(u,u) rows [[0.333333], [0.333333]]
+PASS  N=2 W=0 sum of cylinder activities = N * row mass: B=1.0710398732
+PASS  N=2 W=0 scaleFactor*Tr(rowStep^N) = latticeXi (thermal_eq/scaled_trace): trace 1.9851808661+1.8e-17i  series 1.9851808661  gaussian 1.9851808661
+PASS  N=2 W=0 -N log scaledRadius = -N log rho(V_a) = -B + log Tr K^N - N log rho(T): E=-0.6423450010
+PASS  N=2 W=0 freeShare <= scaledRadius^N <= ||V_a||^N <= Xi^+- (radius_bounds, normalized_norm): 0.928203 <= 1.900933 <= 1.949020 <= 2.033054
+PASS  N=2 W=0 same reference scalar for every power k: rho(V^k)=scaledRadius^k (k=4): 3.6135475910 vs 3.6135475910
+PASS  N=3 W=0 Wick diagonal G(u,u) independent of time (mass_time): G(u,u) rows [[0.3], [0.3], [0.3]]
+PASS  N=3 W=0 sum of cylinder activities = N * row mass: B=0.6789760269
+PASS  N=3 W=0 scaleFactor*Tr(rowStep^N) = latticeXi (thermal_eq/scaled_trace): trace 1.5546997446-1.7e-17i  series 1.5546997446  gaussian 1.5546997446
+PASS  N=3 W=0 -N log scaledRadius = -N log rho(V_a) = -B + log Tr K^N - N log rho(T): E=-0.4277445485
+PASS  N=3 W=0 freeShare <= scaledRadius^N <= ||V_a||^N <= Xi^+- (radius_bounds, normalized_norm): 0.980762 <= 1.533794 <= 1.544872 <= 1.565745
+PASS  N=3 W=0 same reference scalar for every power k: rho(V^k)=scaledRadius^k (k=5): 2.0399138586 vs 2.0399138586
+PASS  N=2 W=1 Wick diagonal G(u,u) independent of time (mass_time): G(u,u) rows [[0.419048, 0.419048], [0.419048, 0.419048]]
+PASS  N=2 W=1 sum of cylinder activities = N * row mass: B=2.4390243192
+PASS  N=2 W=1 scaleFactor*Tr(rowStep^N) = latticeXi (thermal_eq/scaled_trace): trace 4.2282681413-6.8e-17i  series 4.2282670148  gaussian 4.2282670148 (series skipped: too many labels)
+PASS  N=2 W=1 -N log scaledRadius = -N log rho(V_a) = -B + log Tr K^N - N log rho(T): E=-1.3442506346
+PASS  N=2 W=1 freeShare <= scaledRadius^N <= ||V_a||^N <= Xi^+- (radius_bounds, normalized_norm): 0.816897 <= 3.835311 <= 4.215214 <= 4.619647
+PASS  N=2 W=1 same reference scalar for every power k: rho(V^k)=scaledRadius^k (k=4): 14.7096136412 vs 14.7096136412
+PASS  beta=0 N=2 W=0: -N log scaledRadius = -(W+1)a z sum w - sum log(1-r_j^N): quadrature -0.3754954280 formula -0.3754954280
+PASS  beta=0 N=3 W=0: -N log scaledRadius = -(W+1)a z sum w - sum log(1-r_j^N): quadrature -0.2805746573 formula -0.2805746573
+PASS  beta=0 N=2 W=1: -N log scaledRadius = -(W+1)a z sum w - sum log(1-r_j^N): quadrature -0.6977572880 formula -0.6977572880
+PASS  beta=0 L=3/2: lattice energies along Schedule.rational -> -L z sum w - sum log(1-e^(-j pi/L)): E0=-1.20117444, errors ['2.4e-01', '4.6e-02', '6.8e-03', '8.8e-04', '1.1e-04']
+PASS  beta=0 L=2/3: lattice energies along Schedule.rational -> -L z sum w - sum log(1-e^(-j pi/L)): E0=-0.59089468, errors ['1.5e-01', '3.0e-02', '4.5e-03', '5.8e-04', '7.3e-05']
+PASS  beta=0 L=7/5: lattice energies along Schedule.rational -> -L z sum w - sum log(1-e^(-j pi/L)): E0=-1.13527118, errors ['9.2e-02', '1.8e-02', '2.7e-03', '3.5e-04', '4.4e-05']
+PASS  Schedule.rational: natural subtraction never truncates, t i >= i, (w+2)/(t+1) = p/q: 
+ALL PASS
