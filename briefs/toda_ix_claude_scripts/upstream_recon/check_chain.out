@@ -1,0 +1,26 @@
+PASS  C1a r=c rho(T)^m is an eigenvalue of B with eigenvector e x  r=11.104086
+PASS  C1b every spectral value of B has modulus <= r  max|z|=11.104086
+PASS  C1c nonzero eigenvectors of B project to nonzero eigenvectors of T^m at z/c  
+PASS  C1d B^k = c^k e T^(km) p  
+PASS  C2a model: S A = A^* S and A is not normal  ||[A,A*]||=5.212
+PASS  C2b step 2: rho(U(1/(n+1)))^(n+1) = rho(U(1)), E0=-log rho = min Re spec(A)  E0=0.532959
+PASS  C2c step 2: leading vector obeys U(t)v = e^{-tE0}v (E0 real here)  
+PASS  C2d step 3: e^{-Re E} <= rho(U(1)) for all eigenvalues E  
+PASS  C3a Reflects: <U(t)x,Sy> = <x,S U(t)y>  
+PASS  C3b A I_t = 1 - U(t)  
+PASS  C3c integral balance [I_t x,y]=[x,I_t y]  
+PASS  C3d dualPair set of A equals graph(A) (Krein self-adjointness)  dim=6, max angle=1.8e-15
+PASS  C3e (y,z) dual pair => U(t)y = y - I_t z, and then z = A y  
+PASS  C3f (0,z) dual pair forces z=0 (density argument)  
+PASS  C3g control: without S A = A^* S the dualPair set is graph(S A^* S) != graph(A)  angle to graph(A)=9.56e-02
+PASS  C4 ||D x_j - D x_k|| >= |z_j| for k<j, D x_j - z_j x_j in preceding span  
+PASS  C5a x = (z-B)^{-1}(D-B)x for D x = z x  
+PASS  C5b resolvent norm inside a disc in the resolvent set <= max on the circle  inside=1.02160, boundary max=1.12835
+PASS  C6a compatibility, p e = 1, e not isometric  
+PASS  C6b block is Krein symmetric: B^* S = S B  
+PASS  C6c <(B-D)x,y> = <x,S(B-D)S y> (book l.650)  
+PASS  C7 k=ceil(N/j) gives r^k<1/2 and k a <= 1/j + a  
+PASS  C8a F ||D_a||^N = ||V_a||^N  
+PASS  C8b ||V_{a,0}||^N = F_a for positive self-adjoint K, and F_a <= 1  
+PASS  C8c -N log rho(V_a) = -N log rho(D_a) - log F_a  
+ALL PASS

@@ -1,0 +1,26 @@
+PASS B orthogonal
+PASS B diagonalises the Dirichlet Laplacian
+PASS 2 + lambda_j = r_j + 1/r_j
+PASS K h = rho h, rho = 0.489042784626
+PASS <C(u),C(v)> = exp(u.v)
+PASS K C(v) = rho C(r v)
+PASS charge shift e^{iq.x}C(v) = exp(-v.p-|p|^2/2) C(v+p)
+PASS slab_matrix: <C(u), insertedRows s C(v)> = |K|^dur exp(slabLog), 10 random slabs (zero gaps incl.), max rel.err 9.0e-16
+PASS ||K|| = rho (0.489042784626)
+ratios: 1.000000000 0.774231762 0.388137336 0.155138303 0.064821312 0.035262324 0.027900904 0.035262324 0.064821312 0.155138303 0.388137336 0.774231762 0.383696753 0.037822246 0.152594789 0.264137465
+PASS domination ||D(z)|| <= ||D_bal|| on |z|<=1 (16 points): max ratio 1.000000, attained at z=1.000+0.000j
+PASS k=1: sum_l b_l = f(1/2) = 1.2287119648+2.8e-17i
+PASS k=1: b_0 = ||K||^k exp(u.D_k v) (free element)
+PASS k=1 l=1: b_l (FFT of f) = ordered/(2^l l!) = 0.4511214626, rel.err 6.6e-16
+PASS k=1 l=2: b_l (FFT of f) = ordered/(2^l l!) = 0.2166150500, rel.err 7.3e-16
+PASS k=1 l=3: b_l (FFT of f) = ordered/(2^l l!) = 0.0697295473, rel.err 1.1e-15
+PASS k=1: every ordered summand at l=2 strictly positive (min 2.898e-03)
+PASS k=1: |b_l| <= ||C(u)|| ||C(v)|| ||D_bal||^k 2^-l for all l<24: max ratio 0.2352
+PASS k=2: sum_l b_l = f(1/2) = 1.5671995646+2.8e-17i
+PASS k=2: b_0 = ||K||^k exp(u.D_k v) (free element)
+PASS k=2 l=1: b_l (FFT of f) = ordered/(2^l l!) = 0.4447900717, rel.err 1.5e-15
+PASS k=2 l=2: b_l (FFT of f) = ordered/(2^l l!) = 0.4204780559, rel.err 1.2e-15
+PASS k=2 l=3: b_l (FFT of f) = ordered/(2^l l!) = 0.2667523390, rel.err 8.7e-16
+PASS k=2: every ordered summand at l=2 strictly positive (min 1.644e-03)
+PASS k=2: |b_l| <= ||C(u)|| ||C(v)|| ||D_bal||^k 2^-l for all l<24: max ratio 0.1720
+ALL PASS

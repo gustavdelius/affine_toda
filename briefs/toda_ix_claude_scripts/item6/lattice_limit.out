@@ -1,0 +1,24 @@
+
+=== t = 0.250000, L = 1.5, q^2 = 3.0, species [(1.7320508075688772, 1.0), (-1.7320508075688772, 0.7)], u = {1: 0.3, 2: -0.2}, v = {1: 0.25, 2: 0.1, 3: 0.15}
+  l=1 N=    8 k=   3 ka=0.37500  a^2 sum f = 0.932313125967   diff to integral = +2.407e-01
+  l=1 N=   16 k=   5 ka=0.31250  a^2 sum f = 0.820045023529   diff to integral = +1.284e-01
+  l=1 N=   32 k=   9 ka=0.28125  a^2 sum f = 0.757871828886   diff to integral = +6.626e-02
+  l=1 N=   64 k=  17 ka=0.26562  a^2 sum f = 0.725256302443   diff to integral = +3.365e-02
+  l=1 N=  128 k=  33 ka=0.25781  a^2 sum f = 0.708562767925   diff to integral = +1.695e-02
+  l=1 N=  256 k=  65 ka=0.25391  a^2 sum f = 0.700119047662   diff to integral = +8.509e-03
+  l=1 N=  512 k= 129 ka=0.25195  a^2 sum f = 0.695872881235   diff to integral = +4.262e-03
+  l=1 N= 1024 k= 257 ka=0.25098  a^2 sum f = 0.693743712672   diff to integral = +2.133e-03
+  l=1 N= 2048 k= 513 ka=0.25049  a^2 sum f = 0.692677605939   diff to integral = +1.067e-03
+  l=1 continuum integral = 0.691610483811 (quad err 9.2e-14); observed orders ['0.91', '0.95', '0.98', '0.99', '0.99', '1.00', '1.00', '1.00']
+PASS: l=1 lattice Taylor term converges to the predicted continuum integral at t=0.2500 (final rel. error 1.54e-03, order ~1.00)
+PASS: l=1 domination, max_z,species eta-free ratio A e^R = 1.459796 <= ratioCap = 3.6456e+07
+  l=2 N=    8 k=   3  a^4 sum f = 0.495820149233   (0.1s)
+  l=2 N=   16 k=   5  a^4 sum f = 0.378164298667   (0.0s)
+  l=2 N=   32 k=   9  a^4 sum f = 0.320829867742   (0.0s)
+  l=2 N=   64 k=  17  a^4 sum f = 0.292851494561   (3.1s)
+  l=2 N=  128 k=  33  a^4 sum f = 0.279081944673   (10.0s)
+  l=2 N=  256 k=  65  a^4 sum f = 0.272260434939   (43.4s)
+/home/gustav/Git/affine_toda/.claude/worktrees/pr32-paper-lean-review-13bc09/referee_scratch/toda_ix_claude/item6/lattice_limit.py:143: RuntimeWarning: divide by zero encountered in log
+  return (np.log(lp) - np.log(lm)) / (4 * np.pi)
+/home/gustav/Git/affine_toda/.claude/worktrees/pr32-paper-lean-review-13bc09/referee_scratch/toda_ix_claude/item6/lattice_limit.py:143: RuntimeWarning: invalid value encountered in log
+  return (np.log(lp) - np.log(lm)) / (4 * np.pi)

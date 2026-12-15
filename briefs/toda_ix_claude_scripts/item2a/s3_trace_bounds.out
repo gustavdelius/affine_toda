@@ -1,0 +1,11 @@
+PASS log Tr K^N (Gaussian determinant, seam incl.) = N log rho - d sum log(1-r_j^N), Nx=2..10, N=1..9, d=1..3 max abs diff 2.8e-14
+PASS (1/N) log Tr K^N -> log prod(1-r_j) as N grows (spectral radius identified without the mode formula) 
+/home/gustav/Git/affine_toda/.claude/worktrees/pr32-paper-lean-review-13bc09/referee_scratch/toda_ix_claude/item2a/s3_trace_bounds.py:75: RuntimeWarning: overflow encountered in scalar divide
+  if low > 0: tight.append(F/low)
+PASS j/L <= omega_j/a <= j pi/L (Nx=2..39, N=1..39, P=sqrt2) 
+PASS r_j^N <= q*^j with q* = exp(-P/L) 
+PASS -log(1-r_j^N) <= q*^j/(1-q*) 
+PASS F <= 1 
+PASS exp(-d q*/(1-q*)^2) <= F  (book; Lean FreeHeat.share_bounds with cost = card R * q/(1-q)^2) min ratio F/lower = 1.0000
+PASS x/2 <= arsinh x <= x and arsinh x >= log(1+x) >= x/(1+x) on [0,1] 
+PASS Lean rate (eta (2 sin(theta/2)) = 2 arsinh sin(theta/2)), coord=j+1, width=W+2 matches book omega_j, Nx=W+2 

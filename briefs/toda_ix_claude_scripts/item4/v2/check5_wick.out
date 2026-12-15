@@ -1,0 +1,11 @@
+PASS N=2 M=3, two particles at one site: log LHS = log RHS (index-erased)  lhs -0.051688 rhs -0.051688
+INFO N=2 M=3, two particles at one site: site-erased bookkeeping would give 0.251797 (differs by +0.3035)
+PASS N=2 M=3, two particles at one site: |imageLog| <= (1/2) sum_ij S |q_i.q_j|  0.2435 <= 46.7621
+PASS N=1 M=4, three particles at one site: log LHS = log RHS (index-erased)  lhs 6.428515 rhs 6.428515
+INFO N=1 M=4, three particles at one site: site-erased bookkeeping would give 4.249709 (differs by -2.1788)
+PASS N=1 M=4, three particles at one site: |imageLog| <= (1/2) sum_ij S |q_i.q_j|  0.3810 <= 1153.9729
+PASS N=6 M=5, two coincident pairs: log LHS = log RHS (index-erased)  lhs 0.521521 rhs 0.521521
+INFO N=6 M=5, two coincident pairs: site-erased bookkeeping would give -0.156302 (differs by -0.6778)
+PASS N=6 M=5, two coincident pairs: |imageLog| <= (1/2) sum_ij S |q_i.q_j|  0.0698 <= 55.0395
+PASS N=8 M=6, separation 6 > N/2 (no bound claimed): log LHS = log RHS (index-erased)  lhs 0.861798 rhs 0.861798
+INFO N=8 M=6, separation 6 > N/2 (no bound claimed): site-erased bookkeeping would give -0.039377 (differs by -0.9012)

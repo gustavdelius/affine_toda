@@ -1,0 +1,9 @@
+PASS Ws=1 N=1: TrK^N=1.000000000000 rho^N prod(1-r^N)^-1=1.000000000000; share=0.732051 >= exp(-cost)=0.019887
+PASS Ws=1 N=2: TrK^N=0.577350269190 rho^N prod(1-r^N)^-1=0.577350269190; share=0.928203 >= exp(-cost)=0.398251
+PASS Ws=1 N=3: TrK^N=0.400000000000 rho^N prod(1-r^N)^-1=0.400000000000; share=0.980762 >= exp(-cost)=0.690934
+PASS Ws=1 N=5: TrK^N=0.210526315789 rho^N prod(1-r^N)^-1=0.210526315789; share=0.998619 >= exp(-cost)=0.907173
+PASS Ws=2 N=1: TrK^N=1.000000000000 rho^N prod(1-r^N)^-1=0.999999999955; share=0.489043 >= exp(-cost)=0.000134
+PASS Ws=2 N=2: TrK^N=0.292770021885 rho^N prod(1-r^N)^-1=0.292770021858; share=0.816897 >= exp(-cost)=0.114351
+PASS Ws=2 N=3: TrK^N=0.125000000000 rho^N prod(1-r^N)^-1=0.124999999983; share=0.935687 >= exp(-cost)=0.398251
+PASS Ws=2 N=5: TrK^N=0.028213166144 rho^N prod(1-r^N)^-1=0.028213166138; share=0.991477 >= exp(-cost)=0.750453
+ALL PASS

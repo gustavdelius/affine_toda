@@ -1,0 +1,34 @@
+import SignedMajorant
+
+#print axioms Toda.Cluster.rect_add
+#print axioms Toda.Cluster.contract_total
+#print axioms Toda.Cluster.contract_away
+#print axioms Toda.Cluster.budget_contract
+#print axioms Toda.Cluster.contract_abs
+#print axioms Toda.Cluster.energy_contract
+#print axioms Toda.Cluster.energy_anti
+#print axioms Toda.Cluster.touch
+#print axioms Toda.Cluster.redirect_error
+#print axioms Toda.Cluster.merge_step
+#print axioms Toda.Cluster.max_pair
+#print axioms Toda.Cluster.loss_nonneg
+#print axioms Toda.Cluster.singleton_energy
+#print axioms Toda.Cluster.signed_bound
+#print axioms Toda.Cluster.signed_pairs
+#print axioms Toda.Cluster.active_ratio
+#print axioms Toda.Cluster.active_wall
+#print axioms Toda.Cluster.ratio_triangle
+#print axioms Toda.Cluster.scale_profile
+#print axioms Toda.Cluster.pairScale_nonneg
+#print axioms Toda.Cluster.pairScale_le
+#print axioms Toda.Cluster.pairScale_symm
+#print axioms Toda.Cluster.pairScale_triangle
+#print axioms Toda.Cluster.scale_similarity
+#print axioms Toda.Cluster.interaction_total
+#print axioms Toda.Cluster.interaction_budget
+#print axioms Toda.Cluster.interaction_abs
+#print axioms Toda.Cluster.charge_bound
+#print axioms Toda.Cluster.block_sum
+#print axioms Toda.Cluster.peers_eq
+#print axioms Toda.Cluster.block_energy
+#print axioms Toda.Cluster.signed_majorant

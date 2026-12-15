@@ -58,7 +58,7 @@ $$
 Z_\Lambda=e^{-a^2\lvert\Lambda\rvert z\sum_jn_j}\sum_{N\ge0}\frac{(a^2z)^N}{N!}\sum_{j_1,\dots,j_N}\Big(\prod_kn_{j_k}\Big)\sum_{u_1,\dots,u_N\in\Lambda}\exp\Big(-\tfrac12\sum_{k,l=1}^Nq_{j_k}\cdot q_{j_l}\,C(u_k,u_l)\Big).
 $$ {#eq-coulomb-gas}
 
-Every term is positive and at most 1, and the series converges absolutely. In particular $Z_\Lambda>0$.
+Each Gaussian factor lies in $(0,1]$. The coefficients are non-negative and the series converges absolutely. In particular $Z_\Lambda>0$.
 
 :::
 
@@ -77,9 +77,11 @@ $$
 \int\prod_ke^{iq_k\cdot\phi_{u_k}}d\mu_0=\exp\Big(-\tfrac12\sum_{k,l}q_k\cdot q_l\,C(u_k,u_l)\Big).
 $$
 
-The exponent is minus a positive-semidefinite quadratic form (the covariance $C\otimes\mathbb 1$ evaluated on the "charge distribution" $\sum_kq_k\delta_{u_k}$), so each term lies in $(0,1]$. Absolute convergence follows by comparison with $\exp(a^2z\lvert\Lambda\rvert\sum n_j)$.
+The exponent is minus a positive-semidefinite quadratic form (the covariance $C\otimes\mathbb 1$ evaluated on the "charge distribution" $\sum_kq_k\delta_{u_k}$), so each Gaussian factor lies in $(0,1]$. Absolute convergence follows by comparison with $\exp(a^2z\lvert\Lambda\rvert\sum n_j)$.
 
 :::
+
+**Formal proof.** The Lean project in `lean/toda_lattice/` proves @thm-bounded-weight and @thm-coulomb-gas for arbitrary real vector charges. `Gas.lean` proves the integrability and Gaussian expansion. `Cylinder.lean` constructs the covariance as the inverse of the Dirichlet lattice Laplacian. `Toda.Cylinder.coulomb_gas_formula` in `TodaLattice.lean` gives (-@eq-coulomb-gas), including the constant term in the potential. `code/check_toda_lean.py` rebuilds the proofs and checks their axiom dependencies.
 
 **Interpretation.** Integrating out the free field turns the imaginary-coupling ATFT into the grand-canonical ensemble of a **multi-component lattice Coulomb gas**. The charges are the affine roots $\beta\vec\alpha_j$, the fugacities $a^2zn_j$ are positive, and the Boltzmann weights are real. The "complex action" is a property of the field representation, not of the statistical model: the natural observables (vertex operators) have positive, real correlation sums.
 
@@ -97,7 +99,11 @@ $$
 T=e^{-\frac a2\mathcal V}\,\mathcal K\,e^{-\frac a2\mathcal V},\qquad (\mathcal V\psi)(\vec\phi)=\sum_xa\,V(\vec\phi_x)\psi(\vec\phi),
 $$ {#eq-transfer-matrix}
 
-where $\mathcal K$ is the (real, symmetric, positive) Gaussian kernel of the kinetic and spatial-gradient terms. With this definition, $Z_\Lambda=\operatorname{Tr}T^{N_t}$.
+where $\mathcal K$ is the (real, symmetric, positive) Gaussian kernel of the kinetic and spatial-gradient terms. Since $d\mu_0$ is a probability measure, the trace formula is
+$$
+Z_\Lambda=\frac{\operatorname{Tr}T^{N_t}}{\operatorname{Tr}\mathcal K^{N_t}}.
+$$
+The overall normalization of the one-step kernel cancels in the ratio. We prove the formula below using the rank-one expansion of $T$.
 
 ::: {#thm-krein-transfer}
 **[Theorem]**
@@ -110,20 +116,57 @@ where $\mathcal K$ is the (real, symmetric, positive) Gaussian kernel of the kin
 :::
 
 ::: {.proof}
-1. $\mathcal K$ is the heat kernel of a harmonic-oscillator Hamiltonian, because the Dirichlet gradient term is a positive-definite quadratic form, so it is trace class. The factors $e^{-\frac a2\mathcal V}$ are bounded by @thm-bounded-weight. Hence $T$ is trace class.
+1. Write $x,y$ for two fields on a spatial slice. Let $\nu$ be the centred spatial Gaussian with covariance the inverse Dirichlet Laplacian tensored with the identity in field space. Its density contains the spatial-gradient term. Multiplication by the square root of this density maps $L^2(\nu)$ unitarily onto the Lebesgue space. In the Gaussian representation we choose the overall constant so that the kernel is
+   $$
+   T(x,y)=M(x)\exp(-\lVert x-y\rVert^2/2)M(y),\qquad M=e^{-a\mathcal V/2}.
+   $$
+   Let $\gamma$ be standard Gaussian measure on the space of slice momenta. Put $u_p(x)=M(x)e^{i p\cdot x}$ and $v_p(x)=\overline{M(x)}e^{i p\cdot x}$. The Gaussian characteristic function gives
+   $$
+   Tf=\int u_p\langle v_p,f\rangle\,d\gamma(p).
+   $$
+   The two vectors depend continuously on $p$ in $L^2(\nu)$ by dominated convergence. Both norms are at most one by @thm-bounded-weight. The integral is compact since the compact operators are norm closed. For any two finite orthonormal systems $(e_j),(f_j)$, Bessel's inequality gives
+   $$
+   \sum_j |\langle e_j,Tf_j\rangle|
+   \le\frac12\int\sum_j\left(|\langle e_j,u_p\rangle|^2+|\langle v_p,f_j\rangle|^2\right)d\gamma(p)\le1.
+   $$
+   This is the finite orthonormal systems criterion for trace class.
 2. $\mathcal K$ is real and $P$-invariant. Also $\overline{V(\vec\phi)}=V(-\vec\phi)$, so $(e^{-\frac a2\mathcal V})^\dagger=e^{-\frac a2\overline{\mathcal V}}=Pe^{-\frac a2\mathcal V}P$. Therefore $T^\dagger=PTP$.
 3. $KTK=\overline T=P T P$ by the same identity, so $\Theta T\Theta^{-1}=T$.
 4. $\Theta$ maps a Jordan chain for $\lambda$ to a Jordan chain for $\bar\lambda$.
 
 :::
 
-The Euclidean counterpart is a twisted reflection positivity. Write $\vartheta$ for time reflection. Since $\overline{V(-\vec\phi)}=V(\vec\phi)$, the interacting measure satisfies
+The script `code/check_toda_lean.py` checks the kernel identity against arbitrary pairs of $L^2(\nu)$ functions in `lean/toda_lattice/WeakKernel.lean` and the trace-class bound in `lean/toda_lattice/TraceBound.lean`. The formal proof uses the Gaussian representation throughout. In this representation $Pu_p=v_{-p}$, $Pv_p=u_{-p}$ and $\Theta$ fixes both vectors. The proofs in `lean/toda_lattice/ParityPair.lean` and `lean/toda_lattice/Symmetry.lean` give the adjoint identity, commutation, conjugation invariance of the spectrum and equality of the ranks of the generalized eigenspaces.
 
+**The cyclic trace identity.** Put $N=N_t\ge1$. In the notation of @thm-krein-transfer,
 $$
-\int\overline{(\vartheta PF)}\,F\,e^{-S}=\langle G,PG\rangle_{\rm OS,0},\qquad G=Fe^{-S_+},
+\operatorname{Tr}T^N=\int\langle v_p,T^{N-1}u_p\rangle\,d\gamma(p).
 $$
+Indeed, sum the diagonal matrix elements of $T^{N-1}T$ in any orthonormal basis. Bessel's inequality bounds each finite sum of absolute values under the integral by $(1+\lVert T^{N-1}\rVert^2)/2$. Dominated convergence and Parseval's identity give the formula.
 
-for $F$ supported at positive times, where $\langle\cdot,\cdot\rangle_{\rm OS,0}$ is the (positive) Osterwalder–Schrader form of the free field. The OS reconstruction therefore yields a Krein space with fundamental symmetry $P$, not a Hilbert space. This is the precise form of the statement "the theory is non-unitary", and it closes H4.
+Expand the remaining $N-1$ kernels. The integrands have absolute value at most one and the measures are probabilities. By Fubini's theorem we may perform the $p$-integral before the slice integrals. The Gaussian characteristic function supplies the link from the last slice to the first. Thus, with $x_N=x_0$,
+$$
+\operatorname{Tr}T^N=\int\prod_{t=0}^{N-1}T(x_{t+1},x_t)\,\prod_{t=0}^{N-1}d\nu(x_t).
+$$
+For $N=1$ the link is $T(x_0,x_0)=M(x_0)^2$. In general the two half-potentials at each slice give $M(x_t)^2$. The spatial terms in the densities of $\nu$ and the temporal terms in the kernels add up to the free lattice action. Hence the trace is $c Z_\Lambda$ for a positive constant $c$ independent of $M$. Setting $M=1$ gives $c=\operatorname{Tr}\mathcal K^N$.
+
+The script `code/check_toda_lean.py` checks `Toda.Cylinder.cyclic_trace` and the basis independence of the absolutely convergent diagonal sum in `lean/toda_lattice/CyclicTrace.lean`. The proof uses Tau Ceti's nuclear norm in `lean/toda_lattice/NuclearTrace.lean` for both transfer operators and their positive powers. The comparison of Gaussian measures is in `lean/toda_lattice/SliceRatio.lean`. Together with @thm-coulomb-gas this gives $\operatorname{Tr}T^N>0$ for every $N\ge1$ (`Toda.Cylinder.trace_positive`).
+
+**Twisted reflection on the lattice.** Cut a time circle of $2(n+1)$ links at opposite slices. Denote their fields by $s=(s_0,s_1)$. Read both halves from $s_0$ to $s_1$, so that time reflection $\vartheta$ interchanges their interior fields $x$ and $y$. Let $B_0(s,x)$ be the product of the free kernels on one half. Write $U(s,x)$ for the product of the two factors $M$ on each of its links. Each interior slice contributes $M^2$ and each cut contributes $M$.
+
+For a bounded continuous observable $F$ of one half put
+$$
+A_F(s)=\int B_0(s,x)F(s,x)\,d\nu^{\otimes n}(x),\qquad
+\langle F,H\rangle_{\rm OS,0}=\int\overline{A_F(s)}A_H(s)\,d\nu^{\otimes2}(s).
+$$
+This free Osterwalder–Schrader form is positive semidefinite. For the interacting integral, use the same product of spatial Gaussian measures on all slices. Write $d\mu_T$ for this measure times $B_0(s,x)U(s,x)B_0(s,y)U(s,y)$, without dividing by the trace. Then
+$$
+\int\overline{(\vartheta PF)}\,H\,d\mu_T
+=\langle UF,P(UH)\rangle_{\rm OS,0}.
+$$
+Indeed, $\overline{U(-s,-y)}=U(s,y)$. Integrating first over the separate interiors gives the free form with $P$ on its first argument. Invariance of the free measure under parity moves $P$ to the second argument. On the boundary space $L^2(\nu^{\otimes2})$ this is the isometric involution $f(s)\mapsto f(-s)$. For a nonzero field space there are both even and odd boundary functions, so its insertion gives an indefinite form. Positivity holds for the free form before this insertion.
+
+The script `code/check_toda_lean.py` checks the two path integrals in `lean/toda_lattice/Reflection.lean`, the Toda identity `Toda.Reflection.lattice_reflection` in `lean/toda_lattice/Twist.lean` and the boundary inner product in `lean/toda_lattice/BoundaryForm.lean`. This argument constructs the lattice boundary space. Passing to continuum time evolution requires a separate reconstruction.
 
 ## The vacuum energy is real {#sec-vacuum-energy}
 
@@ -139,7 +182,7 @@ $$
 \operatorname{Tr}T^N=\sum_\lambda m_\lambda\lambda^N,
 $$
 
-where $m_\lambda$ are the algebraic multiplicities. By @thm-coulomb-gas this equals $Z_\Lambda(N_t=N)>0$ for every $N\ge1$. In particular $T$ is not quasi-nilpotent, so $\rho(T)>0$.
+where $m_\lambda$ are the algebraic multiplicities. By the trace formula this equals $Z_\Lambda(N_t=N)\operatorname{Tr}\mathcal K^N$, which is positive for every $N\ge1$ by @thm-coulomb-gas and positivity of the free Gaussian integral. In particular $T$ is not quasi-nilpotent, so $\rho(T)>0$.
 
 Consider
 
@@ -154,6 +197,30 @@ It has simple poles at $w=1/\lambda$ with nonzero residues, and no cancellation 
 @thm-vacuum-energy closes H5 at the lattice level. It is sharp: it says nothing about excited levels, and these can indeed be complex.
 
 It also leaves the uniqueness of the vacuum open. Pringsheim's theorem does not exclude further singularities of $f$ on its circle of convergence, so $T$ may have other eigenvalues of modulus $\rho(T)$. A pair $\rho(T)e^{\pm i\vartheta}$ would give levels with $\operatorname{Re}E=E_0$ and $\operatorname{Im}E\ne0$. Nor does the proof show that $\rho(T)$ is a simple eigenvalue. For a real positive weight the Perron–Frobenius (Jentzsch) theorem settles both questions, but the kernel of $T$ carries the phases of $e^{-\frac a2\mathcal V}$ and does not preserve positivity. Positivity of the traces gives only $m_\lambda\le m_{\rho(T)}$ for every eigenvalue $\lambda$ with $\lvert\lambda\rvert=\rho(T)$ (@exr-peripheral). In the zero-mode reduction below, the vacuum is simple, and every other level has a real part larger by at least $1.3$ (`code/zero_mode.py`).
+
+**A direct operator proof.** The momentum variables give a different way to see the real eigenvalue. With the notation of @thm-krein-transfer, put $c_p(f)=\langle v_p,f\rangle$ and $g(p,q)=c_p(u_q)$. Then
+$$
+g(p,q)=\int e^{i(q-p)\cdot x}M(x)^2\,d\nu(x)>0
+$$
+by @thm-coulomb-gas on a single time slice with external source $q-p$. Thus $c_p(Tf)=\int g(p,q)c_q(f)\,d\gamma(q)$. The closed cone of vectors with $\operatorname{Re}c_p(f)\ge0$ for all $p$ is invariant under $T$.
+
+Choose a compact set $S$ of positive $\gamma$-measure. Continuity gives $g\ge d>0$ on $S\times S$. For $p,q\in S$, induction gives $\operatorname{Re}c_p(T^nu_q)\ge d(d\gamma(S))^n$. The spectral radius formula implies $r=\rho(T)\ge d\gamma(S)>0$. By compactness there is an eigenvector $f$ with eigenvalue $z$ of modulus $r$. Set
+$$
+h=\int |c_q(f)|u_q\,d\gamma(q).
+$$
+The triangle inequality gives $\operatorname{Re}c_p(h)\ge |c_p(Tf)|=r|c_p(f)|$. At least one right-hand side is positive since $Tf\ne0$. Integrating the inequality against $g(p,q)$ in the variable $q$ shows that $Th-rh$ lies in the cone.
+
+For real $s>r$, $(s-T)^{-1}$ preserves the cone. Indeed, if $sy-Ty$ belongs to it, then $s\operatorname{Re}c_p(T^ny)\ge\operatorname{Re}c_p(T^{n+1}y)$. A negative coordinate of $y$ would force $\lVert T^n\rVert$ to grow at least as fast as a positive constant times $s^n$, contradicting the spectral radius formula. If $r$ were in the resolvent set, continuity would give the same property at $r$. But $(r-T)^{-1}(Th-rh)=-h$ lies outside the cone. Hence $r$ belongs to the spectrum and, by compactness, is an eigenvalue. The energy bound follows from $\operatorname{Re}\log\lambda=\log|\lambda|$.
+
+The script `code/check_toda_lean.py` checks this proof in `lean/toda_lattice/TodaTransfer.lean`, theorem `Toda.Cylinder.transfer_vacuum`. It fixes the Gaussian normalization above. The direct proof uses neither trace identities nor the Osterwalder–Schrader argument.
+
+**An averaging proof.** The last step also follows by averaging powers. List the eigenvalues with multiplicities and divide each by $\rho(T)$ to obtain $z_j$. For $\lvert w\rvert=1$ consider
+$$
+A_n(w)=\frac1n\sum_{k=1}^n\sum_j(z_j/w)^k.
+$$
+For each $j$ the average tends to one if $z_j=w$ and to zero otherwise, by the geometric sum. Its modulus is bounded by $\lvert z_j\rvert$, a summable majorant. Thus $A_n(w)$ tends to the multiplicity of $w$ in the normalized list. Positivity of the power sums gives $\lvert A_n(w)\rvert\le A_n(1)$. Some $w$ has positive multiplicity because the list attains its maximum modulus. So $1$ has positive multiplicity as well.
+
+The Lean proof `Toda.Cylinder.lattice_vacuum` in `lean/toda_lattice/Transfer.lean` uses this argument and @thm-coulomb-gas. It assumes absolute summability of the eigenvalues and the identity between their power sums and the unnormalized Gaussian integrals. The script `code/check_toda_lean.py` checks this implication.
 
 ## An exactly solvable check {#sec-solvable-check}
 

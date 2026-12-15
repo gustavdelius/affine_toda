@@ -1,0 +1,41 @@
+# Part IX formalisation
+
+- I. Lattice existence and positivity, 54 audited theorems in lean/toda_lattice at 556a3be5.
+- II. Lattice Newton theorem and nearest-neighbour integral, 68 further audited theorems. Synced both chapters.
+- II. Proved the small-charge square-mesh limit conditional on G1 and G2. AuditLimit covers 48 new theorems. Both Green estimates remain open in Lean.
+- III. Overlap and signed nested integrals, conditional Vitali and series argument. AuditWindow covers 25 new theorems. Corrected the external prefactor at zero particles.
+- IV. Trace normalization, operator symmetries and vacuum theorem conditional on the spectral trace identity and absolute summability. AuditTransfer covers 24 new theorems.
+- II. Proved G1 and G2 by Fourier modes, specialized finite_volume to Toda charges, and identified the normalized Wick integral. AuditGreen covers 73 new theorems.
+- III. Proved G3, G4, the partition into maximal tight units and the m-th neighbour estimate. Corrected the wall restriction in G5. AuditWall covers 31 new theorems.
+- III. Proved the off-diagonal lower bound, G5, two-ball estimates and signed unit majorant for arbitrary finite partitions. AuditUnit covers 38 new theorems.
+- III. Proved the full m-th-neighbour integral by averaging triangular integration orders. AuditNth covers 31 new theorems.
+- III. Proved a signed reduction to one nonnegative scale per label under the subset collapse inequalities. AuditSigned covers 32 new theorems.
+- III. Proved the reduction to triangular products including fixed charges and the factorial bound on coarse scales. AuditOrders covers 39 new theorems.
+- III. Derived both cluster moments from strict collapse inequalities and proved finite_volume_window and toda_window, including the normalized Gaussian integral. AuditCollapse covers 25 new theorems.
+- IV. Constructed the Gaussian slice operator, proved its kernel, compactness, trace bound, Krein symmetries and transfer_vacuum without spectral hypotheses. AuditKrein covers 56 new theorems.
+- III. Derived the finite-volume existence theorem directly from the multiset threshold and external test. Proved attainment and the bounds on the threshold. AuditUV covers 13 new theorems.
+- IV. Migrated Part IX to Lean 4.36.0. Proved cyclic_trace, step_basis and trace_positive with Tau Ceti while retaining the direct vacuum proof. Viking job 39516190 verified all 606 theorems, including 49 in AuditTrace.
+- V. Derived the simply-laced and mixed thresholds from affine data and proved divergence at and above the minimum. Viking 39516547 checked 38 theorems.
+- VI. Proved positivity of the free OS form and the twisted interacting identity in the two-cut representation. Viking 39517449 checked 18 theorems.
+- VII. Proved continuum kernel symmetry, a nondegenerate completed Krein representation for countable families and convergence of the Wick pairings. Viking 39517636 checked 43 theorems.
+- VIII. Proved balance, the fixed-time trace limit and periodic compactness obstruction. Proved generator self-adjointness and vacuum minimum under explicit semigroup and cutoff hypotheses. Construction of the interacting evolution is open. Viking 39518829 checked 66 theorems.
+- Full verification. Viking 39518834 built TodaLattice on Lean 4.36.0. All 19 axiom reports matched the records for 771 distinct theorems.
+- VIII. Proved uniform stability at fixed Wick reference circumference for β² < 2π and a lower bound by the free vacuum fraction. Viking 39520145 checked 36 theorems.
+- VIII. Removed relative power control from the vacuum argument and obtained the lower bound by choosing zero free vacuum energy. Viking 39520190 checked 20 theorems.
+- VIII. Derived evolution and the vacuum from convergence on vectors and collective compactness at time one for parity-compatible Wick blocks. Viking 39521181 checked 11 theorems.
+- VIII. Proved the uniform short-time operator norm comparison by complex activity domination and the Schwarz lemma. Viking 39521440 checked 39 theorems.
+- VIII. Derived the densely defined closed Krein self-adjoint Hamiltonian and vacuum from free continuity, free compactness and interacting matrix elements on one compatible refinement. Viking 39521721 checked 28 theorems.
+- Full verification. Viking 39521721 built all 224 Part IX modules with Lean 4.36.0. All 24 axiom reports matched for 905 distinct theorems. The next target is a concrete common free-mode embedding satisfying FreeZero and Refinement.freeCompact. Refinement.elements and correlation identification remain open.
+- VIII. Diagonalized the row form and the free transfer operator on a total family of coherent vectors. Embedded the slice in occupation coordinates and proved parity and the uniform free vacuum fraction bound. Viking 39533360 checked 91 theorems.
+- Full verification. Viking 39533362 built 242 Part IX modules on Lean 4.36.0 and checked all 25 axiom reports for 996 distinct theorems.
+- VIII. Constructed parity-compatible slice embeddings into the common space, proved free continuity and compactness and reduced reconstruction to matrix elements. Viking 39533435 checked 50 theorems.
+- VIII. Used compactness and short-time control to select a single subsequence for all positive times and all vectors. Constructed a finite-volume Hamiltonian and real vacuum energy for β² < 2π. Viking 39533445 checked 65 theorems including the 15 selection and application results.
+- Full verification. Viking 39533448 built all 258 Part IX modules on Lean 4.36.0 and checked all 26 axiom reports for 1061 distinct theorems. Uniqueness across subsequences and identification of continuum correlations remain open.
+- VIII. Verified exact free normalization, full free convergence and the reduction of interacting uniqueness to positive Taylor orders. Viking 39533806 checked the inserted-row formula, Taylor identification and dominated quadrature.
+- VIII. Reduced all remaining integral convergence to the pointwise SlabDensities comparison. The analytical proof draft is in lean/toda_lattice/SlabLimit.md. The image-kernel calculation and the regrouping of the ordered sums are next.
+- Full verification. Viking 39533864 built all 283 Part IX modules with Lean 4.36.0 and checked all 27 reports for 1147 distinct theorems.
+- VIII. Proved the periodic Green expansion, open contraction formula, point shift limits and Wick comparison for arbitrary finite lists, including coincident points. The ordered half-row sums still need regrouping before applying these results.
+- Full verification. Viking 39534096 built all 294 Part IX modules with Lean 4.36.0 and checked all 28 reports for 1188 distinct theorems.
+- VIII. Regrouped the ordered half-row sums, proved the exact interval density, bounded it by the periodic gas and verified convergence almost everywhere. This discharges SlabDensities without extra analytical assumptions.
+- VIII. Proved full-sequence interacting convergence and the vacuum-energy limit for β² < 2π. Interleaving identifies evolutions across schedules. Identification of the periodic continuum correlations with interacting thermal traces remains open.
+- Full verification. Viking 39534620 built 316 Part IX modules on Lean 4.36.0 and checked all 29 reports for 1272 distinct theorems.

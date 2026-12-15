@@ -1,0 +1,9 @@
+PASS G - C = (r^{N-h}+r^{N+h})/((1-r^N) kappa)  [symbolic in r, r^N, r^h]
+PASS seam: ((r+1/r)(1+r^N)-2(r+r^{N-1}))/(1-r^N) = 1/r - r
+PASS recurrence (r+1/r)f(h)-f(h+1)-f(h-1)=0 for f=r^h+r^{N-h}
+PASS N=1: (r^0+r^1)/((1-r)(1/r-r)) = 1/(r+1/r-2)
+PASS N=2: ((r+1/r)(1+r^2) - 4r)/(1-r^2) = 1/r - r
+PASS r+1/r-2 = 4 sin^2(theta/2) = spatial eigenvalue (numeric, 21 angles)
+PASS omega_j >= j/M for all 2<=M<300, 1<=j<M
+PASS 2 arsinh(v) >= v on [0,1] (grid)
+PASS Wick identity log form, symbolic (3 particles, index-erased i != j, diagonal of Delta kept)

@@ -1,0 +1,12 @@
+PASS L=3/2: sup_n |m_i(k_i,n) - e^(t B_L - t pi E/L)| -> 0 at t=e/2 (operator norm, incl. outside-slice coords) 6.57e-03 2.42e-03 7.85e-04 2.41e-04 3.17e-05
+PASS L=3/2: at t=0 sup_n |m_i(k_i,n) - 1| = 1 for all i (no norm convergence at zero) 1.000 1.000 1.000 1.000 1.000
+PASS L=2/3: sup_n |m_i(k_i,n) - e^(t B_L - t pi E/L)| -> 0 at t=e/2 (operator norm, incl. outside-slice coords) 1.36e-03 1.06e-04 6.09e-05 6.02e-06 2.35e-06
+PASS L=2/3: at t=0 sup_n |m_i(k_i,n) - 1| = 1 for all i (no norm convergence at zero) 1.000 1.000 1.000 1.000 1.000
+PASS ||G_i^{k_i} x_i - x|| -> 0 for k_i a_i -> 0 (some k_i = 0), x_i = x + e_{n*}/(i+1), x with all modes occupied k [2, 2, 0, 6, 10, 0, 29, 49, 0] errs 4.98e-01 3.91e-01 4.76e-02 1.81e-01 1.05e-01 4.00e-04 3.59e-02 2.08e-02 6.67e-06 (rate ~ sqrt(k a) from modes with k omega_j ~ 1)
+PASS one-mode K eigenvectors phi_n satisfy phi_n(-x) = (-1)^n phi_n(x) (n<8) 
+PASS vector(-u)_n = (-1)^{|n|} vector(u)_n 
+PASS truncated common space: p e = 1, <e x,S y> = <x,P p y>, S involutive symmetric, images nested, zero-padding consistent 
+PASS toy selection: display inequality holds at every n (incl. k_i-l = 0), Z(p_n,d_n) -> U(t)x on the subsequence ||Z_n-U x||: 2.3e-02 2.1e-05 3.1e-08 3.4e-11; (n,k-l): [(1, 7), (2, 3), (3, 0), (4, 1), (5, 2), (6, 0), (7, 1), (8, 2), (9, 0), (10, 1), (11, 2), (12, 0)]
+PASS toy: the full sequence has no limit (spread of ||A_i^{k_i}x - U x|| over 40 consecutive i) min 3.76e-04 max 2.55e-01
+PASS Schedule(p/q) meshes valid for all tested p,q>0; no exact square mesh for L = sqrt 2 (ratio of integers) closest (w+2)/(t+1) to sqrt2 with t<400: 1.2e-05 (nonzero, as it must be)
+ALL PASS

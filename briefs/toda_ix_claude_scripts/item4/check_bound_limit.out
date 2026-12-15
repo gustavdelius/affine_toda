@@ -1,0 +1,6 @@
+# check 4: |mode j of Delta_a| <= 2 e^{-j/(2L)}/(1-e^{-1/L}) for 0 <= a h <= 1/2
+PASS mode bound and its four steps, 42282 cases, 7 rational L, a h = 1/2 and coincident sites included max ratio term/cap = 0.0767223
+PASS exhaustive small meshes (incl. N=1,2) max ratio 0.066867
+PASS |Delta_a| <= sum_j cap (delta_bound), sum = 2e^{-1/2L}/((1-e^{-1/2L})(1-e^{-1/L})) 
+INFO  beyond a h = 1/2 (N=M=12, x=y=6): mode bound violated for (j,h) in []
+# check 5: continuum limit of Delta_a and the method of images
