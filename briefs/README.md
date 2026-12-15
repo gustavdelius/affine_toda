@@ -231,6 +231,6 @@ The [initial plan and source inventory](toda_lean_plan/PLAN.md) record the feasi
 
 ## Independent review of PR #77
 
-[Do the Lean theorems imply the printed claims?](referee_pr77_lean.md) Single directed comparison prepared for [PR #77](https://github.com/gustavdelius/affine_toda/pull/77) at `372b31f`. The brief lists all 63 proof notes by chapter and line, the additional claims in the text, and the relevant summaries. Review scope includes the listed chapters, introduction, Outlook, Appendices C–E, `lean/` and the cited proof checkers. Keep the reviewed sources fixed during the pass. Report pending in `briefs/referee_pr77_lean_report.md`.
+[Do the Lean theorems imply the printed claims?](referee_pr77_lean.md) Single directed comparison prepared for [PR #77](https://github.com/gustavdelius/affine_toda/pull/77) at `372b31f`. The brief lists all 63 proof notes by chapter and line, the additional claims in the text, and the relevant summaries. Review scope includes the listed chapters, introduction, Outlook, Appendices C–E, `lean/` and the cited proof checkers. Keep the reviewed sources fixed during the pass. Claude (Opus 5.5) report, not model-diverse and without a Lean build, in `briefs/referee_pr77_lean_report.md`, with its scripts in `briefs/referee_pr77_lean_scripts/`: all 63 notes correct, two citation gaps and one statement fix.
 
 From the reviewed checkout run `bash briefs/run_referee_agy.sh referee_pr77_lean codex` for an independent session.

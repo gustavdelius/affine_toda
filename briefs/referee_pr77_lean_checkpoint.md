@@ -1,0 +1,43 @@
+# PR77 Lean referee checkpoint (Claude Opus 5.5)
+- 48:731 thm-subsequence-vacuum: correct, whole statement. Schedule(t,w,(w+2)/(t+1)=L) = square meshes, a=1/(t+1); step = e∘(rowScale·rowStep)∘p, rowScale=(e^{B}/TrK^N)^{1/N} so scaledRadius=ρ(V_a); energyGraph = right derivative -y; dualPair = graph of Krein adjoint for [x,y]=<x,Sy>, S symmetric involution. β=0 allowed (stronger). No sorry/axiom in lean/.
+- 48:910 thm-full-vacuum: correct. full_hamiltonian over whole b; same_evolution for any two schedules + GridLimit; E0 equal since = min Re spec of same H (one-line extra step).
+- 19:273 prp-an-zeros: correct (whole statement, regular cyclic). Part 2 converse (net zero ⇒ isolated eigenvalue) needs Toda.Sheet.isolated (TodaSheet/Spectrum.lean:31) + Toda.Net.classification; isolated_net_count alone assumes isolated. Recommend adding citation. a4: Sheet.a4_spectrum + Sheet.a4 (5/4 m² in resolvent).
+- 19:65 thm-jordan-chains Partial: correct. Channels structure = R1–R3 as Taylor tails; chain relations internal; "isolated ⇒ algebraic multiplicity" remark not formal.
+- 19:103 lem-wronskian Partial: correct.
+- 19:162 prp-net-count Partial: correct. R A z = A.resolvent(-z) so R(-P)z=(P-z)^{-1}. Ideals at one point assumed. net_theorem Floor P 0 + bounded JL; Channels = X1–X3, Family = bounded roots.
+- 19:164 scope: correct; Generation.continuum/error_function unconditional for regular a_n one-solitons (Heat.HasTrace = trace class (dual of compacts) + partial traces).
+- 19:231 thm-hirota-factorization Partial: correct. Minor.operator identified with BS operator via Sheet.realize.
+- 19:306 prp-cn-threshold-blocks Partial: correct. Recomputed: ∂λ=-(2κ)^{-1}∂κ, A'=1/(2m_a), tail e^{-ξ}/(m_a cos²θ_a) Σ α_j(-1)^j cos(πja/n) ✓.
+- 19:354 prp-hirota-form Partial: correct.
+- 47:100 prp-continuum-limit Complete: correct. uv = sInf over multisets card≥2, deficit>0 (= book min; singletons deficit 0). admissible = eq-external-charge-condition exactly (strict). edge hyp holds for every ĝ (longest root+neighbour, or α,−α). Mesh (T+1)a=P,(W+2)a=L.
+- 47:201 prp-necessity None: correct; only gas divergence in library is Divergence.lean (pointwise Wick).
+- 47:229 thm-below-2pi Complete: correct; finite_volume hyps β²<2π, β²|w|²<4π; term bound "uniformly in a" only for meshes whose cells contain insertions + LogBound (proved for all square meshes) - note says so.
+- 47:243 lem-newton: correct (ball radius (δ-a)/2-a/8, cap min/4, coincident allowed).
+- 47:265 lem-multiple-sites: correct (stronger form).
+- 47:298 lem-nn-integral: correct.
+- 47:344 prp-uv-divergence: correct.
+- 46:47, 46:69: correct. 46:124, 46:186 Partial: correct (Krein structure has all four parts; L²(ν) only).
+- 48:24 None: correct. 48:56 nth_neighbour: correct (C depends on D too, D fixed). 48:158 lem-overlap: correct but "≥0" is overlap_nonneg (not cited) - citation fix. 48:183 unit_majorant: correct (pairProfile=profile(min(r,√(d d')),max(dist,a))). 48:231 tightness: correct (stronger, B=whole allowed). 48:309 nested: correct (not deeply checked). 48:334 Partial: correct. 48:419 thm-window: correct. 48:441 None: correct.
+- 04:44 prp-krein-spectrum Complete: correct (J Hermitian, J²=1, Hᴴ=JHJ; algebraic multiplicity via charpoly; neutrality, preservation).
+- 11:51 prp-hirota-energy Complete: correct (regular_slice hypotheses match; M=(2/β²)h m_a).
+- 11:63 prp-theta-reality Complete: correct (energy/momentum reality need hm: M_ā=M_a, from mass symmetry).
+- 29:255 prp-ly-reflection Complete: correct (own ly_check.py, 9 PASS; b=0,−2 as germ identities).
+- 35:123 prp-serre-obstruction Complete: correct (own serre_check.py: V, V⊗V, V⊗V⊗V of U_q(sl3), 3 PASS; Lean Node/Edge are DJ relations).
+- 35:169 prp-one-dim-modules Partial: correct, (i) only; derivation χ(F)= y((1-q)(1-q⁻¹)x²−1) rechecked.
+- 38:316 prp-sgd-odd-jump Complete: correct. Own linearization: (κ−mσ)u+γw=0, −γu+(κ−mσ⁻¹)w=0 (u=A±B), det=2κ(κ−m coshθ); A=0 / B=0 for γ=±m sinhθ, θ≠0; θ=0 gives a 2-dim static kernel (Lean odd_modes/static_kernel handle it; book statement consistent). Even vacuum: m→−m, Re κ<0 excluded.
+- 41:106 thm-t-triangle Complete: correct (finrank=1 on homSpace, orders X⊗Y⊗D→D⊗Y⊗X match book; D.V arbitrary). Unchecked: passage from fixed generic θ to all θ (continuity), Ř intertwining taken as hypothesis.
+- 02:187 Complete-for: correct (own f_{2/3} unitarity/crossing/bootstrap PASS, parts1_4_check.py).
+- 06:49 Complete-for untwisted marks: correct (Mathlib affineMarks; n_0=1, positivity, Σ n_j α_j=0).
+- 07:172 Complete-for: correct (own braid + unitarity of eq-six-vertex PASS).
+- 09:49 Complete-for minimum: correct (convexity: Σn_j(e^{βα_j·x}−1) ≥ βΣn_jα_j·x = 0, strict unless all α_j·x=0).
+- 09:124 Complete-for: correct (own a_n mass eigenvalues and trace PASS).
+- 10:61 / 10:124 Complete-for bilinear: correct (own sympy 1-,2-,3-soliton a_3, a_4 bilinear PASS ≤1e-12). Lean form: tau with nonzero species and nonzero leading interaction product.
+- 12:29 Complete-for: correct (Lean potential = (m²/β²)Σn_j(e^{βα_j·φ}−1); mixed derivative = m²β^{n−2}Σn_jΠα_j(v_k), matches eq-n-point-couplings).
+- 13:49 Complete-for: correct (own a_n n=2..5 unitarity, crossing b→h−b, B→2−B PASS).
+- 33:162 prp-sg-k-unique Partial: correct, scope (ii) for y⁴≠1 and (i) generic y. Own sg_k_check.py: (i),(ii) PASS at generic y; at y⁴=1 generic c_j gives nullity 1 — book statement (i) lacks "for generic y" (fix in report).
+- 28:69 prp-rsos-kinks Partial: correct. Own check: all d_h>0 iff p'≡±1 mod p for p=4..13 (0 mismatches).
+- 16:161 Partial: correct (V''(0)=4m², mass 2m; oddPairPotential = |W'|² form).
+- 14:47 Partial: correct but nearly vacuous (arithmetic of eq-floating-h only) — misleading-wording item, low.
+- 18:126 Partial: correct (orbit size h/gcd(a,h)).
+- 06:99, 22:116, 33:82, 33:113, 34:68, 36:37, 37:299, 39:69, 39:329, 40:51, 42:152, 43:151: correct as scoped; signatures read (hypotheses explicit: inverse in reflection, scalar law in Crossing/Kinks, physical_wrong_sign excludes every diagonal C at a_2 only).
+- REPORT WRITTEN: briefs/referee_pr77_lean_report.md (63 rows, 63 correct, 2 citation gaps, 1 statement precision fix).
