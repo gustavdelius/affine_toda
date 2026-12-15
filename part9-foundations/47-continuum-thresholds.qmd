@@ -353,4 +353,4 @@ For a neutral pair of charges $\pm q$ in two dimensions with covariance $C(x)\si
 
 ## Notes and references {#sec-continuum-limit-notes}
 
-The continuum limit of the two-component Coulomb gas, that is of sine-Gordon below the first threshold, is due to Fröhlich [-@frohlich1976] and Benfatto, Gallavotti and Nicolò [-@benfatto1982]. The relation with imaginary multiplicative chaos is discussed in @junnila2020 and @lacoin2015. The multi-component statements are new here.
+The continuum limit of the two-component Coulomb gas, that is of sine-Gordon below the first threshold, is due to Fröhlich [-@frohlich1976]. Benfatto, Gallavotti and Nicolò [-@benfatto1982] and Nicolò, Renn and Steinmann [-@nicolo1986] treat the regions of collapse above it, with counterterms. The relation with imaginary multiplicative chaos is discussed in @junnila2020 and @lacoin2015. The multi-component statements are new here.

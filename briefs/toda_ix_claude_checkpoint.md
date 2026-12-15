@@ -84,3 +84,9 @@ Outputs that contain FAIL lines and have **not** been analysed (script bug or re
 - upstream_recon DONE (report saved as `upstream_recon/findings.md`; 20 PASS, 0 FAIL): correct; low nits l.550, l.554 (verified). Running: upstream_stab.
 - upstream_stab DONE (report saved as `upstream_stab/findings.md`): correct; old out_n24 FAIL = 24-node quadrature (coordinator read diag_A.out: 24 nodes reproduce 302.337…, 240 nodes match the series to 2e-11).
 - All reviewers' files copied to `briefs/toda_ix_claude_scripts/<tag>/`. Report written: `briefs/toda_ix_claude_report.md`; indexed in `briefs/README.md`. Nothing committed (await the editor).
+
+## Integration (15 December 2026, Claude Opus 5.5)
+
+- CORRECTION: the coordinator's rejection of item2b F3 was wrong. 48:685 does say "nested in order of increasing spatial width"; the earlier grep needed 60 characters after the match and the phrase ends the line. F3 is verified and integrated.
+- Edited: ch. 45, 47, 48, 50, Outlook, App. E, references.bib (trotter1958), code/README.md, lean/toda_lattice/README.md; regenerated part9-foundations/figures/ch45_f33_gap_map.svg (6 PASS).
+- Reviewer scripts rerun from briefs/toda_ix_claude_scripts/: all 29 reproduce their recorded PASS/FAIL counts. check-refs passes; HTML scratch render clean. Integration recorded in the report.

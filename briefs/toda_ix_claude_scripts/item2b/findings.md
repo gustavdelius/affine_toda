@@ -40,7 +40,7 @@ Book: 48-continuum-window.qmd l.683–733. Lean read in full: CommonRows, Common
 
 - **F1 (exposition, moderate)**: 48:707 "spatial interval at length $L>0$"; hypothesis forces L = N_{x,i}/N_i rational; vacuous for irrational L; rationality first at l.731. Inherited by `thm-full-vacuum` (l.885) and E:62. (Same as item1 Flaw 1; coordinator verified.) Replacements: l.707 "…at a rational length $L>0$; square meshes with $N_ia_i=1$ and $N_{x,i}a_i=L$ exist only for rational $L$."; l.731 "Square meshes of the stated kind exist exactly when $L=p/q>0$ is rational."; E:62 "at fixed rational spatial length".
 - **F2 (exposition, minor)**: l.707 does not say which powers converge on which space. Replace "the embedded interacting powers" by "the embedded powers $A_i^k=e_iV_{a_i}^kp_i$ ($A_i^0=1$) on the occupation space $\mathcal H$ constructed above"; add "The subsequence may depend on the charges and activities."
-- **F3 — REJECTED by coordinator**: claimed l.685 says "nested in order of increasing spatial width"; that phrase does not occur in l.683–690 or elsewhere in the chapter (grep).
+- **F3 — REJECTED by coordinator; rejection withdrawn at integration (the phrase ends l. 685, which the coordinator's grep missed), F3 verified and integrated**: claimed l.685 says "nested in order of increasing spatial width"; that phrase does not occur in l.683–690 or elsewhere in the chapter (grep).
 - **F4 (exposition, minor)**: C = constant (l.689) and coherent vector C(u) (l.605–620); D = countable dense set (l.715), D = U(1) (l.648), D(z) (l.523), D_a (l.576). Suggest $C_L$ and $\mathcal D$. (Not yet verified line by line by coordinator.)
 
 No proof or Lean flaw for this item.

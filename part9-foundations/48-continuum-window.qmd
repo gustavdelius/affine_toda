@@ -4,9 +4,10 @@
 - See why the method of @sec-continuum-limit fails between $2\pi$ and $\beta^2_{\rm UV}$.
 - Follow the strategy of keeping exact interactions inside small clusters of charges.
 - Understand the stability bound on the free energy, and why its exponent is expected to be optimal.
+- Follow the passage from the Euclidean limit to a finite-volume Krein-space Hamiltonian for $\beta^2<2\pi$.
 :::
 
-For every algebra except $a_1^{(1)}$ there is a window $2\pi\le\beta^2<\beta^2_{\rm UV}$ in which no cluster collapses, yet the nearest-neighbour bound of @sec-continuum-limit is too weak. This chapter proves the continuum limit in the window. It is the most technical chapter of the book, and most readers will want only the statements: @thm-window, @thm-cluster-bound and @lem-stability.
+For every algebra except $a_1^{(1)}$ there is a window $2\pi\le\beta^2<\beta^2_{\rm UV}$ in which no cluster collapses, yet the nearest-neighbour bound of @sec-continuum-limit is too weak. This chapter proves the continuum limit in the window. It is the most technical chapter of the book, and most readers will want only the statements: @thm-window, @thm-cluster-bound and @lem-stability. The last two sections pass from the Euclidean limit to a Krein-space Hamiltonian (@thm-subsequence-vacuum, @thm-full-vacuum).
 
 ## The window $2\pi\le\beta^2<\beta^2_{\rm UV}$ {#sec-window}
 
@@ -435,7 +436,7 @@ So (S1) holds for some $\theta<1$ if and only if the renormalized free energy at
 
 :::
 
-**Status of H1–H5.** Theorems [-@thm-bounded-weight]–[-@thm-vacuum-energy] give the lattice results. For H3, @thm-below-2pi and @thm-window give the finite-volume Euclidean limit for $0<\beta^2<\beta^2_{\rm UV}(\hat g)$. For continuum H4 and H5, @thm-full-vacuum gives the Hamiltonian and real vacuum energy for $\beta^2<2\pi$ at unit Wick reference circumference. For sine-Gordon this is already the whole ultraviolet window. Identification of the continuum correlations with those of this Hamiltonian remains open. At and above $\beta^2_{\rm UV}$ further counterterms are needed (@prp-uv-divergence). The infinite-volume limit remains @cnj-correlation-range.
+**Status of H1–H5.** Theorems [-@thm-bounded-weight]–[-@thm-vacuum-energy] give the lattice results. For H3, @thm-below-2pi and @thm-window give the finite-volume Euclidean limit for $0<\beta^2<\beta^2_{\rm UV}(\hat g)$. For continuum H4 and H5, @thm-full-vacuum gives the Hamiltonian and real vacuum energy for $\beta^2<2\pi$, at unit Wick reference circumference and rational spatial length, with the coupling profile of site-by-site Wick ordering. For sine-Gordon this is already the whole ultraviolet window. Identification of the continuum correlations with those of this Hamiltonian remains open. At and above $\beta^2_{\rm UV}$ further counterterms are needed (@prp-uv-divergence). The infinite-volume limit remains @cnj-correlation-range.
 
 ## Reflected continuum correlations {#sec-reflected-kernel}
 
@@ -503,7 +504,7 @@ $$
 $$
 Take a free eigenvector $x$ of eigenvalue $\rho(K)$ and put $f(p)=|\langle v^0_p,x\rangle|$. Then $f$ is nonzero somewhere. For $y=\int f(q)u_q\,d\mu(q)$ the triangle inequality in the free eigenvector equation gives $\langle v_p,y\rangle\ge d f(p)$ with $d=e^{-b}\rho(K)$. Iterating the positive overlap kernel gives $\langle v_p,T_a^k y\rangle\ge d^{k+1} f(p)$. Take $k$th roots at a point where $f(p)>0$ and use the spectral radius formula. This gives $\rho(T_a)\ge d$. The factor $e^{-Nb}$ cancels in the normalization.
 
-If $\beta^2<2\pi$ and $\lVert\alpha_j\rVert^2\le2$, all charges of the split gas have squared norm below $4\pi$. Hence $\Xi_a^{\pm}$ converges along any refining sequence of square meshes. Choose $C\ge0$ with $\Xi_a^{\pm}\le e^{C L_t}$ along the sequence. Since $Na=L_t$ we obtain
+If $\beta^2<2\pi$ and $\lVert\alpha_j\rVert^2\le2$, all charges of the split gas have squared norm below $4\pi$. The split gas is not the gas of an affine root system, but the proof of @thm-below-2pi uses only that each charge has squared norm below $4\pi$, and `Toda.NN.Grid.finite_volume` in `lean/toda_lattice/FiniteVolume.lean` takes arbitrary real vectors $\alpha_j$ with $\lVert\alpha_j\rVert^2\le2$, not only roots. Call a sequence of square meshes refining if $a\to0$ along it; the meshes need not be nested. Hence $\Xi_a^{\pm}$ converges along any refining sequence of square meshes. Choose $C\ge0$ with $\Xi_a^{\pm}\le e^{C L_t}$ along the sequence. Since $Na=L_t$ we obtain
 $$
   \lVert V_a^m\rVert\le e^{Cma}\qquad(m\ge0).
 $$
@@ -547,11 +548,11 @@ $\langle e_i x,Sy\rangle=\langle x,P_i p_i y\rangle$ with lattice field parity $
 
 Here is why these conditions suffice.
 
-1. By @thm-vacuum-energy, $r_i$ is a positive eigenvalue of $B_i$. Hence it is bounded by $\lVert B_i\rVert$. Any subsequential limit $r$ belongs to the spectrum of $U(\tau)$ since non-invertibility is closed. The power bound passes to the limit and gives $r>0$ at $k=1$. For any spectral value $z$ we have $|z|^k\le C_\tau r^k$, so $|z|\le r$. Thus all subsequential limits agree. The limit operator is compact, so $r$ is an eigenvalue. The energies $-a_i^{-1}\log\rho(T_i)-\tau^{-1}\log c_i$ converge to $-\tau^{-1}\log r$.
+1. By @thm-vacuum-energy, $r_i$ is a positive eigenvalue of $B_i$. Hence it is bounded by $\lVert B_i\rVert$. Any subsequential limit $r$ belongs to the spectrum of $U(\tau)$ since non-invertibility is closed. The power bound passes to the limit and gives $r>0$ at $k=1$. For any spectral value $z$ we have $|z|^k\le C_\tau r^k$, so $|z|\le r$. Thus all subsequential limits agree. The limit operator is compact, as a norm limit of the compact $B_i$, so $r$ is an eigenvalue. The energies $-a_i^{-1}\log\rho(T_i)-\tau^{-1}\log c_i$ converge to $-\tau^{-1}\log r$.
 
 2. Let $\rho$ be the leading eigenvalue at time one. Spectral mapping for powers gives $r^{n+1}=\rho$. Choose a unit eigenvector $v_n$ for each leading eigenvalue at time $1/(n+1)$. All satisfy $U(1)v_n=\rho v_n$. Compactness at time one gives a subsequence converging to a unit vector $v$. Approximating $t$ by $\lfloor t(n+1)\rfloor/(n+1)$ along that subsequence gives $U(t)v=e^{-tE_0}v$ for $E_0=-\log\rho$.
 
-3. Define $A$ by $Ax=-\partial_{t+}U(t)x|_{t=0}$ wherever the norm derivative exists. Then $Av=E_0v$. If $Aw=Ew$ with $w\ne0$, the semigroup law gives zero right derivative of $e^{tE}U(t)w$ at every $t\ge0$. It is constant. Taking $t=1$ gives $e^{-\operatorname{Re}E}\le\rho$. Thus $E_0$ is real and minimal in real part among the eigenvalues. Simplicity is unnecessary.
+3. Define $A$ by $Ax=-\partial_{t+}U(t)x|_{t=0}$ wherever the norm derivative exists. Then $Av=E_0v$. If $Aw=Ew$ with $w\ne0$, the semigroup law gives zero right derivative of $e^{tE}U(t)w$ at every $t\ge0$. It is constant. Taking $t=1$ gives $e^{-\operatorname{Re}E}\le\rho$. Thus $E_0$, which is real because $\rho>0$, is minimal in real part among the eigenvalues. Krein symmetry alone would not give reality: a Krein self-adjoint generator can have a complex conjugate pair of lowest real part. Simplicity is unnecessary.
 
 4. Compatibility passes the lattice symmetry to $U(\tau)$, then to its powers and by continuity to all $U(t)$. Differentiation gives $[Ax,y]=[x,Ay]$ on the domain. For the converse, put $I_t x=\int_0^t U(s)x\,ds$. The semigroup law gives $AI_t x=x-U(t)x$. If $[Aw,y]=[w,z]$ for all $w$ in the domain, testing on $I_t x$ gives $U(t)y=y-I_t z$. Differentiating at zero gives $Ay=z$. This characterizes the graph by closed linear equations and proves Krein self-adjointness. Taking $y=0$ also proves density of the domain.
 
@@ -600,7 +601,7 @@ $$
   \lambda_j y_j^2+(x_j-y_j)^2+(1-r_j)y_j^2
   =(1-r_j)x_j^2+r_j^{-1}(y_j-r_jx_j)^2.
 $$
-Thus $h(x)=\exp(-\sum_j(1-r_j)x_j^2/2)$ obeys $Kh=\rho h$ for a constant $\rho>0$. The probability law $h^2\,d\nu/\lVert h\rVert_2^2$ has independent coordinates of precision $\kappa_j=r_j^{-1}-r_j$. For a real vector $u$ put
+Thus $h(x)=\exp(-\sum_j(1-r_j)x_j^2/2)$ obeys $Kh=\rho h$ with $\rho=\prod_{j=1}^{N_x-1}(1-r_j)^d$, since $\nu$ is a probability law and $\lambda_jr_j=(1-r_j)^2$. Below we find $\rho=\rho(K)=\lVert K\rVert$. The probability law $h^2\,d\nu/\lVert h\rVert_2^2$ has independent coordinates of precision $\kappa_j=r_j^{-1}-r_j$. For a real vector $u$ put
 $$
   C(u)(x)=\frac{h(x)}{\lVert h\rVert_2}
     \exp\left(\frac{\lVert u\rVert^2}{2}
@@ -682,7 +683,7 @@ The script `code/check_toda_lean.py` checks `wick_collective` in `lean/toda_latt
 
 ### Embedding the slices
 
-Use one coordinate for each occupation of the spatial modes, indexed by the positive integers and the field components. Extend a finite occupation by zeros. At every cutoff use the isometry constructed above. When the cutoff increases, extend $u$ by zeros too. The formula for $C(u)$ in occupation coordinates gives exactly the old vector. Totality and closedness of the isometric images imply that the slice spaces are nested in order of increasing spatial width.
+Use one coordinate for each occupation of the spatial modes, indexed by the positive integers and the field components. Extend a finite occupation by zeros. At every cutoff use the isometry constructed above. When the cutoff increases, extend $u$ by zeros too. The formula for $C(u)$ in occupation coordinates gives exactly the old vector. Totality and closedness of the isometric images imply that the slice spaces are nested in order of increasing number $N_x-1$ of interior sites.
 
 Take $\mathcal H$ to be the closure of their union. It contains the unit vector $C(0)$ and is separable, since each slice is separable. Write $e_i$ for the isometry into $\mathcal H$ and $p_i=e_i^*$. The occupation sign is unchanged by extension. It therefore defines a self-adjoint involution $S$ on $\mathcal H$ intertwining every lattice parity. These maps give the required compatibility.
 
@@ -704,7 +705,7 @@ The script `code/check_toda_lean.py` checks the embeddings in `lean/toda_lattice
 ::: {#thm-subsequence-vacuum}
 ## A subsequential Hamiltonian at small coupling
 
-**[Theorem]** Fix the Wick reference circumference at one and the spatial interval at length $L>0$. Take finitely many field components and finitely many charges $\beta\alpha_j$ with $\lVert\alpha_j\rVert^2\le2$, $\beta^2<2\pi$ and activities $z w_j$ with $z,w_j>0$. Every refining sequence of square meshes on this cylinder has a subsequence along which the embedded interacting powers converge to a strongly continuous semigroup $U(t)$ on $\mathcal H$. The convergence holds in operator norm for $k_i a_i\to t>0$ and strongly for $k_i a_i\to0$.
+**[Theorem]** Fix the Wick reference circumference at one and the spatial interval at a rational length $L>0$. Take finitely many field components and finitely many charges $\beta\alpha_j$ with $\lVert\alpha_j\rVert^2\le2$, $\beta^2<2\pi$ and activities $z w_j$ with $z,w_j>0$. Every refining sequence of square meshes on this cylinder has a subsequence along which the embedded powers $A_i^k=e_iV_{a_i}^kp_i$, with $A_i^0=1$, converge to a strongly continuous semigroup $U(t)$ on the occupation space $\mathcal H$. The convergence holds in operator norm for $k_i a_i\to t>0$ and strongly for $k_i a_i\to0$. The subsequence may depend on the charges and activities.
 
 The operators $U(t)$ are compact for $t>0$. The Hamiltonian $H$ defined by $U(t)=e^{-tH}$ is closed, densely defined and Krein self-adjoint for $S$. It has a unit eigenvector at a real energy $E_0$ with $E_0\le\operatorname{Re} E$ for every eigenvalue $E$. Along this subsequence $-N_i\log\rho(V_{a_i})\to E_0$.
 :::
@@ -712,11 +713,11 @@ The operators $U(t)$ are compact for $t>0$. The Hamiltonian $H$ defined by $U(t)
 ::: {.proof}
 Free continuity and free compactness hold by the two estimates just proved. The short-time comparison gives the same continuity at zero for $A_i$. We also have $\lVert A_i^k\rVert\le e^{C' k a_i}$ for a uniform $C'$. The compactness argument using a short free final interval applies to any sequence $k_i a_i\to t>0$, before imposing a limit on the matrix elements. Thus for fixed $x$ the vectors $A_i^{k_i}x$ have compact closure.
 
-Choose a countable dense set $D$ in $\mathcal H$. For every positive rational $p$ put $l_i(p)=\lfloor p/a_i\rfloor+1$. Use compactness and diagonal selection over the countably many pairs $(p,d)$ with $d\in D$ to obtain a single subsequence on which
+Choose a countable dense set $\mathcal D$ in $\mathcal H$. For every positive rational $p$ put $l_i(p)=\lfloor p/a_i\rfloor+1$. Use compactness and diagonal selection over the countably many pairs $(p,d)$ with $d\in\mathcal D$ to obtain a single subsequence on which
 $$
   A_i^{l_i(p)}d\longrightarrow Z(p,d).
 $$
-Relabel this subsequence by $i$. Fix $t>0$ and $x\in\mathcal H$. For $n\ge1$ take positive rationals $p_n<t$ tending to $t$ and $d_n\in D$ tending to $x$. We show that every cluster point $y$ of $A_i^{k_i}x$, for any $k_i a_i\to t$, is the limit of the same sequence $Z(p_n,d_n)$.
+Relabel this subsequence by $i$. Fix $t>0$ and $x\in\mathcal H$. For $n\ge1$ take positive rationals $p_n<t$ tending to $t$ and $d_n\in\mathcal D$ tending to $x$. We show that every cluster point $y$ of $A_i^{k_i}x$, for any $k_i a_i\to t$, is the limit of the same sequence $Z(p_n,d_n)$.
 
 Along a subsequence converging to $y$, choose successive indices $i=i(n)$ so large that $l=l_i(p_n)\le k_i$, $|la_i-p_n|<1/n$ and $\lVert A_i^l d_n-Z(p_n,d_n)\rVert<1/n$. The strict inequality $p_n<t$ allows the first choice. Now $(k_i-l)a_i\to0$, so $A_i^{k_i-l}x\to x$. Consequently
 $$
@@ -728,7 +729,7 @@ This proves the assertion. A cluster point exists by compactness, for instance w
 Set $U(0)=1$. The preceding reconstruction argument gives the semigroup, operator norm convergence at positive times, the generator statement and the vacuum. Each positive-time operator is a norm limit of compact operators and is therefore compact.
 :::
 
-Square meshes of the stated kind exist at every rational $L=p/q>0$. Take $N_i=q(i+2)$ and $N_{x,i}=p(i+2)$ for positive integers $p,q$ and $i\ge0$. The script `code/check_toda_lean.py` checks the selection argument in `lean/toda_lattice/TimeClusters.lean` and `lean/toda_lattice/TimeLimit.lean`. It checks the application to the interacting rows in `lean/toda_lattice/TightToda.lean` and `lean/toda_lattice/SubsequenceToda.lean`, including the explicit meshes.
+Square meshes of the stated kind exist exactly when $L$ is rational, since $L=N_{x,i}/N_i$. For $L=p/q$ with positive integers $p,q$ take $N_i=q(i+2)$ and $N_{x,i}=p(i+2)$ for $i\ge0$. For irrational $L$ there is no such sequence and the theorem says nothing. The script `code/check_toda_lean.py` checks the selection argument in `lean/toda_lattice/TimeClusters.lean` and `lean/toda_lattice/TimeLimit.lean`. It checks the application to the interacting rows in `lean/toda_lattice/TightToda.lean`, and the theorem itself, `hamiltonian_subsequence`, with the explicit meshes `Schedule.rational` in `lean/toda_lattice/SubsequenceToda.lean`.
 
 We next show that the whole sequence converges, by reducing uniqueness to a fixed-order limit and proving it in @thm-full-vacuum. Identification of the limiting field correlations with the continuum Coulomb gas remains open. In particular, convergence in operator norm at positive times alone does not justify passing to a trace.
 
@@ -773,13 +774,13 @@ $$
   f_i(\zeta)=\langle C(u),e_i D_i(\zeta)^{k_i}p_i C(v)\rangle,
   \qquad b_{i,l}=\frac{f_i^{(l)}(0)}{2^l l!}.
 $$
-These quantities depend on $t,u,v$. Here $u,v$ have finite support as above. We have $f_i(1/2)=\sum_{l\ge0} b_{i,l}$. The term $b_{i,0}$ is the free matrix element just computed.
+These quantities depend on $t,u,v$. Here $u,v$ have finite support as above. Since $D_i(1/2)=V_{a_i}$, we have $f_i(1/2)=\langle C(u),A_i^{k_i}C(v)\rangle=\sum_{l\ge0} b_{i,l}$. The term $b_{i,0}$ is the free matrix element just computed.
 
-It suffices to prove convergence of $b_{i,l}$ for each fixed $l\ge1$, each such pair $u,v$ and $t=1/(n+1)$ for all sufficiently large $n$. Indeed, for $|\zeta|\le1$ the short-time argument bounds $|f_i(\zeta)|$ by $M=\lVert C(u)\rVert\lVert C(v)\rVert e^{C_2(t+1)}$ for all sufficiently large $i$. Cauchy's estimate gives $|b_{i,l}|\le M2^{-l}$. Dominated convergence then gives convergence at the physical activity. No bound uniform in the endpoint vectors is needed.
+It suffices that there is an $n_0$ such that, for every $n\ge n_0$ and $t=1/(n+1)$, every $l\ge1$ and every such pair $u,v$, the $b_{i,l}$ converge as $i\to\infty$. A threshold depending on $l$, $u$ or $v$ would not suffice, since uniqueness at a fixed time uses all of them. Indeed, for $|\zeta|\le1$ the short-time argument bounds $|f_i(\zeta)|$ by $M=\lVert C(u)\rVert\lVert C(v)\rVert e^{C_2(t+1)}$ for all sufficiently large $i$. Cauchy's estimate gives $|b_{i,l}|\le M2^{-l}$. Dominated convergence then gives convergence at the physical activity. No bound uniform in the endpoint vectors is needed.
 
 Two subsequential evolutions now agree at these reciprocal times by totality. They agree at all non-negative integer multiples by the semigroup law. Approximation from below by such multiples and strong continuity give equality at every $t\ge0$. Apply @thm-subsequence-vacuum to every subsequence. Each has a further subsequence with this same evolution. The convergence statements and vacuum-energy limit therefore hold on the full sequence under the fixed-order hypothesis.
 
-The script `code/check_toda_lean.py` checks the Taylor bound in `lean/toda_lattice/DiscOrders.lean` and `lean/toda_lattice/ActivityTests.lean`, uniqueness in `lean/toda_lattice/TestSelection.lean` and the zeroth order in `lean/toda_lattice/OrderZero.lean`. The implication `hamiltonian_of_orders` in `lean/toda_lattice/OrderHamiltonian.lean` still requires the positive-order limits. The earlier convergence of periodic gas coefficients does not directly give them. The matrix elements have coherent boundary vectors at the two ends of a time interval.
+The script `code/check_toda_lean.py` checks the Taylor bound in `lean/toda_lattice/DiscOrders.lean` and `lean/toda_lattice/ActivityTests.lean`, uniqueness in `lean/toda_lattice/TestSelection.lean` and the zeroth order in `lean/toda_lattice/OrderZero.lean`. The implication `hamiltonian_of_orders` in `lean/toda_lattice/OrderHamiltonian.lean` takes the positive-order limits as its hypothesis `PositiveOrders`; we prove them below. The earlier convergence of periodic gas coefficients does not directly give them. The matrix elements have coherent boundary vectors at the two ends of a time interval.
 
 ### The positive orders as finite sums
 
@@ -811,11 +812,12 @@ $$
   p\cdot D_h p'=(q\cdot q')C_a(h;x,y),\qquad
   C_a(h;x,y)=\sum_j b_j(x)b_j(y)r_j^h/\kappa_j.
 $$
-This is the covariance between insertions in the free vacuum. The periodic Green function used for Wick ordering is instead
+This is the covariance between insertions in the free vacuum. In this section $C_a(h;x,y)$ always denotes this open contraction, not the periodic covariance $C_a$ of @sec-definition. The periodic Green function used for Wick ordering is instead
 $$
  G_a(h;x,y)=\sum_j\frac{b_j(x)b_j(y)}{\kappa_j}
                    \frac{r_j^h+r_j^{N-h}}{1-r_j^N},\qquad 0\le h<N.
 $$
+Its diagonal $G_a(0;x,x)$ is the Wick constant $C_a(u,u)$ of @sec-definition at the site $u=(h,x)$.
 Indeed on each sine mode the time operator subtracts both shifts from multiplication by $r_j+r_j^{-1}$. It annihilates the last fraction away from zero. At zero it gives
 $$
  \frac{(r_j+r_j^{-1})(1+r_j^N)-2(r_j+r_j^{N-1})}{1-r_j^N}
@@ -827,7 +829,7 @@ For $\Delta_a=G_a-C_a$ the numerator of the last fraction becomes $r_j^{N-h}+r_j
 $$
  \frac{2e^{-j/(2L)}}{1-e^{-1/L}}.
 $$
-Indeed $\omega_j\ge j/M$ gives $2/(M\kappa_j)\le 1/j\le1$, and $N-h\ge N/2$. This bound is summable even at coincident sites. For $ah\to s$, $ax\to X$ and $ay\to Y$, put $\nu_j=j\pi/L$. Since $\omega_j/a\to\nu_j$ and $\kappa_j/a\to2\nu_j$, dominated convergence gives
+Indeed $\omega_j\ge j/M$ gives $2/(M\kappa_j)\le 1/j\le1$ and $N\omega_j\ge j/L$. Since $N-h\ge N/2$ and $N+h\ge N$, the two powers in the numerator are at most $e^{-j/(2L)}$ and the denominator is at least $1-e^{-1/L}$. This bound is summable even at coincident sites. For $ah\to s$ with $ah\le1/2$, $ax\to X$ and $ay\to Y$, put $\nu_j=j\pi/L$. Since $\omega_j/a\to\nu_j$ and $\kappa_j/a\to2\nu_j$, dominated convergence gives
 $$
  \Delta_a(h;x,y)\longrightarrow
  \sum_{j\ge1}\frac{\sin(\nu_j X)\sin(\nu_j Y)}{L\nu_j}
@@ -844,13 +846,13 @@ $
          \exp\left(\tfrac12\sum_{i,j}\Delta_{ij}\,q_i\cdot q_j\right).
  \end{aligned}
 $
-Substitute $C=G-\Delta$ and cancel the $i=j$ terms in the periodic sum. The diagonal of $\Delta$ remains. Distinct particles at the same site still occur in both sums on the right. For fixed charges the second exponential is bounded uniformly in the mesh whenever $ah_{ij}\le1/2$ for all pairs. It converges when the scaled separations and positions converge.
+Substitute $C=G-\Delta$ and cancel the $i=j$ terms in the periodic sum. The diagonal of $\Delta$ remains. Distinct particles at the same site still occur in both sums on the right. For fixed charges the second exponential is bounded uniformly in the mesh whenever $ah_{ij}\le1/2$ for all pairs. It converges when, in addition, the scaled separations and positions converge.
 
 The script `code/check_toda_lean.py` checks the charge contractions in `lean/toda_lattice/ShiftCov.lean` and `lean/toda_lattice/ShiftLimit.lean`, the periodic inverse in `lean/toda_lattice/SpatialGreen.lean`, and the difference and its limit in `lean/toda_lattice/ImageIdentity.lean` and `lean/toda_lattice/DeltaLimit.lean`. The finite-list identity and the estimates on the correction exponent are in `lean/toda_lattice/ImageWick.lean`.
 
 ### Regrouping the choices by lattice site
 
-We can now write the density required by the fixed-order test. Suppose $1\le k<N$ and let $z_i=(h_i,x_i)$ run over lattice sites. Write $\eta_k(h)$ for $1$ when $0<h<k$, $1/2$ when $h=0$ or $h=k$, and zero otherwise. For a species assignment let $\lambda_i$ be its activities before Wick ordering and $q_i$ its charges. Denote their shifts by $p_i$. Set
+We can now write the density required by the fixed-order test. Suppose $1\le k<N$ and let $z_i=(h_i,x_i)$ run over lattice sites. Write $\eta_k(h)$ for $1$ when $0<h<k$, $1/2$ when $h=0$ or $h=k$, and zero otherwise. For a species assignment let $\lambda_i$ be its activities before Wick ordering and $q_i$ its charges. Denote their shifts by $p_i$; in this section $p_i$ is never a left inverse. Set
 $$
  \begin{aligned}
  A_a &= \lVert V_{a,0}\rVert^k\exp(u\cdot D_k v),\\
@@ -858,7 +860,7 @@ $$
  R_a &= \sum_i E_i+\tfrac12\sum_{i,j}\Delta_{ij}\,q_i\cdot q_j .
  \end{aligned}
 $$
-In $E_i$ take the first gap to be zero if $h_i>k$. The corresponding weight vanishes. The Taylor term is $a^{2l}\sum_z f_a(z)$, with
+If $h_i>k$, read $D_{k-h_i}$ as $D_0$; the corresponding weight $\eta_k(h_i)$ vanishes. The Taylor term is $a^{2l}\sum_z f_a(z)$, with
 $$
  f_a(z)=\frac{1}{l!}\sum_{\rm species}
     \left(\prod_i\lambda_i\eta_k(h_i)\right)
@@ -873,7 +875,7 @@ $$
 $$
 At the first half row this follows by expanding the squared norm and propagating $p$ through the later rows. At a later half row remove the first row, apply the same formula to the remaining list with the updated incoming vector and use $D_d D_e=D_{d+e}$. The first row contributes exactly its term in the sum. This proves the formula by induction. It includes the row receiving the new charge.
 
-Starting from the empty configuration gives the endpoint terms and the full quadratic exponent with $C_{ij}$. Indeed the sum of interactions with previous charges counts each pair once, since $D_h$ is symmetric. The norm terms supply the diagonal. Apply the Wick identity above. Each step $r$ from $0$ to $k-1$ supplies a choice at $r$ and one at $r+1$. There are $2\eta_k(h)$ choices at $h$, independently for each insertion. Division by $2^l$ leaves the displayed product of time weights.
+Starting from the empty configuration gives the endpoint terms and the full quadratic exponent with $C_{ij}$. Indeed the sum of interactions with previous charges counts each pair once, since $D_h$ is symmetric. The norm terms supply the diagonal. The Wick factor $e^{G_{ii}\lVert q_i\rVert^2/2}$ of a row activity is the same on every row. Apply the Wick identity above. Each step $r$ from $0$ to $k-1$ supplies a choice at $r$ and one at $r+1$. There are $2\eta_k(h)$ choices at $h$, independently for each insertion. Division by $2^l$ leaves the displayed product of time weights.
 
 The script `code/check_toda_lean.py` checks the insertion formula in `lean/toda_lattice/SlabChange.lean`, the expansion in `lean/toda_lattice/SlabExpansion.lean`, the multiplicities in `lean/toda_lattice/RowCount.lean` and the sum over particles in `lean/toda_lattice/OrderedSum.lean`. The identity with the periodic weights is in `lean/toda_lattice/WickDensity.lean`. The resulting quadrature is `interval_sum` in `lean/toda_lattice/IntervalSum.lean`.
 
@@ -894,7 +896,7 @@ Second, almost every tuple consists of distinct points in the spatial interior, 
 
 In the latter case $A_a$ tends to the free matrix element. Each $E_i$ converges by the fixed-mode limits for the shifts and for propagation through times $t-s_i$ and $s_i$. Also $ah_{ij}\to |s_i-s_j|$. The image sum therefore converges for every pair. The off-diagonal Green limit applies to the periodic weight since the points are distinct. Summing over the finitely many species assignments proves almost-everywhere convergence.
 
-Dominated convergence at each order now gives the fixed-order test, and hence the full-sequence conclusion. Interleave any two refining sequences at the same length. The interleaved sequence still refines. Its limit restricts to the limits along both original sequences, proving independence.
+Dominated convergence at each order now gives the fixed-order test, and hence the full-sequence conclusion. Interleave any two refining sequences at the same length. The interleaved sequence still has $a\to0$, so it is again refining, although it is not monotone. Its limit restricts to the limits along both original sequences, proving independence.
 :::
 
 The script `code/check_toda_lean.py` checks the bounds in `lean/toda_lattice/RatioBound.lean`, the cell limits in `lean/toda_lattice/IntervalSites.lean` and `lean/toda_lattice/SiteGaps.lean`, and the two cases in `lean/toda_lattice/IntervalPoint.lean`. The conclusion uses `all_densities` in `lean/toda_lattice/DensityLimit.lean` and `full_hamiltonian` in `lean/toda_lattice/FullHamiltonian.lean`. The interleaving argument in `lean/toda_lattice/Interleave.lean` gives `same_evolution` in `lean/toda_lattice/FullHamiltonian.lean`.
@@ -914,3 +916,5 @@ The physical coupling $g=zR_\Omega^{x}$ of @sec-wick-ordering-statement has mass
 ## Notes and references {#sec-continuum-window-notes}
 
 The cluster expansions used here are in the tradition of constructive field theory for Coulomb gases [@benfatto1982]. The window results are new here and have not yet been independently refereed (open problem 1 of @sec-open-problems).
+
+Approximating a semigroup by powers of operators on approximating spaces goes back to Trotter [-@trotter1958]. @sec-time-limit replaces convergence of generators by compactness and convergence of matrix elements. Guillarmou, Kupiainen and Rhodes [-@guillarmou2025] construct compactified imaginary Liouville theory for $\lVert q\rVert^2<4\pi$ in our normalization. Its Hamiltonian, the generator of dilations, is not self-adjoint. Yao [-@yao2026] extends the construction to higher-rank imaginary Toda theory. Both are conformal theories on closed surfaces, with no mass term and no walls. @thm-subsequence-vacuum and @thm-full-vacuum give a Krein self-adjoint Hamiltonian and a real vacuum energy for the massive theory on a Dirichlet interval. They are new here for non-Hermitian potentials. For sine-Gordon, whose potential is real, this coupling range belongs to classical constructive field theory [@frohlich1976]. Both theorems rest on the finite-volume limit of @thm-below-2pi.

@@ -1,5 +1,11 @@
 # Finite-volume affine Toda theory
 
+For the continuum Hamiltonian at small coupling start at
+[FullHamiltonian.lean](FullHamiltonian.lean). The theorems
+`Toda.Cylinder.Sine.Schedule.full_hamiltonian` and `same_evolution`
+are described in the section on the full-sequence evolution below.
+Their mesh sequences exist only for rational spatial length.
+
 Start at [Existence.lean](Existence.lean). The theorem
 `Toda.Cluster.finite_volume_existence` gives both the partition
 series and the series with insertions, and the normalized Wick integral.

@@ -269,7 +269,7 @@ Scripts and outputs are in `briefs/toda_ix_claude_scripts/<tag>/`, with each rev
 
 ## 9. Findings rejected by the coordinator
 
-- **`item2b` F3.** It claimed that l. 685 says the slices are "nested in order of increasing spatial width". That phrase does not occur at l. 683–690 or anywhere in the chapter.
+- **`item2b` F3 (withdrawn at integration: the rejection was wrong; see Integration).** It claimed that l. 685 says the slices are "nested in order of increasing spatial width". That phrase does not occur at l. 683–690 or anywhere in the chapter.
 - **The three `check_paths` FAILs of the interrupted attempt** are artifacts:
   - `GasLimits` is a `def` (`SlabCoefficient.lean:61`), so it has no audit line by design;
   - `hamiltonian_of_orders` at l. 797 has its file cited at l. 782;
@@ -277,4 +277,50 @@ Scripts and outputs are in `briefs/toda_ix_claude_scripts/<tag>/`, with each rev
 
 ## Integration
 
-Not yet integrated. Re-derive each item before editing (AGENTS.md Rule 1), and record here what was accepted, modified or rejected.
+Integrated on 15 December 2026 by Claude Opus 5.5, in the session that coordinated the second half of the review. This Claude pass counts as the independent referee pass for `thm-subsequence-vacuum` and `thm-full-vacuum`, so their [Theorem] labels are kept. The pass is not model-diverse. No label was changed, and no "awaiting independent check" flag was added to the two theorems. The Notes, Appendix E and the Outlook now say that both rest on `thm-below-2pi`, whose printed proof is still flagged at 45:78.
+
+**Correction to §9.** The coordinator's rejection of `item2b` F3 was wrong. Line 48:685 does end with "nested in order of increasing spatial width". The grep used for the rejection required 60 characters after the match, and the phrase ends the line. F3 is verified and integrated below.
+
+Each item was checked against the text at the integration commit, matched by content, not by line number.
+
+| Item (section) | Verdict | How checked | Change |
+|---|---|---|---|
+| Rational length (4.1) | verified | `Schedule L` in `FreeContinuity.lean:11` forces (w+2)/(t+1) = L; `probe_schedule_rational`, job 39535999 | 48: statement of `thm-subsequence-vacuum` says "a rational length"; the remark after the proof says meshes exist exactly when L is rational and that the theorem says nothing at irrational L. Also 48:438, 45:65, H4/H5 rows, 50:89, 109, 125, 133, E:62, Outlook, `lean/toda_lattice/README.md` |
+| Scaling to other circumferences (4.1, optional) | not integrated | inferred, not checked in Lean | none |
+| Gap-map figure, H4/H5 rows (4.2) | verified, modified | read `code/figures/ch45_f33_gap_map.py:41–46`; rows now begin "partly open", which the classifier recognizes | 45: H4 and H5 rows rewritten, with β² < 2π, rational length, Wick profile and what is open; fig-alt; SVG regenerated (6 PASS). Orange rather than green is an editorial choice |
+| H5 omits β² < 2π (4.2) | verified | read the row | H5 row |
+| Unchecked status (4.2) | modified | see the paragraph above | dependency on `thm-below-2pi` stated in 48 Notes and E:62 |
+| Outlook (4.2) | verified, modified | `git diff fc73246 3c8b285 -- outlook` empty | 51:46, open problem 1: the Hamiltonian result and its open parts (window, simplicity of the vacuum, thermal traces) |
+| 50:125, Krein self-adjoint (4.2) | verified | (C3) in `04-non-hermitian.qmd:152` | 50:125 |
+| 45:65, "every refining sequence" (4.2) | verified | read | 45:65, which also names the window as open |
+| Coupling profile (4.2) | verified | 48:478, `Thermal.lean:17–20` | 48:438, 45:65, H4 row, E:62 |
+| 48:506, split gas (4.2) | verified | `Toda.NN.Grid.finite_volume` (`FiniteVolume.lean:41–50`) takes arbitrary `α : J → Field R` with ‖α j‖² ≤ 2 | 48:506, one sentence, with the definition of a refining sequence |
+| Ch. 48 introduction (4.2) | verified | read 48:3–9 | learning goal and one sentence |
+| `code/README.md:85` (4.2) | verified | read | names `thm-subsequence-vacuum` and `thm-full-vacuum`; "conditional criterion" |
+| Lean names at 48:731 and module guide (4.2) | verified, modified | `SubsequenceToda.lean:23, 52` | 48:731 names `hamiltonian_subsequence` and `Schedule.rational`; README opening points to `FullHamiltonian.lean`. The roughly 20 unlisted modules were not added to the guide |
+| 47:356 attribution (4.3) | verified | BGN and NRS titles in `references.bib` ("first few regions of collapse", "all regions of collapse"); Part I 03:182 | 47:356 |
+| 48 Notes, prior art (4.3) | modified | GKR quote "non self-adjoint" (§1.1) and the range 0 < β² < 2 read by the web-fetch helper; Yao's abstract; Trotter's bibliographic data | 48 Notes: Trotter (bibliographic only), GKR, Yao, novelty for non-Hermitian potentials; new key `trotter1958`. Jakóbczyk–Strocchi not cited: the paper could not be read. The GKR "Jordan blocks" sentence was not quoted, since it was not verified verbatim |
+| E:62 originality (4.3) | verified, modified | for a₁⁽¹⁾ the potential is real and β² < 2π is the classical range [@frohlich1976] | E:62 and 48 Notes restrict novelty to non-Hermitian potentials |
+| 48:438 "whole ultraviolet window" (4.3, optional) | not integrated | correct under the book's definition | none |
+| l. 778 quantifier (4.4, `item3` F1) | verified | Lean: one n₀ for all (W, u, v, l); one threshold is needed since uniqueness at a time uses all l, u, v | rewritten, with one sentence on why |
+| Refining sequence undefined (4.4) | verified | Lean requires only N_i → ∞ | defined at its first use (48:506); 48:899 interleaving sentence |
+| l. 833 (4.4, `item4`) | verified | Nω_j ≥ N j/M = j/L since ω_j ≥ j/M and M = LN | missing steps added |
+| l. 834, 848 (4.4, `item4`) | verified | `delta_limit`, `imageLog_limit` hypotheses as reported; the mode bound above needs ah ≤ 1/2 | "with ah ≤ 1/2"; "when, in addition, …" |
+| l. 554 (4.4) | verified | Krein self-adjoint operators can have conjugate pairs; reality from ρ > 0 | rewritten |
+| l. 550 (4.4) | verified | the norm limit of compact operators is compact | rewritten |
+| l. 775 (4.4, `item3` F2) | verified | 48:526 gives D(1/R) = V_a, and R = 2; e_i V^k p_i = A_i^k by the statement of `thm-subsequence-vacuum` | rewritten |
+| l. 782 (4.4, `item3` F3) | verified | `hamiltonian_of_orders` takes `(ho : b.PositiveOrders …)` (`OrderHamiltonian.lean:13`) | rewritten |
+| l. 707 (4.4, `item2b` F2) | verified | read | powers named; dependence of the subsequence stated |
+| l. 685 (`item2b` F3) | verified (see the correction above) | the slices are indexed by N_x − 1 interior sites | "in order of increasing number N_x − 1 of interior sites" |
+| l. 859 (4.4, `item5`) | verified | read: "first gap" undefined | rewritten |
+| l. 876 (4.4, `item5`) | verified | G_a(0;x,x) is invariant under time translation on the periodic cylinder | one sentence |
+| ρ at 603 (4.4) | verified | one mode: √(λ_j r_j) = 1 − r_j | ρ given explicitly and identified with ρ(K) = ‖K‖ |
+| p_i at 773 against 855 (4.4) | modified | read | one clause at 855 instead of a rename, since s_i is used for continuum times at 895 |
+| 𝒟 for the dense set (4.4) | verified | read | renamed at 716, 720 |
+| C_a at 46:28 against 48:812 (4.4) | verified | read | one sentence distinguishing them, and G_a(0;x,x) = C_a(u,u) |
+| Other overloaded symbols (4.4) | not integrated | each symbol is defined locally; renaming risks new errors | none |
+| ‖T_a‖ equality at l. 498 (optional) | not integrated | correct but not needed | none |
+| `#print axioms Schedule.rational` in an audit (§2) | not integrated | needs a Lean rerun; job 39535999 printed its axioms | none |
+
+Checks after the edits: `python3 check-refs.py` passes; `./render-scratch.sh` (HTML) renders with no unresolved references; `code/figures/ch45_f33_gap_map.py` gives 6 PASS. The 29 reviewer scripts in `toda_ix_claude_scripts/` were rerun from there, one at a time with a 2 GiB cap. Every script reproduces its recorded PASS/FAIL counts. The only FAILs are the ones already explained: the two quadrature-resolution checks of `item2a/s2b_brute.py`, which `s2c_quadrature.py` resolves, and the two over-strict truncation thresholds of `upstream_stab/stab_check3.py`, sized by `bessel_sentinel.py`.
+
