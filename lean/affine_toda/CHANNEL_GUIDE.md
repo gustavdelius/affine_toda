@@ -43,4 +43,8 @@ $$
 * [`weighted_residue`](TodaChannel/Weighted.lean) checks the signed coefficient directly by a punctured limit. [`full_line_residues`](TodaChannel/HalfLine.lean) gives the chapter's full-line identity and `half_line` proves the factor of two by parity. The proof obtains the same contour evaluation by the transform above. It does not formalize the chapter's geometric deformation of the curved momentum path.
 * [`mass_split` and `mass_formula`](TodaChannel/Mass.lean) differentiate the product near the contour and sum the absolutely convergent contributions. [`trace_levels`](TodaChannel/Net.lean) substitutes the result into the operator trace.
 
+### Independent sign check
+
+The optional [quadrature script](../../code/check_orientation.py) differentiates a product of rational functions directly. It compares the three oriented edges in the energy plane with the signed sum and positive-momentum integral. Run `python3 code/check_orientation.py` from the repository root with SciPy installed. The ten checks cover two contours, a complex zero and its reciprocal, repeated zeros and poles, a zero-energy term and complete cancellation. These are numerical checks. The Lean proofs do not use SciPy.
+
 [Theorem index and source lines](CHANNEL.md) · [Previous milestone](SECTOR_GUIDE.md)

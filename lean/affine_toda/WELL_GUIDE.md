@@ -55,4 +55,8 @@ The two conclusions have separate inputs.
 
 An application to a new model must establish the operator and determinant inputs. This milestone does not construct the general Fredholm determinant or derive its logarithmic derivative from its eigenvalue product.
 
+### Independent numerical check
+
+[`check_well.py`](../../code/check_well.py) computes the relative trace directly from the eigenvalues of two Dirichlet finite-difference matrices on the same interval. It uses 511, 1,023 and 2,047 interior points. Run `python3 code/check_well.py` from the repository root with NumPy and SciPy. In four examples, including $w=1$, the errors decreased by about a factor of four at each refinement. The largest absolute discrepancy after Richardson extrapolation was below $2\times10^{-8}$. This comparison is separate from the Lean proof.
+
 [Theorem index and source lines](WELL.md) · [Previous milestone](CHANNEL_GUIDE.md)

@@ -111,7 +111,7 @@ The GitHub Actions workflow (`.github/workflows/publish.yml`) renders the HTML o
 
 ## Running the supporting code
 
-Run `python3 code/check_affine_lean.py --links-only` to check theorem citations without Lean. For a clean build with the pinned dependencies, follow the [Lean instructions](lean/affine_toda/README.md#reproduction).
+Run `python3 code/check_affine_lean.py --links-only` to check theorem citations without Lean. For both builds and the cyclic finite-volume specialization, follow the [Lean instructions](lean/README.md#reproduction).
 
 The scripts are Python 3 and use numpy, scipy, sympy, mpmath and matplotlib (for the figures). Install them with:
 

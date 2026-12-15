@@ -23,3 +23,5 @@ The script `code/check_affine_lean.py` checks that each cited theorem occurs in 
 ## Formal proofs in Part IX {#sec-lattice-lean}
 
 The lattice and continuum results of Part IX also have formal proofs in the proof assistant Lean 4, with the Mathlib library, in `lean/toda_lattice/`. The guide `lean/toda_lattice/README.md` explains how to read the formalization and how to rebuild it. The script `code/check_toda_lean.py` rebuilds the proofs and checks their axioms. In @sec-lattice, @sec-continuum-limit and @sec-continuum-window a line **Formal proof.** after each theorem, proposition and lemma records complete, partial or absent coverage and names the Lean theorems where available.
+
+The two projects meet in `lean/CyclicVolume.lean`. The theorem `Toda.NN.Grid.cyclic_finite_volume` specializes @thm-below-2pi to the roots of $a_n^{(1)}$ on the physical sum-zero plane. The common build instructions are in `lean/README.md`.
