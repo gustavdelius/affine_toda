@@ -155,7 +155,7 @@ $$ {#eq-overlap-identity}
 
 :::
 
-**Formal proof.** Complete: `Toda.Newton.overlap_eq` and `Toda.Newton.overlap_identity` in `lean/toda_lattice/Overlap.lean`, for any lattice Laplacian with killing and any regions in place of the balls.
+**Formal proof.** Complete: `Toda.Newton.overlap_eq`, `Toda.Newton.overlap_nonneg` and `Toda.Newton.overlap_identity` in `lean/toda_lattice/Overlap.lean`, for any lattice Laplacian with killing and any regions in place of the balls.
 
 ::: {.proof}
 1. By the strong Markov property at the exit time from $B_k$, $C_a(x_k,y)-C_a(\mu_k,y)=G_{B_k}(x_k,y)$ for $y\in B_k$, and $0$ for $y\notin B_k$.

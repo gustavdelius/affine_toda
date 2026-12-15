@@ -152,7 +152,7 @@ Since $V\cong\bar V$ for $a_1^{(1)}$, the reflection matrix maps $V(y)$ to $V(1/
 
 ::: {#prp-sg-k-unique}
 ## The sine-Gordon reflection matrix
-**[Theorem]** (i) With general coefficients $c_j$ in place of $q^{-1}$ and $\hat\epsilon=0$, a non-zero solution exists if and only if $c_0c_1=q^{-2}$. (ii) For $c_0=c_1=q^{-1}$ and any $\hat\epsilon_0,\hat\epsilon_1$ the solution is unique up to a factor:
+**[Theorem]** (i) With general coefficients $c_j$ in place of $q^{-1}$ and $\hat\epsilon=0$, a solution that is non-zero for generic $y$ exists if and only if $c_0c_1=q^{-2}$. (ii) For $c_0=c_1=q^{-1}$ and any $\hat\epsilon_0,\hat\epsilon_1$ the solution is unique up to a factor:
 
 $$
 K(\theta)\propto\begin{pmatrix}(q-q^{-1})(\hat\epsilon_1y+\hat\epsilon_0y^{-1})&y^2-y^{-2}\\ y^2-y^{-2}&(q-q^{-1})(\hat\epsilon_0y+\hat\epsilon_1y^{-1})\end{pmatrix},\qquad y=e^{\lambda\theta} .

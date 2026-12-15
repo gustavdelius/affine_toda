@@ -220,3 +220,13 @@ All scripts are in `briefs/referee_pr77_lean_scripts/` and were written from the
 3. Chapter 48 line 158: cite `Toda.Newton.overlap_nonneg` (item 3).
 4. Optional: reword chapter 14 line 47 (item 4).
 5. PR description: list `thm-subsequence-vacuum` and `thm-full-vacuum` as new [Theorem] labels without an independent check of the printed proof (AGENTS.md). Consider adding the "printed proofs not yet checked independently" caveat to Appendix E line 62.
+
+## Integration
+
+Applied on 15 December 2026 by Claude, which also wrote this report, so the fixes were checked against my own calculations, not a second referee's.
+
+- Item 1 applied: the chapter 33 `prp-sg-k-unique` (i) now says "a solution that is non-zero for generic $y$". Verified by C4.
+- Item 2 applied: the chapter 19 line 273 note now cites `Toda.Sheet.isolated` (`TodaSheet/Spectrum.lean`) and `Toda.Net.classification` (`TodaNet/Count.lean`) for the converse. Both statements were reread before the edit.
+- Item 3 applied: the chapter 48 `lem-overlap` note now cites `Toda.Newton.overlap_nonneg`.
+- Item 4 (chapter 14 wording) and item 5 (PR description, Appendix E caveat) are left to the editor.
+- `check-refs.py` all PASS. `check_affine_lean.py --links-only` PASS, with 117 citations (two added).
