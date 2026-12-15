@@ -228,3 +228,9 @@ The two-phase referee pass on `lecture-notes/half-line/` (branch `claude/referee
 ## Lean programme for Parts I–VIII
 
 The [initial plan and source inventory](toda_lean_plan/PLAN.md) record the feasibility study against `fc73246`. The historical probe used Lean 4.35.0. The [integrated chapter index](../lean/affine_toda/BOOK.md) and [build instructions](../lean/README.md) describe the delivered Lean 4.36.0 projects.
+
+## Independent review of PR #77
+
+[Do the Lean theorems imply the printed claims?](referee_pr77_lean.md) Single directed comparison prepared for [PR #77](https://github.com/gustavdelius/affine_toda/pull/77) at `372b31f`. The brief lists all 63 proof notes by chapter and line, the additional claims in the text, and the relevant summaries. Review scope includes the listed chapters, introduction, Outlook, Appendices C–E, `lean/` and the cited proof checkers. Keep the reviewed sources fixed during the pass. Report pending in `briefs/referee_pr77_lean_report.md`.
+
+From the reviewed checkout run `bash briefs/run_referee_agy.sh referee_pr77_lean codex` for an independent session.
