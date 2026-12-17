@@ -77,7 +77,7 @@ The non-simply-laced S-matrices are conjectures, supported by three kinds of evi
 - **The bootstrap.** The S-matrices close under the bootstrap, with the floating fusing angles.
 - **Breather–particle identification.** At imaginary coupling, the lowest breathers of the soliton S-matrices of Part VI scatter exactly as these particle S-matrices continued to imaginary coupling, with no free parameter (@sec-breather-particle-identification). For $c_n^{(1)}$ and $a_{2n-1}^{(2)}$ this fixes $B(\beta)$ completely, and it agrees with the form of $B$ in @tbl-floating-h, the normalization of @dgz1992, which had been checked only to one loop.
 
-For $f_4^{(1)}$ the lowest breathers of the $\mathbf{27}$ solitons and their bound states are the four CDS particles, and they fix $B(\beta)$ to the form of @tbl-floating-h (@sec-sm-f4).
+For $f_4^{(1)}$ the lowest breathers of the $\mathbf{27}$ solitons and their bound states are the four CDS particles, checked in twelve of the sixteen amplitudes, and they fix $B(\beta)$ to the form of @tbl-floating-h (@sec-sm-f4).
 
 ## Exercises {#sec-non-simply-laced-exercises}
 

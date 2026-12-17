@@ -77,3 +77,18 @@ I did not run any drafter scripts or construct the quantum-group representation/
 ## Scratch scripts
 
 - `referee_scratch/f4_breathers/independent_algebra.py` — exact simplifications of the (H_s,H_b) identities and check of the self-fusion angle; also records the lift-family dependence of the fixed singlet position.
+
+## Integration
+
+Integrated 2026-12-17 by Claude (Opus 5.5) on `claude/f4-particle2`. The pass is thin: of the ten items, the referee checked independently only the algebra of $H_s$, $H_b$ and the self-fusion angle (`referee_f4_breathers_scripts/independent_algebra.py`, rerun: 3 PASS, output as reported) and marked the rest "unclear". It reports no error. It therefore does **not** count as an independent referee pass of `prp-f4-breather`, the lifts, the minimal amplitude, prior art or the citations, and the labels stay as they were. A second pass is still needed for items 1, 2 and 5–9 of the brief, including the question whether `gmw1996` constructs the $\mathbf{27}$ R-matrix of $U_q(e_6^{(2)})$.
+
+| Item | Verdict | How checked | Files changed |
+|---|---|---|---|
+| 2, scope: "the four CDS particles" in summaries reads as a full S-matrix identification | verified, modified | Read every such sentence; the statement covers masses and twelve of sixteen amplitudes | ch. 27 intro, ch. 14, ch. 20, ch. 45 (text at H10) |
+| 4, $j=0$ is a choice, other $j$ may differ | verified, extended | Hand derivation: $\omega\to\omega+j$ maps the zeros and $T$ of (-@eq-f4-zeros) onto lift $j$ and $q\to(-1)^jq$; with the sign of $q$ irrelevant (next row) lift $j$ has $B=-1/(\omega+j+\tfrac12)$, equal to the one-loop value for every $j$ and to $B(\beta/\sqrt2)$ continued, $-(\beta^2/4\pi)/(1-\beta^2/8\pi)$, only for $j=0$ | ch. 27, paragraph after `eq-f4-zeros` |
+| Observation, sign of $q$ | verified | `f4breathers.py` with `QSIGN=-1` (physical $q$), representations regenerated in a fresh job directory: 27/27 PASS at $\omega=\sqrt7$ and $e$, same singlet positions, all twelve amplitudes agree with CDS to $3\times10^{-10}$ (Viking jobs 39580509, 39580511) | ch. 27 `sec-f4-breather`; `code/rmatrix/README.md` note on the `.npy` cache keyed on `OMEGA` only |
+| 6, "fixes the coupling dependence completely" overstates | rejected | Every CDS amplitude depends on $\beta$ only through $B$ ($H=12+3B$), so matching any one amplitude fixes $B(\beta)$; the sentence is conditional on the identification, which is labelled [Numerical] | none |
+| 2, products over constituents need a derivation | not integrated | Correct that the chapter gives none. The Yang–Baxter argument at the bound-state pole (residue $\sigma\eta$ of $\check R$ passes the spectator) is standard and the scalar-times-identity check of `f4breathers.py` (off-diagonal $\le10^{-10}$) tests it; a written derivation is left for the next pass | none |
+| 1, 3, 5, 7, 8, 9 | unclear in the report | Not checked by the referee; nothing to integrate | none |
+
+Not integrated: the suggested replacement sentence for the opening of ch. 27 (adapted instead), and the request to keep "crossing $+1$" marked as inferred, which the chapter already does.
