@@ -186,6 +186,7 @@ Differences of convention are not listed; the dictionaries between conventions a
 
 **@vernier2016**.
 
+- **(37), the thermodynamic Bethe equations in regime I.** In the equation for $\rho_{n-1}+\rho_{n-1}^h$ the last term reads $\frac{\sinh(\omega\gamma/2)}{\sinh(\omega\pi/4)}\rho_{n-1}$, in the arXiv and the journal versions. It must be $\rho_n$: as printed, the $(n-1,n)$ entry of $1-K(0)$ vanishes, whereas their (38) requires $-2\gamma/\pi$, the zero-frequency limit of this coefficient with the opposite sign, and their explicit cases (52) and (87) have $\rho_2$ and $\rho_3$. *Misprint* (@sec-a2n-lattice; `code/vernier/lattice_phase.py`).
 - **(98), the soliton masses of the $a_{2n-1}^{(2)}$ vertex model.** The general formula has $a\pi$ where their cases $n=2$ and $n=3$, (66) and (92), require $(a-1)\pi$. *Misprint.* The corrected closed form agrees to $10^{-30}$ for $n\le8$ with the spectrum of the spinor-soliton S-matrix of Part VI (@sec-a2n-lattice; `code/vernier/`).
 
 **@bao_wang2018b**, quantum symmetric pairs of diagonal type.

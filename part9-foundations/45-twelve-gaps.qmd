@@ -38,7 +38,7 @@ We list the gaps between what the literature uses and what it establishes. In ea
 
 **H9. Non-unitarity.** Most soliton S-matrices are not unitary. Some amplitudes do not have phase eigenvalues, and finite-volume spectra can be complex [@tw1999; @tw2002]. It is unclear what replaces unitarity and what consistency conditions survive.
 
-**H10. Exact S-matrices.** They are conjectures, built on quantum-group symmetry, R-matrix unitarity, crossing and the bootstrap. They were missing for four families; @sec-sm-introduction supplies three of them ($c_n^{(1)}$, $a_{2n-1}^{(2)}$, $e_6^{(2)}$) and the amplitude of the lightest solitons of the fourth, $f_4^{(1)}$, whose bound states give all four particles as breathers (@sec-imaginary-coupling-quantum-theory). Even where they exist, identifying the full spectrum is subtle: a closed bootstrap can contain particles that are neither solitons nor breathers [@tw1999].
+**H10. Exact S-matrices.** They are conjectures, built on quantum-group symmetry, R-matrix unitarity, crossing and the bootstrap. Beyond rank two they were missing for four families; @sec-sm-introduction supplies three of them ($c_n^{(1)}$ and $a_{2n-1}^{(2)}$ with $n\ge3$, $e_6^{(2)}$) and the amplitude of the lightest solitons of the fourth, $f_4^{(1)}$, whose bound states give all four particles as breathers (@sec-imaginary-coupling-quantum-theory). Even where they exist, identifying the full spectrum is subtle: a closed bootstrap can contain particles that are neither solitons nor breathers [@tw1999].
 
 **H11. Missing classical solutions.** The topological charges of classical solitons do not fill the quantum multiplets [@mcghee1994]. Classical counterparts of some quantum bound states are not known [@tw1999].
 

@@ -54,13 +54,58 @@ for $n=3$ ($a_5^{(2)}$) and $n=4$ ($a_7^{(2)}$) (`code/rmatrix/smatrix/aspin_n.p
 
 ## Lattice evidence {#sec-a2n-lattice}
 
-For $a_{2n-1}^{(2)}$ there is lattice information, and it agrees exactly with the S-matrix of this chapter. Vernier, Jacobsen and Saleur [-@vernier2016] identify the scaling limit of the staggered $U_q(a_{2n-1}^{(2)})$ vertex model, in two of its three regimes, with imaginary-coupling $a_{2n-1}^{(2)}$ Toda theory [Established; computed, not proved]. Their longest root has squared length 4, and their coupling obeys $\beta_{\rm VJS}^2/8\pi=\gamma/2\pi$, where $q=e^{i\gamma}$ is the lattice anisotropy. In the normalization of @sec-lie-algebraic-data this is $\beta^2=8\gamma$. Their regime I, $0<\gamma<\pi/2$, is then exactly $0<\beta^2<\beta^2_{\rm UV}=4\pi$, the range covered by @thm-window. The holes in the $n$ Fermi seas are $n$ soliton types. Their masses follow from the dressed Bethe source terms, which can be inverted in closed form for every $n$:
+For $a_{2n-1}^{(2)}$ there is lattice information. Its masses agree exactly with those of this chapter, and under the identifications stated in @sec-a2n-lattice-phase its scalar factor does too. Vernier, Jacobsen and Saleur [-@vernier2016] identify the scaling limit of the staggered $U_q(a_{2n-1}^{(2)})$ vertex model, in two of its three regimes, with imaginary-coupling $a_{2n-1}^{(2)}$ Toda theory [Established; computed, not proved]. Their longest root has squared length 4, and their coupling obeys $\beta_{\rm VJS}^2/8\pi=\gamma/2\pi$, where $q=e^{i\gamma}$ is the lattice anisotropy. In the normalization of @sec-lie-algebraic-data this is $\beta^2=8\gamma$. Their regime I, $0<\gamma<\pi/2$, is then exactly $0<\beta^2<\beta^2_{\rm UV}=4\pi$, the range covered by @thm-window. The holes in the $n$ Fermi seas are $n$ soliton types. Their masses follow from the dressed Bethe source terms, which can be inverted in closed form for every $n$:
 
 $$
 \frac{M_a}{M_n}=2\sin\frac{a\pi}{H},\qquad H=2n-1-\frac{\gamma}{\pi-\gamma}=2n-1-\frac{\beta^2}{8\pi-\beta^2},\qquad a=1,\dots,n-1 .
 $$
 
 This is exactly the spectrum of the spinor-soliton S-matrix of this chapter, with $M_n$ the spinor soliton and $M_1$ the vector. The closed form was checked to $10^{-30}$ for $n\le8$ (`code/vernier/closed_form.py`), and the two mass formulas agree identically; the lattice masses from the Bethe kernels agree with the S-matrix masses to $10^{-14}$ (`code/vernier/bethe_masses.py`, `code/vernier/compare.py`). This chapter gives the longest root of $a_{2n-1}^{(2)}$ squared length 4, as DGZ do for this algebra [@dgz1992] (for $d_{n+1}^{(2)}$ they use squared length 2) and as Gandenberger and MacKay [-@gm1995] do for every twisted algebra $X^{(k)}$ (squared length $2k$), so its coupling is $\beta^2/2$ in the present normalization. For $n=2$ the lattice reproduces the $d_3^{(2)}$ S-matrix of @gm1995. To first order $H=2n-1-\beta^2/8\pi$. This is the one-loop particle value computed from (-@eq-imaginary-potential), and it agrees with the one-loop soliton masses of @mackay_watts1995 and of @sec-one-loop-masses-folded [Numerical] (`code/vernier/oneloop_particles.py`). Vernier, Jacobsen and Saleur noted that no systematic S-matrix study existed for this family beyond $a_3^{(2)}=d_3^{(2)}$; Part VI now supplies one. The lattice carries $U_q(a_{2n-1}^{(2)})$ with $q=e^{i\gamma}$, while the soliton S-matrix carries $U_q(b_n^{(1)})$ with $q=e^{-i\pi^2/2\gamma}$ (@sec-parameters-bound-states-masses). Their regime II, $4\pi<\beta^2<4\pi(2n-1)/n$, continues regime I past $\beta^2_{\rm UV}$. In the third regime the same vertex model has a non-compact continuum limit. (Their general formula (98) has $a\pi$ where their cases $n=2,3$, (66) and (92), require $(a-1)\pi$.)
+
+### The scalar factor from the lattice {#sec-a2n-lattice-phase}
+
+The lattice also gives the scalar factor. In regime I, write the thermodynamic Bethe equations of Vernier, Jacobsen and Saleur [-@vernier2016, eq. (37)] in Fourier space as $\sigma+\sigma^h=r\,e_1+K\sigma$. Here $\sigma_j$ and $\sigma_j^h$ are the densities of roots and of holes in sea $j=1,\dots,n$, $e_1$ is the first unit vector and $K$ is their kernel. In the equation for sea $n-1$ the last term must be $\sigma_n$, as their (38), (52) and (87) require; it is printed as the density of sea $n-1$. Let $\nu$ be the Fourier frequency, $u=\gamma\nu$, $\omega=\pi/2\gamma-1$ the coupling of this chapter, and
+
+$$
+g=\frac u2,\qquad b=\Big(\omega+\frac12\Big)u,\qquad \kappa=\frac{(\omega+1)\,u}{2},\qquad L=nb-\kappa=\frac{Tu}{2},\qquad r=\frac{\sinh g}{\sinh 2\kappa},\qquad s=\frac{\sinh g}{\sinh\kappa}.
+$$
+
+The matrix $1-K$ is tridiagonal and symmetric. Its diagonal entries are $2r\cosh b$ in rows $j<n$ and $2s\cosh(b-\kappa)$ in row $n$. Its off-diagonal entries are $-r$, except the two entries between rows $n-1$ and $n$, which are $-s$. Its leading principal minors of size $k<n$ are $r^k\sinh\big((k+1)b\big)/\sinh b$, and $\det(1-K)=2sr^{n-1}\cosh L$. Solving for $\sigma+\sigma^h$ in terms of the holes, the source of sea $n$ becomes $1/(2\cosh L)$, and the coefficient of $-\sigma_n^h$ becomes
+
+$$
+D(u)=\big((1-K)^{-1}\big)_{nn}-1=\frac{\sinh\kappa\,\sinh(nb)}{2\sinh g\,\sinh b\,\cosh L}-1 .
+$$ {#eq-a2n-lattice-kernel}
+
+The source has its pole nearest the real axis at $u=i\pi/T$. So the relativistic rapidity is $\theta=\pi\lambda/(T\gamma)$, where $\lambda$ is the lattice rapidity, and $tu=-i\nu\lambda$ for the variable $t=T\theta/(i\pi)$ of @sec-scalar-factor. At $n=2$, $D$ is the kernel with which Vernier, Jacobsen and Saleur [-@vernier2016, eqs. (58), (61)] reproduced the scalar factor $F_{11}$ of @gm1995. The same identity holds for every $n$.
+
+::: {#prp-a2n-lattice-phase}
+## The lattice scalar factor
+**[Proposition, sketch]** Let $F=c\,f$ be the scalar factor of @sec-scalar-factor, normalized by $F(0)=-1$, with the zeros $a_j=(2j-1)\omega+j-1$, $j=1,\dots,n$, of @sec-parameters-bound-states-masses, and $\omega>0$. Then, for imaginary $t$,
+
+$$
+F(t)=-\exp\Big(2\int_0^\infty\frac{du}{u}\,\sinh(tu)\,D(u)\Big),
+$$
+
+with $D$ the lattice kernel (-@eq-a2n-lattice-kernel).
+:::
+
+::: {.proof}
+Work with the derivative, in which the normalizing constants of @sec-scalar-factor do not appear. With $\Psi(z)=\sum_j\big(\psi(z-a_j)+\psi(1+z+a_j)\big)$, where $\psi=\Gamma'/\Gamma$,
+$$
+\frac{d}{dt}\log F=\sum_j\pi\cot\pi(t-a_j)+\sum_{m\ge1}\Big(\Psi\big(t+2T(m-1)\big)-\Psi\big(-t+2T(m-\tfrac12)\big)-\Psi\big(t+2T(m-\tfrac12)\big)+\Psi\big(-t+2Tm\big)\Big).
+$$
+The $m$-th term is $O(m^{-2})$, so the series converges absolutely. The reflection formula $\pi\cot\pi z=\psi(1-z)-\psi(z)$ turns each $\psi(t-a_j)$ of $m=1$ into $\psi(1-t+a_j)$. Every remaining argument then has positive real part, except the two arguments $\pm t$ that $a_n=T$ produces. Replace these using $\psi(t)+\psi(-t)=\psi(1+t)+\psi(1-t)$. Then insert $\psi(z)=\int_0^\infty\big(e^{-u}/u-e^{-zu}/(1-e^{-u})\big)\,du$. The terms $e^{-u}/u$ cancel within each $m$. The sum over $m$ becomes geometric series in $-e^{-Tu}$, whose denominators combine to $2\cosh(Tu/2)=2\cosh L$. Each zero $a$ contributes $\sinh\big((a+\tfrac12-\tfrac T2)u\big)/(2\sinh g\cosh L)$ to the kernel of $2\int_0^\infty\cosh(tu)\,(\cdot)\,du$. The shift by 1 of the arguments $\pm t$ adds the term $-1$, which cancels the constant tail at large $u$. Since $(a_j+\tfrac12)u=(2j-1)b$, summing the geometric progression gives
+$$
+\sum_{j=1}^n\sinh\big((2j-1)b-L\big)=\frac{\sinh(nb)\,\sinh(nb-L)}{\sinh b}=\frac{\sinh(nb)\,\sinh\kappa}{\sinh b}.
+$$
+Hence $\frac{d}{dt}\log F=2\int_0^\infty\cosh(tu)\,D(u)\,du$, with $D$ as in (-@eq-a2n-lattice-kernel). Integrating from $t=0$ with $F(0)=-1$ gives the statement.
+:::
+
+`code/vernier/lattice_phase.py` inverts $1-K$ numerically for $n=2,3,4,5,8$ and checks the closed forms of $D$ and of the source to $3\times10^{-24}$. It also checks three further things. The first is $D(0)=n(\omega+1)/2-1$. The second is the agreement with the kernels of their (58) and (61) at $n=2$. The third is $\frac{d}{dt}\log F=2\int_0^\infty\cos(yu)\,D(u)\,du$ at $t=iy$, against the digamma series above, to $10^{-24}$ for $n=2,3,4,5,8$; lowering the cutoff of the integral from $u=80$ to $u=60$ changes it by less than $10^{-25}$ [Numerical].
+
+The kernel also selects the lifts. Raising a zero from $a$ to $a+1$ multiplies $F$ by the factor $(a+1)(T-a-1)$ of @sec-integer-lifts. For $j<n$, shifting $a_j$ by $\pm1$ changes $\frac{d}{dt}\log F$ by at least $10\%$ at the sampled rapidities, and so does raising $a_n$ to $T+1$. Lowering $a_n$ to $T-1$ multiplies $F$ by $(T)(0)=-1$, a constant, which is the sign fixed by $F(0)=-1$ (`code/vernier/lattice_phase.py`, $n=2,3,4$).
+
+The identity is exact. Its physical reading needs two assumptions. The first is the identification of the scaling limit with the Toda theory. The second is that two holes of sea $n$, with no further excitations, scatter in the highest-weight channel $\Lambda^n$, on which $\check R=1$. This is how Vernier, Jacobsen and Saleur read the case $n=2$. Given both, the lattice reproduces the scalar factor of this chapter for every $n$, and with it the lifts $a_1,\dots,a_{n-1}$; the lattice does not see the remaining choice between $a_n=T$ and $T-1$, which only flips the overall sign. It does not give the other channels; their ratios are the eigenvalues $\rho_k$ of Delius, Gould and Zhang [-@dgz1994]. The identity relates the couplings, not the two deformation parameters $q=e^{i\gamma}$ and $q=e^{-i\pi^2/2\gamma}$.
 
 ## Exercises {#sec-sm-a2n-exercises}
 
@@ -74,4 +119,4 @@ Expand the lattice formula $H=2n-1-\beta^2/(8\pi-\beta^2)$ of @sec-a2n-lattice t
 
 ## Notes and references {#sec-sm-a2n-notes}
 
-The $n=2$ case, $a_3^{(2)}\simeq d_3^{(2)}$, is the S-matrix of Gandenberger and MacKay [-@gm1995]. The lattice model is the staggered $U_q(a_{2n-1}^{(2)})$ vertex model of Vernier, Jacobsen and Saleur [-@vernier2016]. The R-matrix is that of @dgz1994; the S-matrix construction for $n\ge3$ is new here.
+The $n=2$ case, $a_3^{(2)}\simeq d_3^{(2)}$, is the S-matrix of Gandenberger and MacKay [-@gm1995]. The lattice model is the staggered $U_q(a_{2n-1}^{(2)})$ vertex model of Vernier, Jacobsen and Saleur [-@vernier2016]. The R-matrix is that of @dgz1994. Vernier, Jacobsen and Saleur [-@vernier2016, Secs. 3.4 and 3.7] gave the regime-I lattice equations for every $n$ and compared the scattering phase with @gm1995 at $n=2$. We found no earlier S-matrix for $n\ge3$. The scalar factor, its lifts and their derivation from the lattice for every $n$ (@prp-a2n-lattice-phase) are new here. In their (37) the last term of the equation for $\rho_{n-1}$ should be $\rho_n$ (@sec-a2n-lattice-phase).
