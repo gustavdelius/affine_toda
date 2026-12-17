@@ -101,4 +101,20 @@ Integrated by Claude (Opus 5.5) on 17 December 2026, on `claude/smatrix-prior-ar
 | 6. "to $10^{-24}$" and the cutoff | **Accepted** | The closed-form checks reach $2.9\times10^{-24}$, so the text now says $3\times10^{-24}$ for them and $10^{-24}$ for the phase. A new check lowers the cutoff from 80 to 60, which changes the integral by $5\times10^{-26}$. | `lattice_phase.py` (19 checks), `25-a2n-solitons.qmd`, `code/README.md` |
 | 7, 8. Prior art and citations | **Not addressed by the referee** | The earlier integration quoted VJS §3.7 and read §3.4 and (58)–(63). No new literature search was done in this pass. | — |
 
-Still open: an independent literature search for post-2016 all-rank lattice derivations (item 7 of the brief), and a direct comparison with GM (18) in its own variables. The label stays [Proposition, sketch].
+Still open: a direct comparison with GM (18) in its own variables. The label stays [Proposition, sketch].
+
+**Literature search for item 7 (Claude, 17 December 2026).** The referee did not do it, so I did, with these searches:
+- INSPIRE: all 14 records citing VJS (record 1414220);
+- INSPIRE: records since 2016 citing GM 1995 (none), GMW 1996 (one), DGZ 1994 (eight), DGZ 1996 (five), MacKay 1997 (none) and Kneipp 2000 (none);
+- INSPIRE title searches for "affine Toda" since 2016 (23 records) and "Toda" with "soliton" (5);
+- two web searches.
+
+None of these derives soliton S-matrices or scalar factors of $a_{2n-1}^{(2)}$ Toda from the lattice, or otherwise, for $n\ge3$. The VJS citers since 2016 are on other subjects:
+- finite-size spectra and non-compact continua of $D_{n+1}^{(2)}$ chains (Frahm, Gehrmann, Nepomechie, Retore);
+- quantum-group-invariant open chains (Nepomechie, Pimenta, Retore; Ahmed, Nepomechie, Wang);
+- superspin chains, anyonic chains and generalized Gibbs ensembles;
+- a December 2026 review (arXiv:2612.20911), which cites VJS only for non-compact degrees of freedom.
+
+The sentence "We found no earlier S-matrix for $n\ge3$" stands.
+
+One relevant later paper turned up for chapter 27: Dahiya and Mukhin, *Intertwiners of representations of twisted quantum affine algebras*, J. Math. Phys. 66 (2025) 051703, arXiv:2503.12716. Their Thm. 4.5 gives the $\mathbf{27}$ R-matrix of $U_q(E_6^{(2)})$ under $U_q(F_4)$, with $3\times3$ and $2\times2$ blocks, and they call it new. Its denominators $(1-q^{-2}z)(1+q^{-6}z)(1-q^{-8}z)(1+q^{-12}z)$ give the book's four poles under $q\to q^{-1}$. I added it to chapter 27 (R-matrix paragraph and Notes), the chapter 23 introduction, the Appendix E heading sentence and `references.bib` (`dahiya_mukhin2025`). It is an R-matrix, not an S-matrix, so no novelty claim of the book changes.

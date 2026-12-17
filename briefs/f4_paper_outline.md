@@ -236,6 +236,7 @@ Follow `briefs/figures_for_the_book.md` for style. Paper figures need their own 
   - Oota's q-deformed Coxeter element;
   - Fring–Korff–Schulz;
   - Frenkel–Hernandez (arXiv:0902.0447);
+  - Dahiya–Mukhin, J. Math. Phys. 66 (2025) 051703, arXiv:2503.12716: the $\mathbf{27}$ R-matrix of $U_q(E_6^{(2)})$ under $U_q(F_4)$ (Thm. 4.5), now cited in ch. 27; compare it entry by entry with `e6R.py`;
   - Frenkel–Hernandez–Reshetikhin (arXiv:2110.14600);
   - INSPIRE citations of CDS since 2000.
 - [ ] **Source quotations.** Quote CDS (4.2) and (4.6) and Gandenberger–MacKay–Watts §4.4 exactly, from the papers.
