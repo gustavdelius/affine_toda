@@ -54,7 +54,7 @@ for $n=3$ ($a_5^{(2)}$) and $n=4$ ($a_7^{(2)}$) (`code/rmatrix/smatrix/aspin_n.p
 
 ## Lattice evidence {#sec-a2n-lattice}
 
-For $a_{2n-1}^{(2)}$ there is lattice information, and it agrees exactly with the S-matrix of this chapter. Vernier, Jacobsen and Saleur [-@vernier2016] identify the scaling limit of the staggered $U_q(a_{2n-1}^{(2)})$ vertex model, in two of its three regimes, with imaginary-coupling $a_{2n-1}^{(2)}$ Toda theory [Established; computed, not proved]. Their longest root has squared length 4, and their coupling obeys $\beta_{\rm VJS}^2/8\pi=\gamma/2\pi$, where $q=e^{i\gamma}$ is the lattice anisotropy. In the normalization of @sec-lie-algebraic-data this is $\beta^2=8\gamma$. Their regime I, $0<\gamma<\pi/2$, is then exactly $0<\beta^2<\beta^2_{\rm UV}=4\pi$, the range covered by @thm-window. The holes in the $n$ Fermi seas are $n$ soliton types. Their masses follow from the dressed Bethe source terms, which can be inverted in closed form for every $n$:
+For $a_{2n-1}^{(2)}$ there is lattice information. Its masses agree exactly with those of this chapter, and under the identifications stated in @sec-a2n-lattice-phase its scalar factor does too. Vernier, Jacobsen and Saleur [-@vernier2016] identify the scaling limit of the staggered $U_q(a_{2n-1}^{(2)})$ vertex model, in two of its three regimes, with imaginary-coupling $a_{2n-1}^{(2)}$ Toda theory [Established; computed, not proved]. Their longest root has squared length 4, and their coupling obeys $\beta_{\rm VJS}^2/8\pi=\gamma/2\pi$, where $q=e^{i\gamma}$ is the lattice anisotropy. In the normalization of @sec-lie-algebraic-data this is $\beta^2=8\gamma$. Their regime I, $0<\gamma<\pi/2$, is then exactly $0<\beta^2<\beta^2_{\rm UV}=4\pi$, the range covered by @thm-window. The holes in the $n$ Fermi seas are $n$ soliton types. Their masses follow from the dressed Bethe source terms, which can be inverted in closed form for every $n$:
 
 $$
 \frac{M_a}{M_n}=2\sin\frac{a\pi}{H},\qquad H=2n-1-\frac{\gamma}{\pi-\gamma}=2n-1-\frac{\beta^2}{8\pi-\beta^2},\qquad a=1,\dots,n-1 .
@@ -80,26 +80,32 @@ The source has its pole nearest the real axis at $u=i\pi/T$. So the relativistic
 
 ::: {#prp-a2n-lattice-phase}
 ## The lattice scalar factor
-**[Proposition, sketch]** Let $F=c\,f$ be the scalar factor of @sec-scalar-factor with the zeros $a_j=(2j-1)\omega+j-1$, $j=1,\dots,n$, of @sec-parameters-bound-states-masses, and $\omega>0$. Then, up to its constant sign, for imaginary $t$,
+**[Proposition, sketch]** Let $F=c\,f$ be the scalar factor of @sec-scalar-factor, normalized by $F(0)=-1$, with the zeros $a_j=(2j-1)\omega+j-1$, $j=1,\dots,n$, of @sec-parameters-bound-states-masses, and $\omega>0$. Then, for imaginary $t$,
 
 $$
-\log F(t)=2\int_0^\infty\frac{du}{u}\,\sinh(tu)\,D(u),
+F(t)=-\exp\Big(2\int_0^\infty\frac{du}{u}\,\sinh(tu)\,D(u)\Big),
 $$
 
 with $D$ the lattice kernel (-@eq-a2n-lattice-kernel).
 :::
 
 ::: {.proof}
-By the reflection formula, $\sin\pi(t-a)\,\Gamma(t-a)\Gamma(1+t+a)=\pi\,\Gamma(1+a+t)/\Gamma(1+a-t)$. Take the odd part of $\log F$ in $t$, which removes the constants, and write each remaining $\log\Gamma(z+t)-\log\Gamma(z-t)$, $z>0$, as $2\int_0^\infty\frac{du}{u}\big(te^{-u}-e^{-zu}\sinh(tu)/(1-e^{-u})\big)$. The terms $te^{-u}$ cancel, and the shifts by multiples of $T$ sum to geometric series in $-e^{-Tu}$. Truncate the product after an even number of half-periods $T$; the last factor then enters with weight one half, and the remainder vanishes as the truncation grows. Each zero $a$ contributes $\sinh\big((a+\tfrac12-\tfrac T2)u\big)/(2\sinh g\cosh L)$ to the kernel. For $a_n=T$ the term $\Gamma(t)/\Gamma(-t)=-\Gamma(1+t)/\Gamma(1-t)$ adds $-1$, which cancels the constant tail at large $u$. Since $(a_j+\tfrac12)u=(2j-1)b$, summing the geometric progression gives
+Work with the derivative, in which the normalizing constants of @sec-scalar-factor do not appear. With $\Psi(z)=\sum_j\big(\psi(z-a_j)+\psi(1+z+a_j)\big)$, where $\psi=\Gamma'/\Gamma$,
 $$
-\sum_{j=1}^n\sinh\big((2j-1)b-L\big)=\frac{\sinh(nb)\,\sinh(nb-L)}{\sinh b}=\frac{\sinh(nb)\,\sinh\kappa}{\sinh b},
+\frac{d}{dt}\log F=\sum_j\pi\cot\pi(t-a_j)+\sum_{m\ge1}\Big(\Psi\big(t+2T(m-1)\big)-\Psi\big(-t+2T(m-\tfrac12)\big)-\Psi\big(t+2T(m-\tfrac12)\big)+\Psi\big(-t+2Tm\big)\Big).
 $$
-which is (-@eq-a2n-lattice-kernel).
+The $m$-th term is $O(m^{-2})$, so the series converges absolutely. The reflection formula $\pi\cot\pi z=\psi(1-z)-\psi(z)$ turns each $\psi(t-a_j)$ of $m=1$ into $\psi(1-t+a_j)$. Every remaining argument then has positive real part, except the two arguments $\pm t$ that $a_n=T$ produces. Replace these using $\psi(t)+\psi(-t)=\psi(1+t)+\psi(1-t)$. Then insert $\psi(z)=\int_0^\infty\big(e^{-u}/u-e^{-zu}/(1-e^{-u})\big)\,du$. The terms $e^{-u}/u$ cancel within each $m$. The sum over $m$ becomes geometric series in $-e^{-Tu}$, whose denominators combine to $2\cosh(Tu/2)=2\cosh L$. Each zero $a$ contributes $\sinh\big((a+\tfrac12-\tfrac T2)u\big)/(2\sinh g\cosh L)$ to the kernel of $2\int_0^\infty\cosh(tu)\,(\cdot)\,du$. The shift by 1 of the arguments $\pm t$ adds the term $-1$, which cancels the constant tail at large $u$. Since $(a_j+\tfrac12)u=(2j-1)b$, summing the geometric progression gives
+$$
+\sum_{j=1}^n\sinh\big((2j-1)b-L\big)=\frac{\sinh(nb)\,\sinh(nb-L)}{\sinh b}=\frac{\sinh(nb)\,\sinh\kappa}{\sinh b}.
+$$
+Hence $\frac{d}{dt}\log F=2\int_0^\infty\cosh(tu)\,D(u)\,du$, with $D$ as in (-@eq-a2n-lattice-kernel). Integrating from $t=0$ with $F(0)=-1$ gives the statement.
 :::
 
-`code/vernier/lattice_phase.py` inverts $1-K$ numerically and checks the closed forms of $D$ and of the source for $n=2,3,4,5,8$. It also checks $D(0)=n(\omega+1)/2-1$, the agreement with the kernels of their (58) and (61) at $n=2$, and $\frac{d}{dt}\log F=2\int_0^\infty\cos(yu)\,D(u)\,du$ at $t=iy$ against the digamma functions of the product, to $10^{-24}$ for $n=2,3,4,5,8$ [Numerical].
+`code/vernier/lattice_phase.py` inverts $1-K$ numerically for $n=2,3,4,5,8$ and checks the closed forms of $D$ and of the source to $3\times10^{-24}$. It also checks three further things. The first is $D(0)=n(\omega+1)/2-1$. The second is the agreement with the kernels of their (58) and (61) at $n=2$. The third is $\frac{d}{dt}\log F=2\int_0^\infty\cos(yu)\,D(u)\,du$ at $t=iy$, against the digamma series above, to $10^{-24}$ for $n=2,3,4,5,8$; lowering the cutoff of the integral from $u=80$ to $u=60$ changes it by less than $10^{-25}$ [Numerical].
 
-The identity is exact. Its physical reading needs two assumptions. The first is the identification of the scaling limit with the Toda theory. The second is that two holes of sea $n$, with no further excitations, scatter in the highest-weight channel $\Lambda^n$, on which $\check R=1$. This is how Vernier, Jacobsen and Saleur read the case $n=2$. Given both, the lattice reproduces the scalar factor of this chapter, including its lifts, for every $n$. It does not give the other channels; their ratios are the eigenvalues $\rho_k$ of Delius, Gould and Zhang [-@dgz1994]. The identity relates the couplings, not the two deformation parameters $q=e^{i\gamma}$ and $q=e^{-i\pi^2/2\gamma}$.
+The kernel also selects the lifts. Raising a zero from $a$ to $a+1$ multiplies $F$ by the factor $(a+1)(T-a-1)$ of @sec-integer-lifts. For $j<n$, shifting $a_j$ by $\pm1$ changes $\frac{d}{dt}\log F$ by at least $10\%$ at the sampled rapidities, and so does raising $a_n$ to $T+1$. Lowering $a_n$ to $T-1$ multiplies $F$ by $(T)(0)=-1$, a constant, which is the sign fixed by $F(0)=-1$ (`code/vernier/lattice_phase.py`, $n=2,3,4$).
+
+The identity is exact. Its physical reading needs two assumptions. The first is the identification of the scaling limit with the Toda theory. The second is that two holes of sea $n$, with no further excitations, scatter in the highest-weight channel $\Lambda^n$, on which $\check R=1$. This is how Vernier, Jacobsen and Saleur read the case $n=2$. Given both, the lattice reproduces the scalar factor of this chapter for every $n$, and with it the lifts $a_1,\dots,a_{n-1}$; the lattice does not see the remaining choice between $a_n=T$ and $T-1$, which only flips the overall sign. It does not give the other channels; their ratios are the eigenvalues $\rho_k$ of Delius, Gould and Zhang [-@dgz1994]. The identity relates the couplings, not the two deformation parameters $q=e^{i\gamma}$ and $q=e^{-i\pi^2/2\gamma}$.
 
 ## Exercises {#sec-sm-a2n-exercises}
 

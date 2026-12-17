@@ -14,7 +14,11 @@ D(u) = ((1-K)^{-1})_{nn} - 1.  Checks:
   3. at n = 2, D is the kernel of VJS (61) and twice the rho_2^h coefficient of (58);
   4. 2 int_0^oo cos(y u) D(u) du equals d log F/dt at t = i y, where F = c f is the
      scalar factor of sec-scalar-factor with the lifts a_j = (2j-1)w + j - 1 of
-     sec-parameters-bound-states-masses, computed from digamma functions.
+     sec-parameters-bound-states-masses, computed from digamma functions;
+  5. the integral does not change when its cutoff is lowered from u = 80 to u = 60;
+  6. shifting a_j (j < n) by +1 or -1, or a_n = T up to T + 1, spoils the agreement, so the
+     kernel selects these lifts; lowering a_n to T - 1 multiplies F by the block (T)(0) = -1 of
+     sec-integer-lifts, a constant, and leaves the kernel unchanged.
 """
 import mpmath as mp
 
@@ -55,10 +59,13 @@ def T_of(n, w):
     return (2*n - 1)*w + n - 1
 
 
-def dlogF_product(n, w, t):
-    """d log F/dt for F = c f of sec-scalar-factor, lifts a_j=(2j-1)w+j-1."""
+def dlogF_product(n, w, t, shift=None):
+    """d log F/dt for F = c f of sec-scalar-factor, lifts a_j=(2j-1)w+j-1.
+    shift = (j, k) raises the j-th lift (1-based) by the integer k."""
     T = T_of(n, w)
     a = [(2*j - 1)*w + j - 1 for j in range(1, n + 1)]
+    if shift:
+        a[shift[0] - 1] += shift[1]
     f1p = lambda z: mp.fsum(mp.digamma(z - aj) + mp.digamma(1 + z + aj) for aj in a)
     dc = mp.fsum(mp.pi*mp.cot(mp.pi*(t - aj)) for aj in a)
     term = lambda m: (f1p(t + 2*T*(m - 1)) - f1p(-t + 2*T*(m - mp.mpf(1)/2))
@@ -66,10 +73,10 @@ def dlogF_product(n, w, t):
     return dc + mp.nsum(term, [1, mp.inf])
 
 
-def dlogF_lattice(n, w, y):
+def dlogF_lattice(n, w, y, cut=80):
     # D(u) decays like exp(-u); beyond u = 80 the closed form only adds rounding noise
     f = lambda u: 2*mp.cos(y*u)*D_closed(n, u, w)[0]
-    return mp.quad(f, mp.linspace(0, 80, 41))
+    return mp.quad(f, mp.linspace(0, cut, cut//2 + 1))
 
 
 ok_all = True
@@ -126,5 +133,31 @@ for n in [2, 3, 4, 5, 8]:
             prod = dlogF_product(n, w, 1j*y)
             err = max(err, abs(lat - prod)/abs(prod))
     report(f"n={n} lattice phase 2 int cos(yu) D du equals d log F/dt of the Gamma product", err, mp.mpf('1e-12'))
+
+err = 0
+for n in [2, 3, 5]:
+    w = mp.sqrt(2)
+    y = mp.mpf('0.31')*T_of(n, w)/mp.pi
+    err = max(err, abs(dlogF_lattice(n, w, y, 80) - dlogF_lattice(n, w, y, 60)))
+report("n=2,3,5 integral unchanged when the cutoff is lowered from u=80 to u=60", err, mp.mpf('1e-22'))
+
+worst, same = mp.inf, 0
+for n in [2, 3, 4]:
+    w = mp.sqrt(2)
+    for yfrac in [mp.mpf('0.31'), mp.mpf('1.7')]:
+        y = yfrac*T_of(n, w)/mp.pi
+        lat = dlogF_lattice(n, w, y)
+        for j in range(1, n + 1):
+            for k in (1, -1):
+                d = abs(lat - dlogF_product(n, w, 1j*y, (j, k)))/abs(lat)
+                if (j, k) == (n, -1):
+                    same = max(same, d)
+                else:
+                    worst = min(worst, d)
+ok = worst > mp.mpf('1e-2')
+ok_all &= ok
+print(f"{'PASS' if ok else 'FAIL'} n=2,3,4 shifting a_j (j<n) by +-1 or a_n by +1 disagrees with the lattice: "
+      f"smallest relative difference {mp.nstr(worst, 3)}")
+report("n=2,3,4 lowering a_n = T to T-1 leaves d log F/dt unchanged", same, mp.mpf('1e-20'))
 
 print("PASS all" if ok_all else "FAIL some")

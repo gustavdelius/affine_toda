@@ -85,3 +85,20 @@ The two $q$ values are explicitly distinguished and are not asserted equal; the 
 ## Scratch scripts
 
 - No new independent script was needed for the hand derivation. The requested comparison run used `code/vernier/lattice_phase.py`; no file was edited or copied.
+
+## Integration
+
+Integrated by Claude (Opus 5.5) on 17 December 2026, on `claude/smatrix-prior-art` (PR #82). The pass was thin. The referee wrote no script of its own, so its "independent numerical" evidence is a run of the book's `code/vernier/lattice_phase.py`, which did not finish. It did no literature search. It reconstructed none of the source formulas it marked unclear. Its useful contributions were the hand derivation in item 2 and four criticisms of wording. Each was checked as follows.
+
+| Item | Verdict | How it was checked | Change |
+|---|---|---|---|
+| 1. Truncation vs the offset-$r$ regularization | **Accepted, modified** | The objection is fair: the outline's "last factor with weight one half" was not a definition. I rewrote the proof in terms of $\frac{d}{dt}\log F$. It is an absolutely convergent digamma series, $O(m^{-2})$, in which the normalizing constants of `sec-scalar-factor` do not appear. The argument then integrates from $t=0$ with $F(0)=-1$. Checked step by step: the reflection $\pi\cot\pi z=\psi(1-z)-\psi(z)$; the arguments $\pm t$ produced by $a_n=T$, with $\psi(t)+\psi(-t)=\psi(1+t)+\psi(1-t)$; and the digamma integral. The statement is now exact, $F(t)=-\exp(2\int\frac{du}{u}\sinh(tu)D)$, rather than "up to its constant sign". The label stays [Proposition, sketch]: the interchange of sum and integral is asserted, not proved. | `25-a2n-solitons.qmd` (statement and proof) |
+| 2. Lattice matrix and kernel | **Verified** (agrees with the drafting) | The referee's hand derivation of the minors, $\det$, the source and $D$ matches mine. | — |
+| 3. Sign and orientation | **Verified** | The script compares the book's Gamma product directly with the lattice integral, so the orientation is $F$, not $1/F$, for all $n$ tested. GM (18) was not re-checked in this pass. The $n=2$ identity with VJS (61), which VJS matched to GM, carries the citation. | — |
+| 4a. "including its lifts" | **Modified** (the referee's softening rejected, the claim made precise) | New checks in `lattice_phase.py` ($n=2,3,4$, two rapidities). Shifting any $a_j$, $j<n$, by $\pm1$, or $a_n$ up by 1, changes $\frac{d}{dt}\log F$ by at least 10%. Lowering $a_n$ from $T$ to $T-1$ changes nothing. This is explained by the block identity $(T)(0)=-1$ (`sec-breather-test`): that shift multiplies $F$ by a constant sign. So the kernel does select $a_1,\dots,a_{n-1}$, contrary to the referee's suggestion, but not the choice between $T$ and $T-1$ for $a_n$. | `25-a2n-solitons.qmd` (new paragraph; the interpretive sentence) |
+| 4b. Opening sentence of `sec-a2n-lattice` | **Accepted, modified** | It now says the masses agree exactly, and the scalar factor agrees under the stated identifications. | `25-a2n-solitons.qmd` |
+| 5. VJS (37) in the arXiv version | **Rejected** | Rendered p. 11 of arXiv:1601.01559 with `pdftoppm` and read it: the last term of the $\rho_{n-1}$ equation is $\frac{\sinh(\omega\gamma/2)}{\sinh(\omega\pi/4)}\rho_{n-1}$. The referee misread the `pdftotext` layout. The equations (38), (52) and (87) were read in the earlier integration. The Appendix D entry stands. | — |
+| 6. "to $10^{-24}$" and the cutoff | **Accepted** | The closed-form checks reach $2.9\times10^{-24}$, so the text now says $3\times10^{-24}$ for them and $10^{-24}$ for the phase. A new check lowers the cutoff from 80 to 60, which changes the integral by $5\times10^{-26}$. | `lattice_phase.py` (19 checks), `25-a2n-solitons.qmd`, `code/README.md` |
+| 7, 8. Prior art and citations | **Not addressed by the referee** | The earlier integration quoted VJS §3.7 and read §3.4 and (58)–(63). No new literature search was done in this pass. | — |
+
+Still open: an independent literature search for post-2016 all-rank lattice derivations (item 7 of the brief), and a direct comparison with GM (18) in its own variables. The label stays [Proposition, sketch].
