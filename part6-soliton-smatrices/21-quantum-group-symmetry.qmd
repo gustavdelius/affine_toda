@@ -92,7 +92,7 @@ and $q=-e^{-i\pi\omega}=e^{-4\pi^2i/\beta^2}$ is (-@eq-q-physical). The symbol $
 | $d_4^{(3)}$, $g_2^{(1)}$ (@sec-sm-checks) | $\beta$ of this book ($\beta_{\rm lit}^2=\beta^2/3$ in $T$ for $d_4^{(3)}$) | $4\pi/\beta^2-1$ | CDS's $H$, here $12+6/\omega$ ($d_4^{(3)}$) and $6T/(T+1)$ ($g_2^{(1)}$) |
 | $f_4^{(1)}$ (@sec-sm-f4) | $\beta$ of this book | $4\pi/\beta^2-1$ | CDS's $H=12+3B$ |
 
-So $1/\omega=\beta^2/4\pi$ in this book's coupling is the same statement as $1/\omega=\beta_{\rm lit}^2/2\pi$ in the literature coupling of the twisted algebras. The value $1/\omega=\beta^2/8\pi$ that appears in @sec-sm-f4 is not a normalization: it is the coupling map implied by the tree term of the $\mathbf{27}$ amplitude, and its disagreement with the gradation is part of the obstruction found there.
+So $1/\omega=\beta^2/4\pi$ in this book's coupling is the same statement as $1/\omega=\beta_{\rm lit}^2/2\pi$ in the literature coupling of the twisted algebras. The value $1/\omega=\beta^2/8\pi$ that appears in @sec-f4-minimal is not a normalization: it is the coupling map implied by the tree term of the minimal $\mathbf{27}$ amplitude, and its disagreement with the gradation is one reason that amplitude is excluded.
 
 Two checks show that this is right.
 
