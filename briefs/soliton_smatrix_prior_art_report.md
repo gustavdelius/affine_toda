@@ -351,4 +351,10 @@ No status label was upgraded. The one new label is **[Proposition, sketch]** on 
 
 **Addendum, same day.** The editor supplied the journal version of GMW (Nucl. Phys. B 465 (1996) 329–349). On p. 337 its graph has the correct node $V_{\lambda_1+\lambda_3}$, so the misprint is only in arXiv v2. The `gmw1996` entry in Appendix D was removed. Chapter 27 now records the arXiv misprint in one clause of its Notes, and the script's docstring was updated to match.
 
+**Addendum: Gandenberger's thesis (searched 17 December 2026).** Gandenberger, *Exact S-matrices for quantum affine Toda solitons and their bound states*, PhD thesis, Cambridge 1996, is cited as "unpublished". It was "available as postscript file" from the DAMTP HEP pages (hep-th/9806003, ref. [12]; hep-th/9703158, ref. [5]). The Wayback Machine has the 1999 DAMTP publications page, which links `theses/GMGThesis.ps.gz` and `theses/GMGSummary.ps`, but no capture of either file. The live DAMTP site was unreachable from here. INSPIRE has no record of the thesis, and web searches found no repository copy. The thesis therefore remains unread. There is strong indirect evidence that it contains no $c_n^{(1)}$ soliton S-matrix:
+- in November 1997, after the thesis, MacKay (hep-th/9711148, p. 9) calls $b_n$ "the only case in which the S-matrices have been calculated and thoroughly examined";
+- on p. 10 he predicts the $c_n$ soliton masses from his conjecture, rather than citing an S-matrix.
+
+Gandenberger's own later papers (hep-th/9703158, hep-th/9806003) cite the thesis only for $a_2^{(1)}$, $d_{n+1}^{(2)}$ and $b_n^{(1)}$ material. The book's wording, "we found no earlier …", stands. A copy could come from Cambridge University Library, from Gandenberger, or from MacKay.
+
 Checks: `python3 check-refs.py` passes. `code/vernier/lattice_phase.py` prints PASS on all 16 checks (about 90 s). `code/rmatrix/smatrix/f4_gmw_graph.py` prints PASS on all 6.

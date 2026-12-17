@@ -232,7 +232,7 @@ Follow `briefs/figures_for_the_book.md` for style. Paper figures need their own 
 - [x] **The choice $j=0$.** Other $j$ pass the breather test: they are the same amplitude with $\omega\to\omega+j$. The gradation formula of chapter 21 gives $T=6\omega+\tfrac32$ exactly, so $j=0$. Chapter 27 now says so.
 - [x] **Lift uniqueness.** Derived from the breathers alone in `code/rmatrix/smatrix/f4lifts_from_breathers.py`, exactly within a window of $\pm8$. Still to do: replace the window by the slope argument, since the $\omega$-slope-1 blocks of the breather come only from the zero at $\omega+\gamma$; and derive the second-difference identity analytically, which is so far checked against the Gamma product to $10^{-7}$.
 - [ ] **Prior art.** Search beyond the Codex prior-art report (`briefs/soliton_smatrix_prior_art_report.md`):
-  - Gandenberger's 1996 Cambridge PhD thesis;
+  - Gandenberger's 1996 Cambridge PhD thesis (not online: the DAMTP file `theses/GMGThesis.ps.gz` was never archived; see the Integration addendum of `soliton_smatrix_prior_art_report.md`);
   - Oota's q-deformed Coxeter element;
   - Fring–Korff–Schulz;
   - Frenkel–Hernandez (arXiv:0902.0447);
