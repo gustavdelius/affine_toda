@@ -1,0 +1,15 @@
+#!/usr/bin/env bash
+# Run in a local terminal to authenticate privately. Ctrl-C ends access.
+set -euo pipefail
+here=$(cd -- "$(dirname -- "$0")" && pwd)
+user=$(python3 -c 'import json, pathlib; print(json.loads((pathlib.Path.home() / ".config/toda-viking.json").read_text())["user"])')
+sock="$HOME/.ssh/toda-viking"
+if [[ -e $sock ]]; then
+    echo "Check existing connection with ssh -S $sock -O check viking.york.ac.uk" >&2
+    exit 1
+fi
+echo 'Keep this terminal open while using Viking. Ctrl-C disconnects.'
+exec ssh -M -S "$sock" -o ControlPersist=no -o ServerAliveInterval=60 \
+    -o StrictHostKeyChecking=yes -o UserKnownHostsFile="$here/server.pub" \
+    -o UpdateHostKeys=no -o ForwardAgent=no -o ForwardX11=no -T \
+    "$user@viking.york.ac.uk" 'echo "Connected to Viking as $(id -un). Leave this open."; cat >/dev/null'

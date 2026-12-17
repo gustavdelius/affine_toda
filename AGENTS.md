@@ -53,6 +53,7 @@ The book's conventions are in `01-introduction.qmd`, section `sec-conventions`. 
 - **Cite the script at the claim.** Name it in the text where the claim is made, as a full repository path in inline code, e.g. `` `code/hirota/fold.py` ``. `script-links.lua` turns such paths into GitHub links, and `check-refs.py` fails on a path that does not exist. Appendix C (`appendices/C-code.qmd`) describes the code for the reader and points to the README; it lists no scripts, so a new script needs no edit there.
 - **Shared helpers.** Only append to shared helpers such as `code/defect_common.py`, then rerun every script that imports them.
 - **Figures.** Follow `briefs/figures_for_the_book.md`. Figure scripts hard-code output paths under the repository root (ignoring any `OUT_DIR` environment variable), so running one overwrites tracked SVGs in place; referees must not run them in a shared worktree. After a rerun, `git restore` every SVG whose diff is only ids and timestamps.
+- **Heavy computations.** The editor's desktop has 15 GiB and 4 cores, shared by several agents; one script that grew to 7.6 GiB once rebooted it. Run a job that may need more than about 2 GiB, or runs for more than a few minutes, on York's Viking cluster with the `viking` skill. Cap local Python runs (`ulimit -v 2097152`, one BLAS thread, `timeout`) and run one at a time.
 - **Waiting on processes.** Never use `pgrep -f` or `pkill -f` with a pattern that appears in your own command line: it matches the shell running it, and wait loops then never end. Wait on a PID (`while kill -0 $pid; do sleep 5; done`) and kill by PID.
 - **Output buffering.** Python output redirected to a file is buffered, so an empty log does not mean no progress; use `python3 -u`.
 - **Caches** must be keyed on every parameter that changes the result. A cache keyed on ω alone once silently reused the other sign of q.
@@ -89,7 +90,7 @@ The book's conventions are in `01-introduction.qmd`, section `sec-conventions`. 
 - **Every agent prompt says "Do not spawn subagents."** Referees that spawned helpers once exhausted the quota overnight.
 - **Checkpoints.** Long agents append one line per finished item to `briefs/<task>_checkpoint.md`, so that a fresh agent can resume from it and `git diff`.
 - **Scratch space.** Give each worker its own scratch subdirectory. Copy its scripts to `briefs/<task>_scripts/` as soon as it reports, because scratchpads are temporary.
-- **Skills.** Repository skills `integrate-referee-report` and `write-referee-brief` live in `.claude/skills/` and are symlinked in `.agents/skills/` for Codex and Gemini.
+- **Skills.** Repository skills `integrate-referee-report`, `write-referee-brief` and `viking` live in `.claude/skills/` and are symlinked in `.agents/skills/` for Codex and Gemini.
 
 ## Refereeing (Codex, Gemini, or a Claude referee)
 
