@@ -1,0 +1,407 @@
+"""Common definitions for the brief briefs/defect_missing_charge.md (species 2 of a_3^(1) through a type-I defect).
+
+Written from the book's definitions, not imported from the book's scripts:
+  - Part VI coproduct  D(e_j) = e_j (x) 1 + k_j (x) e_j,  D(f_j) = f_j (x) k_j^-1 + 1 (x) f_j  (ch. 42, opening paragraph);
+  - q = -exp(-i pi omega)  (eq-q-physical),  y = exp(omega theta)  (principal gradation);
+  - V(y): basis v_1..v_h (indices 0..h-1), weights e_i, alpha_j = e_j - e_{j+1} (j = 1..r), alpha_0 = e_h - e_1,
+          e_j = y E_{j,j+1}, f_j = E_{j+1,j}/y, k_j = q^{H_j}  (ch. 42: f_j v_j = v_{j+1}/y);
+  - Weyl module (eq-dt-weyl): labels N (root lattice, sum 0) plus real offset s,
+          k_j|N> = q^{alpha_j.(N+s)}|N>,  f_j|N> = (mu/y_d) q^{(N+s)_{j+1}} |N - alpha_j>   (b^-, type I_-),
+                                          e_j|N> = mu y_d q^{(N+s)_{j+1}} |N + alpha_j>     (b^+, type I_+),
+          mu = -exp(-i pi omega/2)/(q - 1/q),  y_d = exp(omega theta_d);
+  - closed form (eq-dt-tv):  M_V (v_i (x) |N>) = q^{-(N+s)_i} |N> (x) v_i + X |N + e_i - e_{i-1}> (x) v_{i-1},
+          X = exp(omega (theta - theta_d - i pi/2)).
+A charge-conserving map P (x) W -> W (x) P is stored by its blocks on the sectors of total charge Q: input basis
+(a, N = Q - wt_a), output basis (N' = Q - wt_b, b); block[b, a].  Weights are integer vectors in Z^h.
+"""
+import itertools
+import numpy as np
+
+H = 4
+R = H - 1
+I4 = np.eye(H, dtype=int)
+ALPHA = [I4[(j - 1) % H] - I4[j % H] for j in range(H)]   # alpha_0 = e_h - e_1, alpha_j = e_j - e_{j+1}
+SECOND = [j % H for j in range(H)]                          # 0-based index of the second end e_{j+1} of alpha_j
+
+def report(msg, ok):
+    print(('PASS' if ok else 'FAIL') + ': ' + msg, flush=True)
+    return ok
+
+
+class Params:
+    def __init__(self, omega, theta_d=0.0, s=None):
+        self.omega = omega
+        self.q = -np.exp(-1j*np.pi*omega)
+        self.logq = 1j*np.pi*(1 - omega)                  # a fixed logarithm of q (exp(logq) = q)
+        assert abs(np.exp(self.logq) - self.q) < 1e-12
+        self.theta_d = theta_d
+        self.yd = np.exp(omega*theta_d)
+        self.mu = -np.exp(-1j*np.pi*omega/2)/(self.q - 1/self.q)
+        self.s = np.zeros(H) if s is None else np.asarray(s, float) - np.mean(s)
+
+    def qp(self, x):
+        """q^x with the fixed logarithm (x real)."""
+        return np.exp(self.logq*x)
+
+    def X(self, theta):
+        return np.exp(self.omega*(theta - self.theta_d - 1j*np.pi/2))
+
+
+# ------------------------------------------------------------------ the vector representation and tensor products
+def vector_rep(p, y):
+    g = {}
+    for j in range(H):
+        a, b = ((j - 1) % H, j % H) if j else (H - 1, 0)
+        E = np.zeros((H, H), complex); E[a, b] = 1
+        Hd = np.zeros(H); Hd[a] += 1; Hd[b] -= 1
+        g[('e', j)] = y*E
+        g[('f', j)] = E.T/y
+        g[('k', j)] = np.diag(p.qp(Hd)).astype(complex)
+    g['dim'] = H
+    g['wts'] = [I4[i].copy() for i in range(H)]
+    return g
+
+
+def tensor_rep(A, B):
+    g = {}
+    IA, IB = np.eye(A['dim']), np.eye(B['dim'])
+    for j in range(H):
+        g[('e', j)] = np.kron(A[('e', j)], IB) + np.kron(A[('k', j)], B[('e', j)])
+        g[('f', j)] = np.kron(A[('f', j)], np.linalg.inv(B[('k', j)])) + np.kron(IA, B[('f', j)])
+        g[('k', j)] = np.kron(A[('k', j)], B[('k', j)])
+    g['dim'] = A['dim']*B['dim']
+    g['wts'] = [wa + wb for wa in A['wts'] for wb in B['wts']]
+    return g
+
+
+def relation_residual(rep, p):
+    """Relations of U_q(a_3^(1)) on a representation: k e k^-1 = q^{a_ij} e, [e_i, f_j] = delta_ij (k - k^-1)/(q - q^-1),
+    q-Serre for adjacent and commuting nodes, k's commute.  Returns the max residual."""
+    q = p.q
+    A = 2*np.eye(H) - np.roll(np.eye(H), 1, 0) - np.roll(np.eye(H), -1, 0)
+    res = 0
+    e = lambda j: rep[('e', j)]; f = lambda j: rep[('f', j)]; k = lambda j: rep[('k', j)]
+    for i in range(H):
+        ki = np.linalg.inv(k(i))
+        for j in range(H):
+            res = max(res, np.abs(k(i) @ e(j) @ ki - q**A[i, j]*e(j)).max())
+            res = max(res, np.abs(k(i) @ f(j) @ ki - q**(-A[i, j])*f(j)).max())
+            comm = e(i) @ f(j) - f(j) @ e(i)
+            rhs = (k(i) - ki)/(q - 1/q) if i == j else 0*comm
+            res = max(res, np.abs(comm - rhs).max())
+            if i != j:
+                for x in (e, f):
+                    if A[i, j] == -1:
+                        S = x(i) @ x(i) @ x(j) - (q + 1/q)*x(i) @ x(j) @ x(i) + x(j) @ x(i) @ x(i)
+                    else:
+                        S = x(i) @ x(j) - x(j) @ x(i)
+                    res = max(res, np.abs(S).max())
+    return res
+
+
+# ------------------------------------------------------------------ the Lambda^2 submodule of V(y1) (x) V(y2)
+PAIRS = [(a, b) for a in range(H) for b in range(a + 1, H)]       # S = {a, b}, a < b (0-based)
+PAIR_INDEX = {S: n for n, S in enumerate(PAIRS)}
+
+
+def lam2_basis(p, y1, y2):
+    """The six vectors phi_S of the U_q(sl_4)-submodule generated by the highest-weight vector of weight e_1 + e_2
+    in V(y1) (x) V(y2) killed by e_1, e_2, e_3, normalized so that the coefficient of v_a (x) v_b (a < b) is 1.
+    Returns (Phi (16 x 6), max |component outside the antisymmetric weight spaces| (should be 0))."""
+    VV = tensor_rep(vector_rep(p, y1), vector_rep(p, y2))
+    # highest weight vector in span(v_1 v_2, v_2 v_1) killed by e_1 (e_2, e_3 kill both by weight)
+    i12, i21 = 0*H + 1, 1*H + 0
+    E1 = VV[('e', 1)]
+    M = E1[:, [i12, i21]]
+    _, _, Vh = np.linalg.svd(M)
+    w0 = np.zeros(H*H, complex); w0[[i12, i21]] = Vh[-1].conj()
+    space = [w0]
+    frontier = [w0]
+    while frontier:                                   # close under f_1, f_2, f_3
+        new = []
+        for w in frontier:
+            for j in (1, 2, 3):
+                u = VV[('f', j)] @ w
+                if np.linalg.norm(u) < 1e-12:
+                    continue
+                B = np.array(space).T
+                c = np.linalg.lstsq(B, u, rcond=None)[0]
+                if np.linalg.norm(B @ c - u) > 1e-10*np.linalg.norm(u):
+                    space.append(u); new.append(u)
+        frontier = new
+    B = np.array(space).T
+    Phi = np.zeros((H*H, 6), complex)
+    for n, (a, b) in enumerate(PAIRS):
+        ia, ib = a*H + b, b*H + a
+        # the component of the span in the weight space e_a + e_b
+        P = B[[ia, ib]]
+        U, sv, _ = np.linalg.svd(P)
+        assert sv[1] < 1e-10*sv[0], 'weight space not one-dimensional'
+        d = U[:, 0]/U[0, 0]
+        Phi[ia, n], Phi[ib, n] = d[0], d[1]
+    # leakage: projection of the span onto the weight spaces 2 e_a (v_a v_a)
+    diag = [a*H + a for a in range(H)]
+    leak = np.abs(B[diag]).max()/np.abs(B).max()
+    return Phi, leak, VV
+
+
+def restrict(VV, Phi):
+    """Matrices of the generators on span(Phi), and the invariance residual."""
+    g = {}
+    res = 0
+    for key in [k for k in VV if isinstance(k, tuple)]:
+        A = VV[key] @ Phi
+        C = np.linalg.lstsq(Phi, A, rcond=None)[0]
+        res = max(res, np.linalg.norm(Phi @ C - A)/max(1.0, np.linalg.norm(A)))
+        g[key] = C
+    g['dim'] = 6
+    g['wts'] = [I4[a] + I4[b] for a, b in PAIRS]
+    return g, res
+
+
+# ------------------------------------------------------------------ transmission blocks
+def TV_minus_block(p, theta, Q):
+    """Closed form eq-dt-tv on the sector of total charge Q (Q in Z^4, sum 1): block[b, a]."""
+    X = p.X(theta)
+    B = np.zeros((H, H), complex)
+    for i in range(H):
+        N = Q - I4[i]
+        B[i, i] = p.qp(-(N + p.s)[i])
+        B[(i - 1) % H, i] = X
+    return B
+
+
+def fuse_blocks(Tleft, Tright, Q, wl, wr):
+    """Two particles P_l (x) P_r (x) W -> W (x) P_l (x) P_r, the right one crossing first.
+    Tleft(Q), Tright(Q) give blocks; wl, wr the weight lists.  Returns the block on total charge Q, indexed
+    [(bl, br), (al, ar)] with flat index al*dr + ar."""
+    dl, dr = len(wl), len(wr)
+    F = np.zeros((dl*dr, dl*dr), complex)
+    for al in range(dl):
+        for ar in range(dr):
+            # right particle ar crosses with N = Q - wl[al] - wr[ar]: its sector is Q - wl[al]
+            Br = Tright(Q - wl[al])
+            for br in range(dr):
+                c1 = Br[br, ar]
+                if c1 == 0:
+                    continue
+                # now |N''> with N'' = Q - wl[al] - wr[br]; the left particle crosses in sector Q - wr[br]
+                Bl = Tleft(Q - wr[br])
+                for bl in range(dl):
+                    c2 = Bl[bl, al]
+                    if c2 != 0:
+                        F[bl*dr + br, al*dr + ar] += c1*c2
+    return F
+
+
+def project_block(F, Phi_in, Phi_out):
+    """Restrict a block of V(x)V (x) W -> W (x) V(x)V to Lambda^2: input phi_S, output expanded on phi_S'.
+    Returns (6x6 block, residual of the output outside span(Phi_out))."""
+    A = F @ Phi_in
+    C = np.linalg.lstsq(Phi_out, A, rcond=None)[0]
+    res = np.linalg.norm(Phi_out @ C - A)/np.linalg.norm(A)
+    return C, res
+
+
+def sectors(Q0, R2):
+    """Total charges Q0 + N, N in the root lattice of a_3 with |N|^2 <= R2."""
+    L = int(np.floor(np.sqrt(R2)))
+    out = []
+    for N in itertools.product(range(-L, L + 1), repeat=H - 1):
+        Nf = np.array(list(N) + [-sum(N)])
+        if Nf @ Nf <= R2:
+            out.append(Q0 + Nf)
+    return out
+
+
+# ------------------------------------------------------------------ intertwining equations on sectors
+def sector_maps(p, rep, Q, j, borel):
+    """Matrices of D(f_j) (borel = -1) or D(e_j) (borel = +1) between sectors, on P (x) W (input side, A) and on
+    W (x) P (output side, B): both map sector Q to Q - alpha_j (f) or Q + alpha_j (e).  P = rep (dict with 'wts')."""
+    wts = rep['wts']; d = rep['dim']
+    al = ALPHA[j]; sec = SECOND[j]
+    sh = -al if borel == -1 else al
+    Qn = Q + sh
+    A = np.zeros((d, d), complex); B = np.zeros((d, d), complex)
+    kind = 'f' if borel == -1 else 'e'
+    G = rep[(kind, j)]; K = rep[('k', j)]
+    for a in range(d):
+        N = Q - wts[a]
+        Ns = N + p.s
+        if borel == -1:
+            # P (x) W:  f^P (x) k_W^-1  +  1 (x) f^W
+            for a2 in range(d):
+                if G[a2, a] != 0:
+                    A[a2, a] += G[a2, a]*p.qp(-(al @ Ns))
+            A[a, a] += (p.mu/p.yd)*p.qp(Ns[sec])            # |N - alpha_j>, same particle
+            # W (x) P (output basis (N = Q - wts[b], b)):  f^W (x) k_P^-1  +  1 (x) f^P
+            B[a, a] += (p.mu/p.yd)*p.qp(Ns[sec])/K[a, a]
+            for a2 in range(d):
+                if G[a2, a] != 0:
+                    B[a2, a] += G[a2, a]
+        else:
+            # P (x) W:  e^P (x) 1  +  k^P (x) e^W
+            for a2 in range(d):
+                if G[a2, a] != 0:
+                    A[a2, a] += G[a2, a]
+            A[a, a] += K[a, a]*p.mu*p.yd*p.qp(Ns[sec])
+            # W (x) P:  e^W (x) 1  +  k^W (x) e^P
+            B[a, a] += p.mu*p.yd*p.qp(Ns[sec])
+            for a2 in range(d):
+                if G[a2, a] != 0:
+                    B[a2, a] += G[a2, a]*p.qp(al @ Ns)
+    return Qn, A, B
+
+
+def intertwining_residual(p, rep, Tblock, Qs, borel):
+    """max over sectors and nodes of |T_{Q'} A - B T_Q| / |T_Q|."""
+    res = 0
+    for Q in Qs:
+        TQ = Tblock(Q)
+        for j in range(H):
+            Qn, A, B = sector_maps(p, rep, Q, j, borel)
+            res = max(res, np.abs(Tblock(Qn) @ A - B @ TQ).max()/np.abs(TQ).max())
+    return res
+
+
+def solve_on_window(p, rep, Q0, R2, borel):
+    """Null space of the intertwining equations T_{Q'} A_j(Q) = B_j(Q) T_Q on the sectors Q0 + N, |N|^2 <= R2.
+    Unknowns: all entries of each d x d block (charge conservation built in).  Returns (sector list, nullity,
+    relative singular values near zero, list of blocks of the first null vector)."""
+    import scipy.sparse as sps
+    Qs = sectors(Q0, R2)
+    look = {tuple(Q): n for n, Q in enumerate(Qs)}
+    d = rep['dim']; nb = d*d
+    rows, cols, vals = [], [], []
+    r0 = 0
+    for n, Q in enumerate(Qs):
+        for j in range(H):
+            Qn, A, B = sector_maps(p, rep, Q, j, borel)
+            m = look.get(tuple(Qn))
+            if m is None:
+                continue
+            # (T_m A - B T_n)[x, y] = sum_z T_m[x, z] A[z, y] - sum_z B[x, z] T_n[z, y]
+            for x in range(d):
+                for y in range(d):
+                    for z in range(d):
+                        if A[z, y] != 0:
+                            rows.append(r0 + x*d + y); cols.append(m*nb + x*d + z); vals.append(A[z, y])
+                        if B[x, z] != 0:
+                            rows.append(r0 + x*d + y); cols.append(n*nb + z*d + y); vals.append(-B[x, z])
+            r0 += d*d
+    M = sps.csr_matrix((vals, (rows, cols)), shape=(r0, len(Qs)*nb))
+    G = (M.conj().T @ M).toarray()
+    ev, U = np.linalg.eigh(G)
+    rel = np.sqrt(np.clip(ev, 0, None)/ev[-1])
+    null = U[:, rel < 1e-7]
+    blocks = None
+    if null.shape[1]:
+        blocks = {tuple(Q): null[n*nb:(n + 1)*nb, 0].reshape(d, d) for n, Q in enumerate(Qs)}
+    return Qs, null.shape[1], rel[:4], blocks
+
+
+# ------------------------------------------------------------------ charges
+def classical_orbit_charges(a=2):
+    """Topological charges of a species-a soliton of a_r^(1) (sec-topological-charges): with phases
+    2 pi j a/h + Im xi reduced to (-pi, pi), charge = -(1/2pi) sum_j alpha_j [2 pi j a/h + Im xi]; returned as
+    the set of weights of Lambda^a C^h, i.e. vectors in Z^h with entries 0/1, after adding the multiple of
+    (1,..,1) that makes them 0/1 vectors."""
+    out = set()
+    for phi in np.linspace(-np.pi + 1e-3, np.pi - 1e-3, 2001):
+        ph = np.array([2*np.pi*j*a/H + phi for j in range(H)])
+        red = (ph + np.pi) % (2*np.pi) - np.pi
+        ch = -sum(red[j]*ALPHA[j] for j in range(H))/(2*np.pi)
+        v = ch - ch.min()
+        assert np.allclose(v, np.round(v), atol=1e-9)
+        v = np.round(v).astype(int)
+        # shift to a 0/1 vector with sum a
+        v = v + (a - v.sum())//H
+        out.add(tuple(v))
+    return out
+
+
+# ------------------------------------------------------------------ appended: reps at a rapidity, Vbar, R-check, scalar
+def lam2_rep(p, theta):
+    """Lambda^2 V(theta) as the submodule of V(theta - i pi/4) (x) V(theta + i pi/4) (left constituent first).
+    The basis phi_S depends only on y_1/y_2 (checked: invariance residual), so it is computed at theta = 0, which keeps
+    the generation numerically well conditioned at large omega."""
+    y = np.exp(p.omega*theta)
+    Phi, leak, _ = lam2_basis(p, np.exp(-1j*np.pi*p.omega/4), np.exp(1j*np.pi*p.omega/4))
+    VV = tensor_rep(vector_rep(p, y*np.exp(-1j*np.pi*p.omega/4)), vector_rep(p, y*np.exp(1j*np.pi*p.omega/4)))
+    rep, res = restrict(VV, Phi)
+    return rep, Phi, max(leak, res)
+
+
+def vbar_rep(p, y):
+    """Vbar(y): e_j = y E_{j+1,j}, f_j = E_{j,j+1}/y, k_j = q^{-H_j}, weights -e_i (ch. 42 / boundary_common docstring)."""
+    g = vector_rep(p, y)
+    out = {}
+    for j in range(H):
+        out[('e', j)] = (g[('f', j)]*y)*y
+        out[('f', j)] = (g[('e', j)]/y)/y
+        out[('k', j)] = np.linalg.inv(g[('k', j)])
+    out['dim'] = H
+    out['wts'] = [-I4[i] for i in range(H)]
+    return out
+
+
+def intertwiner_space(pairs, wts_in=None, wts_out=None, tol=1e-8):
+    """All M with M A = B M for (A, B) in pairs; if weights are given, only weight-preserving entries are unknowns."""
+    dA = pairs[0][0].shape[0]; dB = pairs[0][1].shape[0]
+    idx = [(r, c) for r in range(dB) for c in range(dA)
+           if wts_in is None or np.array_equal(wts_out[r], wts_in[c])]
+    cols = []
+    for (r, c) in idx:
+        E = np.zeros((dB, dA), complex); E[r, c] = 1
+        cols.append(np.concatenate([(E @ A - B @ E).ravel() for A, B in pairs]))
+    M = np.array(cols).T
+    _, sv, Vh = np.linalg.svd(M, full_matrices=False)
+    rel = sv/sv[0]
+    null = Vh[rel < tol].conj()
+    out = []
+    for v in null:
+        Mx = np.zeros((dB, dA), complex)
+        for val, (r, c) in zip(v, idx):
+            Mx[r, c] = val
+        out.append(Mx)
+    return out, rel[-3:]
+
+
+def rcheck(A, B, p=None):
+    """R-check A (x) B -> B (x) A intertwining the Part VI coproduct (all nodes, e, f, k)."""
+    AB, BA = tensor_rep(A, B), tensor_rep(B, A)
+    pairs = [(AB[(kd, j)], BA[(kd, j)]) for j in range(H) for kd in 'efk']
+    sols, rel = intertwiner_space(pairs, AB['wts'], BA['wts'])
+    return sols, rel
+
+
+def triangle_blocks(TA, TB, wA, wB, R, Q):
+    """Both sides of the triangle relation on the sector Q of A(theta_1) (x) B(theta_2) (x) W -> W (x) B (x) A:
+    L = (1 (x) R)(T_A (x) 1)(1 (x) T_B),  Rt = (T_B (x) 1)(1 (x) T_A)(R (x) 1).  R: index a*dB + b -> b*dA + a."""
+    dA, dB = len(wA), len(wB)
+    F = fuse_blocks(TA, TB, Q, wA, wB)            # [(a', b'), (a, b)]
+    L = R @ F
+    # right side: R first, then A (now on the right) crosses, then B
+    G = fuse_blocks(TB, TA, Q, wB, wA)            # [(b', a'), (b, a)]
+    Rt = G @ R
+    return L, Rt
+
+
+def loggamma_sum_g(z, r, omega, K=1024):
+    """log prod_{k>=0} F_k(z)/F_k(0) of eq-dt-g, with Richardson extrapolation of the 1/K and 1/K^2 tail."""
+    from scipy.special import loggamma as LG
+    h = r + 1
+    def part(K):
+        k = np.arange(K)
+        a = 0.5 + r*omega/2 + k*h*omega; b = a + omega
+        t = LG(a + z) + LG(a - z) - LG(b + z) - LG(b - z) - 2*LG(a) + 2*LG(b)
+        return t.sum()
+    return (8*part(4*K) - 6*part(2*K) + part(K))/3          # tail a/K + b/K^2 removed
+
+
+def g_scalar(D, p, r=3, c=1.0):
+    """eq-dt-g with D = theta - theta_d."""
+    h = r + 1
+    u = D - 1j*np.pi/2
+    z = 1j*h*p.omega*u/(2*np.pi)
+    return c*np.exp(-p.omega*u/2 + loggamma_sum_g(z, r, p.omega))
