@@ -1,0 +1,50 @@
+--- (4a) classes, normalization, what a class-2 defect emits
+PASS: all six Lambda^2 weights have class 2, the four vector weights class 1; common weight shifts of phi and psi are invisible (exp(i pi alpha_j.(D+D^T).lambda) = 1)   [classes [2, 2, 2, 2, 2, 2] [1, 1, 1, 1], dev 2.4e-16]
+PASS: static species-2 soliton energy from the bulk energy density = 16 = M_2 (moving: M_2 cosh theta)   [E = [16. 16.], moving 17.2971579494 vs 17.2971579494]
+PASS: own B_d at a class-p jump equals eq-ds-class-energy with Mhat = 8 = M_2/2, p = 0..3, both types, complex theta_d   [max dev 3.6e-15]
+PASS: pairwise interaction coefficients of the three emitted species vanish, so the emitted tau is linear   [A_12, A_23, A_13 = [0. 0. 0.]]
+PASS: (vacuum | 1 + sum_a c_a omega^{ja} F_a) satisfies the I_-/I_+ conditions at every x for arbitrary c_a, F_a at theta_d -+ i(pi/2 - pi a/4); it solves the Hirota equations; control (rapidity +0.05) fails   [res 9.9e-16, Hirota 2.0e-14, control 1.8e-02]
+PASS: every member has the energy of one species-2 soliton at theta_d: M_2 cosh theta_d (velocity tanh theta_d for all three envelopes)   [E = [16.72541623 16.72541623 16.72541623] vs 16.72541623]
+PASS: with c_1 = c_3 = 0 the emitted object is the species-2 soliton at theta_d, the only real member; for every Im xi off the boundaries its charge is reached   [charges ['13', '24']]
+    charges of emitted configurations at theta_d = 0 over one period of the species-1 phase:
+      c = [0.5+0.j 0. +1.j 0. +0.j]                sequence ['13'], min regularity 4.8e-01
+      c = [1.3+0.j 0. +1.j 0. +0.j]                sequence ['13'], min regularity 4.2e-02
+      c = [3.+0.j 0.+1.j 0.+0.j]                   sequence ['13', 'w+0+2+0+0', '13', 'w+0+0+0+2', '13'], min regularity 3.6e-03
+      c = [3.   +0.j    0.645+0.273j 0.   +0.j   ] sequence ['23', 'w+0+2+0+0', '23', '13', '14', 'w+0+0+0+2', '14', '13', '23'], min regularity 3.1e-04
+      c = [ 2.+0.j  -1.+0.2j  0.+0.j ]             sequence ['13', '12', '13', '34', '13'], min regularity 1.6e-03
+      c = [1.5+0.j  0. +1.j  0. +1.5j]             sequence ['12', '13', '34', '13', '12'], min regularity 5.8e-03
+      c = [ 2.5+0.j   0.5+0.5j -1. +0.j ]          sequence ['23', 'w+0+2+0+0', '23', '13', '14', 'w+0+0+0+2', '14', '13', '23'], min regularity 1.6e-03
+PASS: emitted configurations with c_1 or c_3 nonzero reach missing weights on some time slices, and also weights 2e_a - 1/2 of Sym^2 (not in Lambda^2), only through singular instants; regular members keep one reached charge   [all charges seen: ['12', '13', '14', '23', '34', 'w+0+0+0+2', 'w+0+2+0+0']]
+PASS: a Sym^2 charge confirmed on a 15x finer grid (c = (3, i, 0), t = 0.1309)   [charge w+0+2+0+0, regularity 9.2e-03]
+--- (4b) the type-I_- / type-I_+ pair with c = 2
+PASS: z_b(theta - vartheta) z_b(vartheta-bar - theta) = omega^b A_2b(theta - theta_c), b = 1, 2, 3, complex theta   [max rel dev 2.4e-15]
+    realizations with both classes equal to p: actual parameters theta_d^-+ = theta_c +- i pi (1 - p/2)
+      p = 0: theta_d^- = (0.35+3.1416j), theta_d^+ = (0.35-3.1416j), effective ok True, B_- = -0j, B_+ = -0j, total -0j, total class 0
+      p = 1: theta_d^- = (0.35+1.5708j), theta_d^+ = (0.35-1.5708j), effective ok True, B_- = (8.495+2.8575j), B_+ = (8.495-2.8575j), total (16.990045+0j), total class 2
+      p = 2: theta_d^- = (0.35+0j), theta_d^+ = (0.35+0j), effective ok True, B_- = (16.99+0j), B_+ = (16.99+0j), total (33.98009+0j), total class 0
+      p = 3: theta_d^- = (0.35-1.5708j), theta_d^+ = (0.35+1.5708j), effective ok True, B_- = (8.495-2.8575j), B_+ = (8.495+2.8575j), total (16.990045+0j), total class 2
+PASS: pair energies (book normalization B_d(0,0) = 0) are 0, M_2 cosh, 2 M_2 cosh, M_2 cosh theta_c for p = 0..3; p = 1, 3 are complex-conjugate parameters theta_c +- i pi/2 with total jump of class 2
+PASS: general h = 3..8: the pair with both classes p carries exactly M_c (cosh, sinh) theta_c (book normalization) iff 2p = c mod h; then its actual parameters are theta_c +- i pi/2 (complex conjugate) and its total class is c   [24 realizations (none for h even and c odd)]
+      class-1 jumps e_1 - 1/4 and e_2 - 1/4: total weight 12 (missing)
+      class-1 jumps e_1 - 1/4 and e_3 - 1/4: total weight 13 (reached)
+      class-1 jumps e_4 - 1/4 and e_3 - 1/4: total weight 34 (missing)
+PASS: two-defect field configuration, p = 1 (I_- at theta_c + i pi/2, I_+ at theta_c - i pi/2, class-1 jumps), total jump 12, 13 or 34: both conditions hold at every x for species 1-3, total delay omega^b A_2b; control fails   [res 1.3e-15, delay dev 2.1e-15, control 9.7e-01]
+--- (4c) unfreezing the pair
+PASS: BT_-(vartheta) and BT_+(vartheta-bar) from the vacuum are the linear families at theta_c + i pi/2 + i pi a/4 and theta_c - i pi/2 - i pi a/4, with effective (jump 0) and actual (theta_c +- i pi/2, class-1 jump) parameters   [res 1.1e-15]
+PASS: Bianchi: BT_+(vartheta-bar) maps S_3(theta_c + 5i pi/4) to 1 + z c omega^{3j} F_A + c' omega^{2j} F_A F_B for every c', z = z_3(-i pi/4) = sqrt2 e^{-i pi/4}; control (omega^{0j}) fails   [res 1.7e-15, z = (1-1j), control 2.0e+00]
+PASS: the Bianchi configuration is the split species-2 configuration 1 + c~ omega^j G_- + c~' (-1)^j G_+ G_-, G_pm = E_1(theta_c pm i pi/4): two species-1 solitons at the fusing angle i pi/2   [dev 8.1e-13]
+PASS: split configuration: Hirota holds (and fails with both linear terms, the non-degenerate form at A = infinity); its energy is M_2 cosh theta_c at every time and for every c, c'   [Hirota 3.7e-14, generic 0.42, energy dev 1.9e-13]
+    regular on all real (x, t) iff |c| < min_j min_w |1 + c'(-1)^j w^2|/w;  for c' = i this is sqrt 2 = 1.414214
+PASS: time translation t -> t + i eps maps the split configuration (c, c') to (c e^{-eps}, c'); the regular region is |c| < r(c'), r(i) = sqrt 2, r(c') > 0 for c' off the real axis: there every singular one is a complex-time translate of a regular one   [r(0.7 e^{0.4i}) = 0.332, r(1) = 0.0e+00]
+PASS: period action W = int dt int dx phi_t.phi_t vanishes on every contour where the split configuration is regular (so its action equals that of the static soliton, -M_2 T); on the real contour of a singular one it is not zero and depends on the contour   [residue vs quadrature 9.7e-10; W regular [0.e+00 1.e-10 1.e-10]; W(c=3, real t) = -98.016]
+--- (4d) the exponents
+      omega =    5.0: classical exponent (M_2/m_2) pi = 12.0000, quantum 2 omega = 10.0000, ratio 1.20000
+      omega =   50.0: classical exponent (M_2/m_2) pi = 102.0000, quantum 2 omega = 100.0000, ratio 1.02000
+      omega =  500.0: classical exponent (M_2/m_2) pi = 1002.0000, quantum 2 omega = 1000.0000, ratio 1.00200
+PASS: the classical branch exponent (M_2/m_2) pi |u| equals the quantum 2 omega |u| up to O(1/omega)
+      omega =   50.0, u = 0.010: Kemble 2 pi dE/Gamma_0 = 2.01518, quantum 4 omega u = 2.00000, ratio 1.007588
+      omega =  500.0, u = 0.001: Kemble 2 pi dE/Gamma_0 = 2.00151, quantum 4 omega u = 2.00000, ratio 1.000754
+      omega =  500.0, u = 0.010: Kemble 2 pi dE/Gamma_0 = 20.15094, quantum 4 omega u = 20.00000, ratio 1.007547
+PASS: Kemble exponent 2 pi dE/Gamma_0 of the class-2 resonance equals 4 omega u to first order in u; the hop exponent omega |u| is a quarter of it (half the amplitude exponent)
+21 checks: 21 PASS, 0 FAIL
+exit 0 after 112 s
