@@ -217,7 +217,7 @@ The question of which restrictions of which affine Toda theories are unitary is 
 | S-matrix unitary in the QFT sense | S-matrices generally not unitary; finite-volume spectra can be complex |
 | DHN fluctuation operator Hermitian | non-Hermitian fluctuation operators with Jordan blocks (Part V) |
 | topological charges fill the multiplets | some charges of the quantum multiplets have no classical soliton |
-| soliton S-matrix known since 1979 | some soliton S-matrices still unknown (@sec-sm-f4) |
+| soliton S-matrix known since 1979 | some soliton S-matrices still incomplete (@sec-sm-f4) |
 
 The first three rows are developed in Part III. The remaining rows are what Parts V–IX are about.
 
