@@ -146,7 +146,7 @@ $$
 H_s=12+\frac{3\beta^2}{4\pi}+O(\beta^4),
 $$
 
-while the breathers have $H_b=12-3\beta^2/4\pi$. So, as in $g_2^{(1)}$ and unlike $c_n^{(1)}$, $a_{2n-1}^{(2)}$ and $e_6^{(2)}$, $H_s\ne H_b$: the soliton fusion angles are not those of the breathers. Part VI uses these soliton masses to fix the zeros of the $f_4^{(1)}$ amplitude, with $T=6\omega+\tfrac32$ (@sec-soliton-masses-one-loop). One amplitude then carries both numbers: its soliton fusions float with $H_s=2T/\omega$ and its breathers with $H_b=2T/(\omega+\tfrac12)$, and the lowest breather of the $\mathbf{27}$ is the Corrigan–Dorey–Sasaki particle 2 [Numerical] (@prp-f4-breather). To first order these are the two values above.
+while the breathers have $H_b=12-3\beta^2/4\pi$. So, as in $g_2^{(1)}$ and unlike $c_n^{(1)}$, $a_{2n-1}^{(2)}$ and $e_6^{(2)}$, $H_s\ne H_b$: the soliton fusion angles are not those of the breathers. Part VI uses these soliton masses to fix the zeros of the $f_4^{(1)}$ amplitude, with $T=6\omega+\tfrac32$ (@sec-soliton-masses-one-loop). One amplitude then carries both numbers: its soliton fusions float with $H_s=2T/\omega$ and its breathers with $H_b=2T/(\omega+\tfrac12)$, and the lowest breathers of the $\mathbf{27}$, $\mathbf{79}$, $\mathbf{378}$ and $\mathbf{3732}$ are the Corrigan–Dorey–Sasaki particles 2, 1, 4 and 3 [Numerical] (@prp-f4-breather). To first order these are the two values above.
 
 ## Exercises {#sec-one-loop-masses-exercises}
 

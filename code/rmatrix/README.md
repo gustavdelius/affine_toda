@@ -19,6 +19,7 @@ Several scripts read a cache written by another script, in the same directory. R
 | `f4R2.py`, `e6tw.py`, `e6sol.py` | `f4rep.py` (writes `f4rep_w*.npy`) |
 | `e6R.py` | `e6tw.py`; then `f4sol.py`, `f4breather.py`, `f4boot.py` need `e6R.py` |
 | `f4lifted.py` | `f4rep.py` and `e6tw.py` with the same `OMEGA` (default $\sqrt7$ in `f4lifted.py`; the other scripts default to 2.37) |
+| `f4breathers.py` | as `f4lifted.py`; about 5 GB and 20 minutes, so run it on Viking |
 | `f4lift*.py`, `f4search.py` | `f4breather.py` with the same `AOFF` (unset: `f4BB_m1.npy`) |
 | `f4particle2.py`, `f4cdd_lin.py`, `f4hyp.py`, `f4cand.py` | `f4breather.py` with `AOFF=1,1.5,1,1.5` and `AOFF=0,-0.5,-1,-1.5` |
 | `f4halftower.py`, `f4gamma*.py`, `f4moments.py` | as `f4cand.py` |
@@ -66,6 +67,7 @@ The scalar factors are normalised to F(0) = -1, the sign of Zamolodchikov's S_0 
 - `e6tw.py`, `e6R.py` : U_q(e_6^(2)) on 27 = 26+1 and its R-matrix with multiplicity blocks (f_4^(1) solitons)
 - `f4sol.py`, `f4breather.py`, `f4lift*.py`, `f4search.py` : f_4^(1) soliton S-matrix and the breather search over lifts; it did not find the match of the lifted amplitude with CDS S_22 that `f4lifted.py` establishes
 - `f4lifted.py` : the f_4^(1) 27 amplitude with T = 6w+3/2 and zeros w, 3w+1/2, 4w+1, T: unitarity, pole orders and residue ranks; brute-force fusion of the lowest breather, S_BB = CDS S_22 at H_b = 2T/(w+1/2)
+- `f4breathers.py` : the 79 and 378 as residues of the 27 amplitude, their singlets (79: T-1/2, 378: T-1), and twelve breather-breather amplitudes S_ab (a = 1, 2, 4; b = 1..4) against CDS at H_b, built from brute-force breather-27 scalars; scalar factor in mpmath
 - `f4tree.py` : tree level of the f_4^(1) Lagrangian against all four CDS S_aa (B = beta^2/4pi, calibrated on sinh-Gordon), and the coupling map B = -1/(w+1/2) of the 27 amplitude
 - `g2alg.py`, `g2sol*.py`, `g2br*.py` : U_q(g_2^(1)) on 7 and U_q(d_4^(3)) on 8; re-derivation of Takacs's d_4^(3) and g_2^(1) results
 - `d42vec.py`, `vec_calib.py` : the c_3 soliton-1 multiplet (U_q(d_4^(2)) 8 = 7+1); minimal construction reproduces the fused S_11

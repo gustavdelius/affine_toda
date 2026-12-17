@@ -1,12 +1,12 @@
 # The $f_4^{(1)}$ solitons {#sec-sm-f4}
 
 ::: {.callout-note appearance="simple" icon=false title="Learning goals"}
-- See how the integer lifts of the zeros decide which particle the lowest breather is.
+- See how the integer lifts of the zeros decide which particles the breathers are.
 - Understand how one amplitude carries two floating Coxeter numbers, one for the solitons and one for the breathers.
 - Know which parts of the $f_4^{(1)}$ soliton S-matrix are checked and which remain open.
 :::
 
-For $f_4^{(1)}$ we construct the $U_q(e_6^{(2)})$ R-matrix on $\mathbf{27}=\mathbf{26}\oplus\mathbf1$ and a soliton amplitude on it. The one-loop soliton masses fix its zeros. Its lowest breather is the Corrigan–Dorey–Sasaki (CDS) particle 2, with floating Coxeter number $H_b=2T/(\omega+\tfrac12)$. The soliton fusions float with $H_s=2T/\omega$, and $1/H_b+1/H_s=1/6$. These are the two parameters $H$ and $H'$ of the CDS particle S-matrix.
+For $f_4^{(1)}$ we construct the $U_q(e_6^{(2)})$ R-matrix on $\mathbf{27}=\mathbf{26}\oplus\mathbf1$ and a soliton amplitude on it. The one-loop soliton masses fix its zeros. The lowest breathers of the $\mathbf{27}$ and of its bound states $\mathbf{79}$, $\mathbf{378}$ and $\mathbf{3732}$ are the four Corrigan–Dorey–Sasaki (CDS) particles 2, 1, 4 and 3, with floating Coxeter number $H_b=2T/(\omega+\tfrac12)$. The soliton fusions float with $H_s=2T/\omega$, and $1/H_b+1/H_s=1/6$. These are the two parameters $H$ and $H'$ of the CDS particle S-matrix.
 
 ## Representation and R-matrix {#sec-sm-f4-representation-r-matrix}
 
@@ -69,28 +69,35 @@ exactly in $\omega$ (`code/rmatrix/smatrix/f4tree.py`). The two numbers satisfy 
 
 The same construction works on the structurally identical $c_3^{(1)}$ soliton 1, the $\mathbf8=\mathbf7\oplus\mathbf1$ of $U_q(d_4^{(2)})$. Both are twisted Kirillov–Reshetikhin modules whose square contains the quasi-minuscule representation three times and the singlet twice. There the minimal construction with zeros at $\omega$, $\omega+\tfrac12$, $3\omega+\tfrac12$ and $T$ reproduces the known, fused $S_{11}$ exactly, including its sign $\Phi_{11}(0)=-1$ (`code/rmatrix/smatrix/d42vec.py`, `code/rmatrix/smatrix/vec_calib.py`).
 
-## The lowest breather is particle 2 {#sec-f4-breather}
+## The breathers are the CDS particles {#sec-f4-breather}
 
-The singlet channel of the $\mathbf{27}$ with itself has its first pole at $t=T-1$. The residue of $\check R$ there has rank one, so the bound state $\mathcal B$ is a quantum-group singlet, of mass $2M_{27}\sin(\pi/2T)$.
+Write $V$ for the $\mathbf{27}$, $U$ for the $\mathbf{79}$ and $Y$ for the $\mathbf{378}$. $U$ and $Y$ are the bound states of two $V$ at $t=3\omega+\tfrac12$ and $t=\omega$, and the $\mathbf{3732}$, $Z$, is the bound state of two $U$ at $t=\omega+\tfrac12$. The first singlet channel of $V\otimes V$ is at $t=T-1$, where the residue of $\check R$ has rank one. We take the residues at $3\omega+\tfrac12$ and $\omega$ as the representations $U$ and $Y$, and solve the intertwining equations for an invariant covector on $X(x)\otimes X(1)$. $U\otimes U$ has one at $t=T-\tfrac12$ and none closer to $T$, and $Y\otimes Y$ one at $t=T-1$ and none at $T-\tfrac12$ [Numerical] (`code/rmatrix/smatrix/f4breathers.py`). $U\otimes U$ has a second invariant covector at $T-1$, which belongs to the second breather of $U$.
+
+These singlets are the lowest breathers $\mathcal B_X$, of mass $2M_X\cos(\pi(T-s)/2T)=2M_X\sin(\pi s/2T)$ with $s=1$ for $V$ and $Y$ and $s=\tfrac12$ for $U$ and $Z$. With the soliton masses of (-@eq-f4-two-h), the four breather masses are exactly the CDS masses $m_1,\dots,m_4$ at $(H,H')=(H_b,H_s)$:
+
+$$
+\mathcal B_U=1,\qquad \mathcal B_V=2,\qquad \mathcal B_Z=3,\qquad \mathcal B_Y=4.
+$$ {#eq-f4-breather-labels}
 
 ::: {#prp-f4-breather}
-**[Numerical]** The lowest breather $\mathcal B$ of the $\mathbf{27}$ amplitude with zeros (-@eq-f4-zeros) scatters with itself as the CDS particle 2:
+**[Numerical]** In the amplitude with zeros (-@eq-f4-zeros), label the lowest breathers as in (-@eq-f4-breather-labels). Then
 $$
-S_{\mathcal B\mathcal B}(\theta)=S_{22}(\theta)\Big|_{H=H_b},\qquad H_b=\frac{2T}{\omega+\tfrac12}.
+S_{\mathcal B_a\mathcal B_b}(\theta)=S_{ab}(\theta)\Big|_{H=H_b},\qquad H_b=\frac{2T}{\omega+\tfrac12},
 $$
+for $a\in\{1,2,4\}$ and $b\in\{1,2,3,4\}$, where $S_{ab}$ is the CDS particle S-matrix.
 :::
 
-We computed $S_{\mathcal B\mathcal B}$ by brute force. Four soliton amplitudes act on $\mathbf{27}^{\otimes4}$, and the result is projected on $\mathcal B\otimes\mathcal B$ with the invariant covector of $V(x_c)\otimes V(1)$, read off the rank-one residue. At $\omega=\sqrt7$ and $\omega=e$, at seven complex rapidities each, it agrees with the expanded CDS $S_{22}$ at $H_b$ to $4\times10^{-5}$, the accuracy of our scalar factor. None of the other $S_{aa}$, at $H_b$, at $2T/\omega$ or at $2T/(\omega+1)$, comes within $0.1$ (`code/rmatrix/smatrix/f4lifted.py`).
+The amplitudes are computed by brute force. A breather $\mathcal B_X$ is a product of constituent $\mathbf{27}$s at fixed imaginary rapidity offsets: two for $V$, four for $U$ and $Y$, eight for $Z$. Its amplitude with a spectator $\mathbf{27}$ is computed on $\mathbf{27}^{\otimes 3}$ or $\mathbf{27}^{\otimes 5}$, by passing the spectator through the constituents and projecting on the singlet with the covectors above. The result is a multiple of the identity on the spectator, as it must be. $S_{\mathcal B_a\mathcal B_b}$ is then the product of these scalars over the constituents of $\mathcal B_b$. At $\omega=\sqrt7$ and $\omega=e$, at five complex rapidities each, all twelve amplitudes agree with the expanded CDS amplitudes at $H_b$ to $3\times10^{-10}$. No other CDS amplitude comes within $0.04$, and $S_{\mathcal B_a\mathcal B_b}=S_{\mathcal B_b\mathcal B_a}$ for $a,b\in\{1,2,4\}$ (`code/rmatrix/smatrix/f4breathers.py`). For $a=b=2$ an independent projection on $\mathbf{27}^{\otimes 4}$ gives the same result (`code/rmatrix/smatrix/f4lifted.py`). $S_{33}$ is not tested, because $\mathcal B_Z$ as the first particle would need $\mathbf{27}^{\otimes 9}$, and the singlet of $Z\otimes Z$ is assumed at $T-\tfrac12$, not computed. The products that contain $\mathcal B_Z$ agree with CDS's $S_{13}$, $S_{23}$ and $S_{43}$, which supports this assumption.
 
 The identification has no free parameter, and it is consistent with perturbation theory in three ways.
 
-- **Tree level.** From the $f_4^{(1)}$ Lagrangian, the tree amplitude of every particle equals the first-order term of the CDS $S_{aa}$ with $B=\beta^2/4\pi$ (`code/rmatrix/smatrix/f4tree.py`). The breather gives $B=(H_b-12)/3=-1/(\omega+\tfrac12)$. With the gradation $\omega=4\pi/\beta^2-1$ this is $-\beta^2/4\pi+O(\beta^4)$, the same value continued to imaginary coupling.
+- **Tree level.** From the $f_4^{(1)}$ Lagrangian, the tree amplitude of every particle equals the first-order term of the CDS $S_{aa}$ with $B=\beta^2/4\pi$ (`code/rmatrix/smatrix/f4tree.py`). The breathers give $B=(H_b-12)/3=-1/(\omega+\tfrac12)$. With the gradation $\omega=4\pi/\beta^2-1$ this is $-\beta^2/4\pi+O(\beta^4)$, the same value continued to imaginary coupling.
 - **One loop.** $H_b=12-3\beta^2/4\pi+O(\beta^4)$, the one-loop breather value of @sec-one-loop-masses-folded.
 - **All orders.** $-1/(\omega+\tfrac12)$ is exactly the $B(\beta/\sqrt2)$ of @tbl-floating-h, continued to $\beta^2\to-\beta^2$. As for $c_n^{(1)}$ and $a_{2n-1}^{(2)}$ (@sec-breather-particle-identification), the identification therefore fixes the coupling dependence of the CDS S-matrix completely, and agrees with the conjectured form.
 
-The breather mass is of the form that MacKay [-@mackay1997, eq. (3)] conjectured for every species, $m=2M\sin(\pi|\alpha|^2/2h\lambda)$ with $\lambda=-4\pi/\beta_r^2-h^\vee/h$ at real coupling $\beta_r$. For $f_4^{(1)}$, $h=12$ and $h^\vee=9$; at $\beta_r^2=-\beta^2$, $h\lambda=2T$, and $|\alpha|^2=2$ gives $m_{\mathcal B}=2M_{27}\sin(\pi/2T)$.
+The breather masses are of the form that MacKay [-@mackay1997, eq. (3)] conjectured for every species, $m=2M\sin(\pi|\alpha|^2/2h\lambda)$ with $\lambda=-4\pi/\beta_r^2-h^\vee/h$ at real coupling $\beta_r$. For $f_4^{(1)}$, $h=12$ and $h^\vee=9$; at $\beta_r^2=-\beta^2$, $h\lambda=2T$. The long-root species $V$ and $Y$ have $|\alpha|^2=2$, which gives $s=1$, and the short-root species $U$ and $Z$ have $|\alpha|^2=1$, which gives $s=\tfrac12$.
 
-The $\mathbf{27}$ is the lightest soliton, but its lowest breather is particle 2, not the lightest particle. The amplitude $S_{22}$ contains particles 2 and 4 as bound states, through CDS's couplings 222 and 224. Particles 1 and 3 do not couple to two particles 2. They must come from the breathers of the other soliton species, whose amplitudes we have not constructed.
+The $\mathbf{27}$ is the lightest soliton, but its lowest breather is particle 2, not the lightest particle. The lightest particle is the breather of the $\mathbf{79}$, whose singlet sits half a step closer to the threshold.
 
 ## The minimal amplitude {#sec-f4-minimal}
 
@@ -107,7 +114,7 @@ The status of the results of Part VI is as follows. "Exact arithmetic" means tha
 | $a_{2n-1}^{(2)}$, spinor | R-matrix proved for all $n$ [@dgz1994]; amplitude numerical for $n=3,4$, conjectured for $n\ge5$ | as for $c_n^{(1)}$; agree with the lattice closed form (computed, not proved) | exact arithmetic, $n=3,4$ |
 | $e_6^{(2)}$, $\mathbf{26}$ | numerical at $\omega=2.37$ | as for $c_n^{(1)}$; one-loop check numerical | exact arithmetic |
 | $d_4^{(3)}$, $g_2^{(1)}$ | Takács's amplitudes, reproduced numerically | — | exact arithmetic |
-| $f_4^{(1)}$, $\mathbf{27}$ | amplitude numerical; lifts fixed by the one-loop soliton masses | CDS pattern with $H$ and $H'$ exchanged, exact in $\omega$; agree with one loop | lowest breather = particle 2, numerical at two couplings; the other breathers not constructed |
+| $f_4^{(1)}$, $\mathbf{27}$ | amplitude numerical; lifts fixed by the one-loop soliton masses | CDS pattern with $H$ and $H'$ exchanged, exact in $\omega$; agree with one loop | lowest breathers of $\mathbf{27}$, $\mathbf{79}$, $\mathbf{3732}$, $\mathbf{378}$ = particles 2, 1, 3, 4; twelve of the sixteen $S_{ab}$ numerical at two couplings |
 | $a_2^{(1)}$ RSOS kinks | @prp-rsos-kinks: theorem, given a unitary and real-analytic scalar factor | — | — |
 
 A single construction covers every case treated here. The amplitude is $S=c\,f\,\check R$, where $c$ vanishes at the R-matrix poles, and the integer lifts make the soliton–particle mass relations exact, except for $f_4^{(1)}$ and $g_2^{(1)}$, whose solitons float with a different Coxeter number from their particles. The breathers then reproduce the conjectured particle S-matrices exactly, with $H$ continued past the end of the floating range belonging to the theory.
@@ -127,7 +134,7 @@ The soliton masses are given exactly by the classical formula with $h$ replaced 
 
 Open problems:
 
-1. **$f_4^{(1)}$.** Construct the amplitudes of the other soliton species by fusion, starting with the $\mathbf{79}$ and $\mathbf{378}$, and identify their lowest breathers with particles 1 and 3. Check the remaining CDS amplitudes $S_{ab}$ against the breather sector. Fix the lifts without the one-loop input, for example from the bootstrap of the other species, and explain the higher-order poles of the soliton amplitudes by Coleman–Thun diagrams.
+1. **$f_4^{(1)}$.** Compute the singlet of $\mathbf{3732}\otimes\mathbf{3732}$ and check $S_{33}$, which needs a method that avoids $\mathbf{27}^{\otimes 9}$. Construct the soliton amplitudes of the $\mathbf{79}$, $\mathbf{378}$ and $\mathbf{3732}$ in closed form, not only through their constituents. Fix the lifts without the one-loop input, for example from the bootstrap of the other species, and explain the higher-order poles of the soliton amplitudes by Coleman–Thun diagrams.
 2. **Other species.** Each theory has several fundamental soliton species, obtainable by fusion; we carried this out only for $c_3^{(1)}$. The S-matrices of the vector and Kirillov–Reshetikhin solitons of $a_{2n-1}^{(2)}$ and $e_6^{(2)}$ follow mechanically but are not written down here.
 3. **Coleman–Thun analysis.** Explain the soliton poles not accounted for here: single-channel tower poles, and three light 29-plet poles in the $c_3^{(1)}$ amplitude $S_{22}$.
 4. **Crossing and the sign of $q$.** The factor $(-1)^n$ that our crossing test once returned for the $c_n^{(1)}$ spinor came from computing with $q=e^{-i\pi\omega}$, minus the physical value (-@eq-q-physical). At the physical $q$ the test returns $+1$ (@sec-crossing-sign). What remains open is a proof that $q\to-q$ changes the crossing factor by $(-1)^{2(\lambda,\rho)}$ for every representation, presumably from the Cartan part of the universal R-matrix.
@@ -147,4 +154,4 @@ The minimal amplitude has zeros at $\omega+1$ and $3\omega+\tfrac32$, the amplit
 
 ## Notes and references {#sec-sm-f4-notes}
 
-The $\mathbf{27}$ R-matrix of $U_q(e_6^{(2)})$ was constructed by Gandenberger, MacKay and Watts [-@gmw1996], and the particle S-matrix is that of Corrigan, Dorey and Sasaki [-@corrigan1993], who introduced the pair $H$, $H'$ only as a parametrization of the floating masses. MacKay [-@mackay1997] conjectured the general relation between breather and soliton masses used in @sec-f4-breather. The soliton amplitude, the identification of its lowest breather with particle 2 (@prp-f4-breather), the reading of $H'$ as the floating Coxeter number of the solitons, the exclusion of the minimal amplitude at one loop and the open problems listed in @sec-sm-discussion are new here.
+The $\mathbf{27}$ R-matrix of $U_q(e_6^{(2)})$ was constructed by Gandenberger, MacKay and Watts [-@gmw1996], and the particle S-matrix is that of Corrigan, Dorey and Sasaki [-@corrigan1993], who introduced the pair $H$, $H'$ only as a parametrization of the floating masses. MacKay [-@mackay1997] conjectured the general relation between breather and soliton masses that the four breathers of @sec-f4-breather satisfy. The soliton amplitude, the identification of the lowest breathers of the $\mathbf{27}$, $\mathbf{79}$, $\mathbf{378}$ and $\mathbf{3732}$ with the four CDS particles (@prp-f4-breather), the reading of $H'$ as the floating Coxeter number of the solitons, the exclusion of the minimal amplitude at one loop and the open problems listed in @sec-sm-discussion are new here.
