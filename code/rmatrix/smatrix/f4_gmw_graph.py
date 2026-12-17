@@ -1,7 +1,8 @@
 """The U_q(c_4) tensor-product graph of the 27 of U_q(e_6^(2)) (sec-sm-f4-representation-r-matrix).
 
-Gandenberger, MacKay and Watts (hep-th/9509007v2, Sec. 4.4) give the TPG of 27 x 27 under the
-horizontal U_q(c_4), with nodes V_{2l2}, V_{l1+l2}, V_{l2} (top row), V_{l4}, V_{2l1}, V_0.
+Gandenberger, MacKay and Watts (Nucl. Phys. B 465 (1996), Sec. 4.4) give the TPG of 27 x 27 under the
+horizontal U_q(c_4), with nodes V_{2l2}, V_{l1+l3}, V_{l2} (top row), V_{l4}, V_{2l1}, V_0; the arXiv
+version hep-th/9509007v2 prints V_{l1+l2} for the middle node.
 In orthogonal coordinates l_j = e_1 + ... + e_j and long roots 2e_i of squared length 4
 (short roots e_i - e_j of squared length 2, as in the q of Part VI).  Checks:
   1. the decomposition of V_{l2} x V_{l2} by the Klimyk formula; it contains V_{l1+l3},

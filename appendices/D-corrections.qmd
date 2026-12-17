@@ -46,10 +46,6 @@ Differences of convention are not listed; the dictionaries between conventions a
 - **$b_n^{(1)}$, spinor soliton.** Their tables give $\delta H=-(n-1)/4\pi$ for the spinor ratio. The spinor's transmission factors have a double zero in every vector channel. Counted with weight 2 they give $H_s=2n+\beta^2/4\pi$ from every ratio, the exact result of Gandenberger, MacKay and Watts [-@gmw1996]. The discrepancy was noted in @gmw1996 and left unresolved in @gm1997. *Error* (numerical, $n\le7$).
 - **$g_2^{(1)}$.** Their tables give $\delta H=-1/\pi$. The relevant zero is triple, and counting it with its multiplicity gives $\delta H=+1/2\pi$, Takács's [-@takacs1997b] exact result. *Error* (numerical).
 
-**@gmw1996**, twisted R-matrices and the $b_n^{(1)}$ soliton S-matrices.
-
-- **Sec. 4.4, the tensor-product graph of the $\mathbf{27}$ of $U_q(e_6^{(2)})$ under $U_q(c_4)$** (checked in arXiv:hep-th/9509007v2). The middle node of the top row reads $V_{\lambda_1+\lambda_2}$. It must be $V_{\lambda_1+\lambda_3}$. With $\lambda_j=\varepsilon_1+\dots+\varepsilon_j$, every weight of $V_{\lambda_2}\otimes V_{\lambda_2}$ has even coordinate sum, and $\lambda_1+\lambda_2$ does not. The dimensions of the printed nodes add to $574$, not $27^2=729$, since $\dim V_{\lambda_1+\lambda_2}=160$ and $\dim V_{\lambda_1+\lambda_3}=315$. Only with $V_{\lambda_1+\lambda_3}$ do half the Casimir differences, with long roots of squared length 2, give the printed edge labels. *Misprint* (@sec-sm-f4-notes; `code/rmatrix/smatrix/f4_gmw_graph.py`).
-
 **@delius1998a**, solitons on the half-line by the method of images.
 
 - **(3.36).** The regularity condition for Neumann boundary breathers, $u^2>\tan^2(\pi a/h)$, should be $u^2>\cot^2(\pi a/h)$. *Error*, proved in @prp-boundary-breathers and scanned numerically for $h=3,\dots,7$ (`code/boundary_images.py`).
