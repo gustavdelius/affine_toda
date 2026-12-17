@@ -73,6 +73,7 @@ The scalar factors are normalised to F(0) = -1, the sign of Zamolodchikov's S_0 
 - `g2alg.py`, `g2sol*.py`, `g2br*.py` : U_q(g_2^(1)) on 7 and U_q(d_4^(3)) on 8; re-derivation of Takacs's d_4^(3) and g_2^(1) results
 - `d42vec.py`, `vec_calib.py` : the c_3 soliton-1 multiplet (U_q(d_4^(2)) 8 = 7+1); minimal construction reproduces the fused S_11
 - `f4rescan.py`, `f4boot.py` : complete pole scan of the 27 R-matrix; self-fusion bootstrap of the f_4^(1) amplitude
+- `f4_gmw_graph.py` : the U_q(c_4) tensor-product graph of the 27 of Gandenberger–MacKay–Watts Sec. 4.4: Klimyk decomposition of 27 x 27, the node V_(l1+l3) (printed V_(l1+l2)), edge labels from Casimirs, residue ranks 378, 27, 79, 1 (standard library, under a second)
 - `f4particle2.py`, `f4order.py`, `f4cdd.py` : particle-bootstrap closure, tree-level comparison with CDS, CDD search
 - `oneloop_ratio.py`, `oneloop_e6.py` : one-loop dH/B_tree from the Toda Lagrangian (c_3: 1, a_5^(2): 1/2, f_4: 3, e_6^(2): -3)
 - `f4cdd_lin.py` : exact linear-lattice search for a CDD factor on the f_4^(1) 27 amplitude (none exists; residual ~ 1/window)
