@@ -4,4 +4,4 @@ The working rules for every agent in this repository are in `AGENTS.md`, importe
 
 @AGENTS.md
 
-Repository skills are in `.claude/skills/`: `integrate-referee-report` (verify and integrate a referee report) and `write-referee-brief` (write a brief that Codex or Gemini can run as it stands).
+Repository skills are in `.claude/skills/`: `integrate-referee-report` (verify and integrate a referee report), `write-referee-brief` (write a brief that Codex or Gemini can run as it stands) and `viking` (run a heavy computation on York's Viking cluster).

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Viking"
+  short_description: "Run Lean, Python and other jobs on York’s Viking cluster"
+  default_prompt: "Use $viking to run my computation on Viking, check the result and bring the outputs back."
