@@ -1,0 +1,9 @@
+PASS floor(s/a)a >= s/2 for every a <= s (and it is 0 for a > s) 
+PASS occupations with E<=B vanish above mode B, n_j<=B, finite counts [7, 38, 30]
+PASS free multiplier after floor(s/a) steps <= exp(-sB/(2L)) when E(n)>B 
+PASS ||G_i^{k_i}x - x|| -> 0 on a fixed slice (k_i a_i = N_i^{-3/4}), below the dominated-convergence bound errs 0.6815 0.3358 0.0712 0.0104 0.0014 | bounds 0.7374 0.3667 0.0785 0.0114 0.0015
+PASS A^k = e V^k p for k>=1, A^0 = 1 != e p, and A^k = A^l A^(k-l) for 0<=l<=k incl. l=k 
+PASS rational schedule: (w+2)/(t+1) = p/q exactly, w>=0, t_i>=i 
+PASS B^*=SBS implies <(B-D)x,y> = <x,S(B-D)Sy> 
+PASS collective compactness + strong convergence alone do not give norm convergence (rank-one example) |B_i x| = 8.5e-02, 6.7e-03, 1.9e-03; ||B_i|| = 1
+ALL PASS

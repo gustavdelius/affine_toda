@@ -123,6 +123,8 @@ The one-loop mass (-@eq-one-loop-mass) is independent of $\operatorname{Im}\xi$.
 
 :::
 
+**Formal proof.** Partial. `Toda.Theta.phase_orbit` and `Toda.Theta.static_a3` in `lean/affine_toda/TodaSpectral/ThetaOrbit.lean` count the distinct phases of the Fourier wave. There are two for species 2 of $a_3^{(1)}$. This leaves the identification of topological charges and the classification of static solutions open.
+
 The charges of single solitons are scanned in `code/thimbles/charges.py`, and those of static multi-solitons and bound states in `code/thimbles/charges_multi.py`.
 
 ::: {#cnj-missing-charge}

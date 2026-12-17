@@ -1,0 +1,35 @@
+PASS  sine change of basis B is orthogonal
+PASS  B diagonalises the Dirichlet Laplacian with lambda_j
+PASS  2 + lambda_j = 1/r_j + r_j
+PASS  K h = rho h with rho = prod sqrt(r_j lambda_j) = 0.489042784626
+PASS  <C(u),C(v)> = exp(u.v): 0.603505575427-0.000000000000j vs 0.603505575427
+PASS  K C(v) = rho C(r v)
+PASS  charge shift: e^{iq.x} C(v) = exp(-v.p - |p|^2/2) C(v+p), p_j = (Bq)_j/sqrt(kappa_j)
+PASS  slab matrix element, 8 random lists of (charge, gap): max rel.err 3.0e-15
+PASS  these matrix elements are strictly positive reals (real u, v)
+PASS  |X| <= b = 1.00 pointwise
+PASS  k=1 l=0: b_0 = ||V0||^k exp(u.D_k v) (free element), rel.err 2.2e-16
+PASS  k=1 l=1: b_l = ordered sum/(2^l l!) = 0.581552430455, numeric 0.581552430455-1.8e-17i, rel.err 3.8e-16
+PASS  k=1 l=1: every summand is > 0 (smallest 7.930e-02)
+PASS  k=1 l=2: b_l = ordered sum/(2^l l!) = 0.242570819556, numeric 0.242570819556-6.9e-17i, rel.err 4.5e-16
+PASS  k=1 l=2: every summand is > 0 (smallest 5.082e-03)
+PASS  k=1: partial sum of b_l (l<=12) vs f(1/2): 1.614982347 vs 1.614982347
+PASS  k=1: |b_l| <= M 2^-l with M = max_|zeta|=1 |f| = 3.727776
+PASS  k=1: D(1/R)^k = V_a^k with V_a = e^b c0 T_a (the e^b cancels e^-b in T_a's multiplier), rel.err 2.8e-16
+PASS  k=2 l=0: b_0 = ||V0||^k exp(u.D_k v) (free element), rel.err 1.3e-15
+PASS  k=2 l=1: b_l = ordered sum/(2^l l!) = 1.007268709414, numeric 1.007268709414-4.0e-18i, rel.err 4.0e-18
+PASS  k=2 l=1: every summand is > 0 (smallest 7.532e-02)
+PASS  k=2 l=2: b_l = ordered sum/(2^l l!) = 0.831415995201, numeric 0.831415995201-1.9e-16i, rel.err 7.1e-16
+PASS  k=2 l=2: every summand is > 0 (smallest 5.228e-03)
+PASS  k=2: partial sum of b_l (l<=12) vs f(1/2): 3.206345087 vs 3.206345212
+PASS  k=2: |b_l| <= M 2^-l with M = max_|zeta|=1 |f| = 17.128203
+PASS  k=2: D(1/R)^k = V_a^k with V_a = e^b c0 T_a (the e^b cancels e^-b in T_a's multiplier), rel.err 1.5e-16
+PASS  k=3 l=0: b_0 = ||V0||^k exp(u.D_k v) (free element), rel.err 1.1e-14
+PASS  k=3 l=1: b_l = ordered sum/(2^l l!) = 1.236503256331, numeric 1.236503256331+1.1e-15i, rel.err 2.0e-15
+PASS  k=3 l=1: every summand is > 0 (smallest 6.201e-02)
+PASS  k=3 l=2: b_l = ordered sum/(2^l l!) = 1.525918499003, numeric 1.525918499003+1.3e-16i, rel.err 1.2e-15
+PASS  k=3 l=2: every summand is > 0 (smallest 4.323e-03)
+PASS  k=3: partial sum of b_l (l<=12) vs f(1/2): 5.999288462 vs 5.999307923
+PASS  k=3: |b_l| <= M 2^-l with M = max_|zeta|=1 |f| = 74.846576
+PASS  k=3: D(1/R)^k = V_a^k with V_a = e^b c0 T_a (the e^b cancels e^-b in T_a's multiplier), rel.err 7.4e-16
+ALL PASS

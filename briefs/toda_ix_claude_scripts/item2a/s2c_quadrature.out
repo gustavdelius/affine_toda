@@ -1,0 +1,5 @@
+m=16: max |<C(u),C(v)> - exp(u.v)| = 2.20e-03
+m=24: max |<C(u),C(v)> - exp(u.v)| = 5.93e-06
+m=32: max |<C(u),C(v)> - exp(u.v)| = 1.17e-08
+m=40: max |<C(u),C(v)> - exp(u.v)| = 1.87e-11
+PASS Nx=4 Gram error falls with grid refinement (s2b (f) FAIL is quadrature resolution at m=16)

@@ -120,6 +120,8 @@ $$ {#eq-serre-obstruction}
 For non-adjacent nodes, $b_ib_j=b_jb_i$.
 :::
 
+**Formal proof.** Complete. `Toda.Serre.serre_obstruction` and `Toda.Serre.nonadjacent` in `lean/affine_toda/TodaExact/Serre.lean` prove both assertions from the Drinfeld–Jimbo relations for $q\ne0$ and $q-q^{-1}\ne0$. The same file gives the exact vanishing criterion. The coefficients and shifts may vanish.
+
 ::: {.proof}
 Write $b_i=e_i+\varphi_i+\hat\epsilon_ik_i$ with $\varphi_i=c_if_ik_i$. For $a_{ij}=-1$ we have $k_ie_j=q^{-1}e_jk_i$, $k_i\varphi_j=q\varphi_jk_i$, $\varphi_ie_j=q^{-1}e_j\varphi_i$, and $k_ie_i=q^2e_ik_i$, $k_i\varphi_i=q^{-2}\varphi_ik_i$, $\varphi_ie_i=q^2e_i\varphi_i-q^2D_i$ with $D_i=c_i(k_i^2-1)/(q-q^{-1})$. $F_{ij}(b_i,b_j)$ is linear in $b_j$; take its three terms in turn.
 
@@ -163,6 +165,8 @@ Checked in `code/qsp_checks.py`. The "only if" direction can be proved for the v
 ## One-dimensional modules
 **[Proposition, sketch]** (i) Let $\hat g$ be simply laced with connected Dynkin diagram and at least one pair of adjacent nodes with $a_{ij}=-1$, and let $\hat\epsilon$ satisfy the condition of consequence 2, with $c_j=q^{-1}$. Then every one-dimensional $B_{\hat\epsilon}$-module has $\beta=0$ or $\beta_j^2=\epsilon_*^2$ for all $j$. (ii) For sine-Gordon every $(\beta_0,\beta_1)$ is allowed. (iii) **[Numerical]** In the $a_2$ and $a_3$ vector representations, $V(y)$ has no one-dimensional $B_0$-submodule for any $y$. For $s=\pm1$ it has exactly one, $\mathbb C_{\hat\epsilon}$ itself ($\beta=\hat\epsilon$), at $y^{n+1}=s(-q)^{(n+1)/2}$, with $(-q)^{1/2}=e^{-i\pi\omega/2}$ as in (-@eq-an-k-matrix). For $s=+1$ this includes $\theta=-i\pi/2$.
 :::
+
+**Formal proof.** Partial. `Toda.Serre.character_values` in `lean/affine_toda/TodaExact/Serre.lean` proves (i) by propagating the scalar relations along a connected diagram. It assumes each vertex has a neighbour.
 
 ::: {.proof}
 (i) On a one-dimensional module, (-@eq-serre-obstruction) without the $k$-term becomes $(2-[2])\beta_i^2\beta_j=\beta_j$, that is $\beta_j\big((1-q)(1-q^{-1})\beta_i^2-1\big)=0$. Propagate along the diagram as in consequence 2. (ii) The q-Dolan–Grady relations (-@eq-q-dolan-grady) are identically satisfied by commuting numbers. (iii) Conjugate $V(y)$ by ${\rm diag}(y^i)$, so that the generators of nodes $1,\dots,n$ no longer depend on $y$. A one-dimensional submodule is a common eigenvector of these, and it lies in the joint kernel of their commutators. For each such vector, $b_0v=\beta_0v$ is linear in $(z,z^{-1},\beta_0)$ with $z=y^{n+1}$. Solved in `code/qsp_checks.py`.

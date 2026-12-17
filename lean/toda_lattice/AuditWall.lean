@@ -1,0 +1,33 @@
+import DiagonalGreen
+
+#print axioms Toda.Cluster.Geometry.nonneg
+#print axioms Toda.Cluster.Geometry.tight_pair
+#print axioms Toda.Cluster.Geometry.laminar
+#print axioms Toda.Cluster.Geometry.unit_unique
+#print axioms Toda.Cluster.Geometry.partition
+#print axioms Toda.Cluster.Geometry.nth_mono
+#print axioms Toda.Cluster.Geometry.grow
+#print axioms Toda.Cluster.Geometry.tightness
+#print axioms Toda.Cylinder.Mode.wall_pos
+#print axioms Toda.Cylinder.Mode.kernel_wall
+#print axioms Toda.Cylinder.Mode.wall_sum
+#print axioms Toda.Cylinder.Mode.band
+#print axioms Toda.Cylinder.Mode.low_wall
+#print axioms Toda.Cylinder.Mode.part_wall
+#print axioms Toda.Cylinder.Mode.wall_bound
+#print axioms Toda.Cylinder.Mode.image_log
+#print axioms Toda.Cylinder.Mode.image_bound
+#print axioms Toda.Cylinder.Mode.clearance_ge
+#print axioms Toda.Cylinder.Mode.diagonal_upper
+#print axioms Toda.Cylinder.Mode.sinh_ratio
+#print axioms Toda.Cylinder.Mode.sinh_eta_le
+#print axioms Toda.Cylinder.Mode.mode_lower
+#print axioms Toda.Cylinder.Mode.wall_exp
+#print axioms Toda.Cylinder.Mode.diagonal_error
+#print axioms Toda.Cylinder.Mode.diagonal_part
+#print axioms Toda.Cylinder.Mode.diagonal_nonneg
+#print axioms Toda.Cylinder.Mode.harmonic_band
+#print axioms Toda.Cylinder.Mode.diagonal_band
+#print axioms Toda.Cylinder.Mode.diagonal_log
+#print axioms Toda.Cylinder.Mode.diagonal_half
+#print axioms Toda.Cylinder.Mode.diagonal_lower

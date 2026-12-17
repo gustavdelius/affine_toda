@@ -62,6 +62,8 @@ form a basis of $\mathcal R(\lambda_0)$ made of Jordan chains: $(\mathcal A-\lam
 
 :::
 
+**Formal proof.** Partial. `Toda.WeakDomain.jordan_chains` in `lean/affine_toda/TodaProof/WeakRoots.lean` proves spanning, independence and the dimension formula for the weak $H^2$ operator. It assumes exponential approach to the free potential and analytic channel data with two spatial derivatives. `Toda.Domain.chain_neutral` in `lean/affine_toda/TodaAnalysis/Domain.lean` proves self-orthogonality for a symmetric potential. For a regular cyclic one-soliton, `Toda.Modal.physical` in `lean/affine_toda/TodaContinuum/Jordan.lean` proves that imposing the sum-zero constraint preserves the weak root space.
+
 ::: {.proof}
 **Step 1: the chains exist and lie in $L^2$.**
 
@@ -97,6 +99,8 @@ Without the species-diagonal assumption, the same proof applies with $\psi_c-\su
 - the product $X_\mu=\prod_{c:\,m_c=\mu}X_c$ over a mass level has neither a zero nor a pole at $k=0$.
 
 :::
+
+**Formal proof.** Partial. `Toda.Wronskian.transmission` in `lean/affine_toda/TodaSpectral/Wronskian.lean` proves reciprocity for $k\ne0$ from the incoming and outgoing asymptotics of the waves and their derivatives. `Toda.Threshold.opposite`, `Toda.Threshold.self_limit` and `Toda.Threshold.level_regular` in `lean/affine_toda/TodaSpectral/Threshold.lean` give the threshold statements for meromorphic factors satisfying reciprocity. The self-conjugate value is the limit after removal of a possible singularity.
 
 ::: {.proof}
 The Wronskian $W(\psi_b(k),\psi_{\bar b}(-k))$ is constant. It equals $-2ik$ at $-\infty$ and $-2ik\,X_b(k)X_{\bar b}(-k)$ at $+\infty$. Compare orders at $k=0$; the channels of a mass level pair up as $(c,\bar c)$.
@@ -155,6 +159,10 @@ on the physical sheet $\mathbb C\setminus[m_1^2,\infty)$. @thm-hirota-factorizat
 
 :::
 
+**Formal proof.** Partial. `Toda.ProdDet.chapter_product` in `lean/affine_toda/TodaProduct/Chapter.lean` proves the convergent eigenvalue product with algebraic multiplicities and its analyticity off the free cut. `Toda.Mult.chapter_count` in `lean/affine_toda/TodaMultiplicity/Result.lean` proves part 1 given the local factorization. Both use trace-class and Hilbert–Schmidt estimates at one free resolvent point. `Toda.Fred.net_theorem` in `lean/affine_toda/TodaFredholm/Result.lean` gives both heat formulas and spectral nonnegativity with the rational channel hypotheses of parts 2 and 3, respectively.
+
+**Scope of the formal proof.** The abstract proof takes $Q$ trace class and $V_2R_0$ and $R_0V_1$ Hilbert–Schmidt at the chosen point. `Toda.ProdDet.determinant` in `lean/affine_toda/TodaProduct/Result.lean` proves the product formula for any trace-class operator on a separable complex Hilbert space. The eigenvalues need no analytic labelling. For a regular $a_n^{(1)}$ one-soliton, `Toda.Generation.soliton_exists` and `Toda.Generation.vacuum_exists` in `lean/affine_toda/TodaGeneration/Existence.lean` construct the two heat evolutions. `Toda.Generation.continuum` and `Toda.Generation.error_function` in `lean/affine_toda/TodaGeneration/Result.lean` give the two traces, and `Toda.Sheet.nonnegative` in `lean/affine_toda/TodaSheet/Spectrum.lean` gives the spectral bound.
+
 ::: {.proof}
 ## part 1
 1. The function $d$ is analytic off $[m_1^2,\infty)$. There $I+Q(\lambda)$ fails to be invertible exactly at the eigenvalues of $\mathcal A$: if $(I+Q)\phi=0$ with $\phi\ne0$, then $u=R_0V_1\phi$ satisfies $(\mathcal A-\lambda)u=0$ and $V_2u=-\phi\ne0$ (Birman–Schwinger). Where $I+Q$ is invertible, the Konno–Kuroda formula $R=R_0-R_0V_1(I+Q)^{-1}V_2R_0$ gives the resolvent (multiply out, using the second resolvent identity $R=R_0-R_0V_1V_2R$), and cyclicity of the trace gives $d'/d=\operatorname{tr}(R_0-R)$.
@@ -192,6 +200,8 @@ on the physical sheet $\mathbb C\setminus[m_1^2,\infty)$. @thm-hirota-factorizat
 
 *Numerical checks.* Fourier-grid heat traces agree with part 2 to four decimals for the $c_n^{(1)}$ solitons with $n\le4$ (@prp-cn-threshold-blocks; `code/oneloop/cn_heat_check.py`), and to $10^{-6}$ for the $a_3^{(1)}$ soliton $a=1$, where single channels have threshold zeros (`code/hirota/heat_a3.py`). For $a_3^{(1)}$ part 3 gives the closed form $(1+e^{-2t})\operatorname{erf}\sqrt{2t}$. Part 3 agrees with Fourier-grid heat traces at $t=0.3,0.6,1,1.5$ for solitons of $a_4^{(1)}$, $c_3^{(1)}$, $d_4^{(1)}$, $b_3^{(1)}$, $g_2^{(1)}$ and $f_4^{(1)}$, to between $4\times10^{-12}$ and $7\times10^{-8}$ on grids of 768 points (`code/oneloop/heat_trace_checks.py --grid 768`, output `heat_trace_grid.log`). The isolated cluster of multiplicity 4 at $\lambda=\tfrac32$ in $b_3^{(1)}$ and $g_2^{(1)}$ is included. Outside affine Toda theory, for the $\phi^4$ kink with $X=\frac{z-1}{z+1}\cdot\frac{z-1/2}{z+1/2}$, part 3 agrees with the grid to $2\times10^{-12}$ and the Jost function equals $X$ to $3\times10^{-14}$ (`code/oneloop/phi4_check.py`).
 
+**Numerical checks.** For part 2, `code/check_orientation.py` compares the contour integral with the sum of residues and the real momentum integral, including a cancelling zero and pole. For part 3, `code/check_well.py` computes the relative heat trace from two finite-difference spectra on the same interval.
+
 **Why no special treatment is needed at embedded eigenvalues and thresholds.** In step 5 of the proof of part 2, each level is unfolded onto its own $k$-plane. A zero of $X_\mu$ at an energy embedded in the continuum of a lower level $\nu$, or at the threshold $\nu^2$, sits at $k_\mu=-i\mu w$ with $w>0$, an interior point of the level-$\mu$ half-plane, so it gives an ordinary residue. Only the level's own threshold $k_\mu=0$ lies on the contour, and there $X_\mu$ is regular and nonzero by @hyp-X2. For a single channel with $X_b(0)=0$ the integrand has a $1/k$ singularity at $k=0$. This is why the channels must be grouped into levels.
 
 ::: {#hyp-H}
@@ -217,6 +227,8 @@ This is the form of the fluctuation solutions obtained by linearizing a Hirota t
 Consequently, part 1 of @prp-net-count holds unconditionally for such solitons. The algebraic multiplicity of every isolated fluctuation eigenvalue is the net order (zeros minus poles) of $\prod_bX_b$.
 
 :::
+
+**Formal proof.** Partial. `Toda.Jost.factor` in `lean/affine_toda/TodaFluctuation/JostFactor.lean` proves the Wronskian identity for nonreal spectral parameter. `Toda.Green.compact_frame` in `lean/affine_toda/TodaContinuum/GreenResult.lean` gives the continuum comparison for a compactly supported perturbation. For regular $a_n^{(1)}$ one-solitons, `Toda.Det.fredholm` and `Toda.Det.continued` in `lean/affine_toda/TodaDet/Result.lean` prove the determinant identity on the physical sheet, taking a limit of the product at cancelling poles. The general passage from @hyp-H to the determinant identity remains open in Lean.
 
 ::: {.proof}
 1. The Wronskian $W(\psi_b^-,\psi_d^+)$ is independent of $x$. For large $x$ it equals $e^{(\kappa_b-\kappa_d)x}F(x)$. Here $F(x)=\sum_rf_re^{-rx}$ is the convergent expansion of a rational function of the $E_i$, running over a discrete set of exponents $r\ge0$, and $f_0=-(\kappa_b+\kappa_d)X_b\,u_b^{\mathsf T}u_d$.
@@ -258,6 +270,8 @@ Explicitly, the channel-$b$ solution has components $f_j=e^{ikx}\big(\omega^{jb}
 
 :::
 
+**Formal proof.** Complete for regular cyclic one-solitons of every rank and species. `Toda.Cyclic.bound_iff` in `lean/affine_toda/TodaFluctuation/CyclicSigns.lean` gives the $L^2$ criterion. The same file treats growth and resonance. `Toda.Cyclic.growing_pole` and `Toda.Cyclic.threshold` in `lean/affine_toda/TodaFluctuation/CyclicOrder.lean` give the compensating pole and the two threshold orders. `Toda.Net.isolated_net_count` in `lean/affine_toda/TodaNet/Isolated.lean` proves part 2 on the physical subspace. `Toda.Sheet.isolated` in `lean/affine_toda/TodaSheet/Spectrum.lean` and `Toda.Net.classification` in `lean/affine_toda/TodaNet/Count.lean` give the converse. In the example, `Toda.Cyclic.a4_collision` in `lean/affine_toda/TodaFluctuation/CyclicEnergy.lean` gives the orders $+1$ and $-1$ at $5m^2/4$, and `Toda.Sheet.a4_spectrum` in `lean/affine_toda/TodaSheet/Levels.lean` shows that only the zero mode lies below threshold.
+
 ::: {.proof}
 ## part 1
 1. At the zero, the channel-$b$ solution is $f_j=e^{\kappa x}\omega^{jb}/(1+\omega^{ja}E)$.
@@ -289,6 +303,8 @@ $$
 
 :::
 
+**Formal proof.** Partial. `Toda.Folded.spectral_order` in `lean/affine_toda/TodaFluctuation/FoldThreshold.lean` gives the double zero in $\lambda$. `Toda.Pair.threshold_block` in `lean/affine_toda/TodaFluctuation/ThresholdBlock.lean` proves self-orthogonality, constructs the associated solution and rules out any $L^2$ solution of the inhomogeneous equation for that eigenvector. `Toda.Folded.profile_deriv` and `Toda.Folded.lambda_deriv` in `lean/affine_toda/TodaFluctuation/FoldProfile.lean` distinguish the two derivatives in the proof below. `Toda.Folded.modeTangent_right` in `lean/affine_toda/TodaFluctuation/FoldMode.lean` gives the limiting vector. This calculation requires regular background $\tau$-functions. It does not give the heat trace in the invariant sector.
+
 ::: {.proof}
 ## part 1
 At $\vartheta_b=\pi/2$, $\cos(\vartheta_a\mp\vartheta_b)=\pm\sin\vartheta_a$, so the two zeros of $X_n$ coincide. Also $m_n^2\cos^2\!\vartheta_a=4m^2\cos^2(\pi a/2n)=m_{n-a}^2$.
@@ -299,8 +315,8 @@ At $\vartheta_b=\pi/2$, $\cos(\vartheta_a\mp\vartheta_b)=\pm\sin\vartheta_a$, so
 ## part 2
 1. In both $a_{2n-1}^{(1)}$ factors the zero at $z_0=\sin\vartheta_a$ is simple. At $z_0$ only the first term of the linearized three-soliton numerator survives, so $\psi_n=e^{\kappa_0x}\sum_j\vec\alpha_j(-1)^j/\tau_j$.
 2. This decays like $e^{\kappa_0x}$ at $-\infty$. At $+\infty$ it decays like $e^{(\kappa_0-2m_a)x}$, and $\kappa_0=m_n\sin\vartheta_a=m_a$. Self-orthogonality follows from the identity $\langle\psi,\psi\rangle=\lim_{L\to\infty}W(\partial_\lambda\psi_n,\psi)(L)$, because the tail of $\partial_\lambda\psi_n$ is bounded while $\psi$ decays.
-3. Differentiating at $z_0$ gives $\partial_\kappa\psi_n=x\,\psi_n+e^{\kappa_0x}\sum_j\vec\alpha_j(-1)^j\big(\omega^{ja}A_1'+\omega^{-ja}A_2'\big)E/\tau_j$, with $A_1'=A_2'=1/(2\sin\vartheta_a)\ne0$.
-4. As $x\to+\infty$, $E/\tau_j\sim e^{-m_ax}/\cos^2\!\vartheta_a$. So the second term tends to a constant multiple of $\sum_j\vec\alpha_j(-1)^j\cos(\pi ja/n)$, which is the $\sigma$-invariant channel-$(n-a)$ vector.
+3. Each factor is $(\kappa-m_a)/(\kappa+m_a)$. Differentiating at $\kappa_0=m_a$ gives $\partial_\kappa\psi_n=x\,\psi_n+e^{\kappa_0x}\sum_j\vec\alpha_j(-1)^j\big(\omega^{ja}A_1'+\omega^{-ja}A_2'\big)E/\tau_j$, where the primes denote $\kappa$ derivatives, so $A_1'=A_2'=1/(2m_a)$. Since $\kappa^2=m_n^2-\lambda$, the associated solution is $\partial_\lambda\psi_n=-(2m_a)^{-1}\partial_\kappa\psi_n$ at the zero.
+4. As $x\to+\infty$, $E/\tau_j\sim e^{-m_ax-\xi}/\cos^2\!\vartheta_a$. So the second term of $\partial_\kappa\psi_n$ tends to a nonzero multiple of $\sum_j\vec\alpha_j(-1)^j\cos(\pi ja/n)$, which is the $\sigma$-invariant channel-$(n-a)$ vector.
 5. Any $L^2(\mathbb R_-)$ solution at $\lambda_0$ is a combination of closed-channel solutions $\psi_c(\lambda_0)$. Their $+\infty$ exponents are $\kappa_c-jm_a$ with $j\in\{0,1,2\}$. An exponent of zero requires $\kappa_c(\lambda_0)=m_a$, which means $m_c^2=m_a^2+m_{n-a}^2=m_n^2$, so $c=n$. But the rate-zero coefficient of $\psi_n(\lambda_0)$ is proportional to $A_1(z_0)$ and $A_2(z_0)$, which vanish. So the constant tail cannot be removed.
 
 :::
@@ -334,6 +350,8 @@ because $\sum_jn_j\vec\alpha_j=0$. Consider a static soliton that is either a si
 4. **[Theorem, given 3]** No $X_{ab}$ has a zero or a pole at real $k\ne0$. So static solitons have no spectral singularities.
 
 :::
+
+**Formal proof.** Partial. `Toda.Cyclic.scattering_solution` in `lean/affine_toda/TodaFluctuation/CyclicBridge.lean` gives the cyclic one-soliton wave away from the transmission pole. `Toda.Pair.solution` in `lean/affine_toda/TodaFluctuation/BridgePair.lean` constructs the last-channel wave for the regular coincident pair used in the $c_n^{(1)}$ example. This leaves the general argument for the $d$ and $e$ families and their foldings under @hyp-D open in Lean.
 
 ::: {.proof}
 ## part 1

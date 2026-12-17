@@ -31,7 +31,7 @@ Checks, one PASS, FAIL or WARN line each; exit status 1 on any FAIL:
      list is updated. Section ids are allowed; their labels are not checked.
   7. every script path cited as inline code resolves. A code span counts as a
      script citation when its first whitespace-delimited token ends in ".py" or
-     starts with code/, foundations_code/ or soliton_rmatrix_code/.
+     starts with code/, lean/, foundations_code/ or soliton_rmatrix_code/.
      The token must name an existing file, or an existing directory if it ends
      in "/", relative to the repository root or to code/ (the rule of
      script-links.lua, which turns such spans into GitHub links).
@@ -74,7 +74,7 @@ STATUS = re.compile(r'\*\*\[((?:%s)\b[^\]\n]*)\]\*\*' % '|'.join(STATUS_WORDS))
 FENCE = re.compile(r'^(```|~~~).*?^\1', re.S | re.M)
 INLINE_CODE = re.compile(r'`[^`\n]*`')
 CODE_SPAN = re.compile(r'(?<!`)`([^`\n]+)`(?!`)')
-SCRIPT_DIRS = ('code/', 'foundations_code/', 'soliton_rmatrix_code/')
+SCRIPT_DIRS = ('code/', 'lean/', 'foundations_code/', 'soliton_rmatrix_code/')
 ORIGINAL_RESULTS = 'appendices/E-original-results.qmd'
 
 

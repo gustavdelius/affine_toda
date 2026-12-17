@@ -1,0 +1,14 @@
+Wick activities [3.65406791 0.98575392 3.65406791 0.98575392] B = 9.279643650863925
+series K=9: 347.323616288848
+series K=14: 347.323626909135
+series K=20: 347.323626909135
+series K=26: 347.323626909135
+Gauss-Hermite nq=24: 302.337365076495-5.7e-14i
+Gauss-Hermite nq=48: 343.040636621110+5.7e-14i
+Gauss-Hermite nq=96: 347.306088074243-5.7e-14i
+Gauss-Hermite nq=160: 347.323608593484+5.7e-14i
+Gauss-Hermite nq=240: 347.323626902086+0.0e+00i
+PASS converged quadrature (240^2) = converged series (K=26): identity holds for case A 347.323626902086 vs 347.323626909135
+PASS 24-node quadrature reproduces the old trace side 302.337... 302.337365076495
+PASS K=9 truncation reproduces the old series value 347.3236... 347.323616288848
+relative errors: old trace side -0.12952260758352874  old series -3.0577496756833966e-08

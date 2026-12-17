@@ -1,0 +1,9 @@
+--- case A: N=1 slices, 2 interior sites, P=1.0, charges=[1.5556349186104048, -1.437602170282168], z*w=[1.630969097075427, 0.4949747468305833], quad 24^2
+PASS [A] diagonal Green function independent of lattice time max dev 0.0e+00
+PASS [A] B = N*b (same Wick multiplier on every slice) B=9.2796436509
+PASS [A] ordered-word series (pairs k!=l) = occupation regrouping, orders 0..3 rel dev 3.0e-16
+      Xi (occupation<= 9) = 347.323616288851; change from K-1: 2.4e-04; ordered partial sum to n=5: 126.5008620958
+PASS [A] Xi >= 1 with all terms positive 
+PASS [A] |half multiplier| of T equals the split-gas half multiplier 
+PASS [A] quadrature Tr K^N vs Gaussian determinant 1.000000000000 vs 1.000000000000
+FAIL [A] (i) e^B Tr T^N / Tr K^N = Xi_a (series) trace side 302.337365076495+0.0e+00i, series 347.323616288851

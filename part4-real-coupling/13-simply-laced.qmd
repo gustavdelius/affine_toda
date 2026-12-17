@@ -46,6 +46,8 @@ $$
 S_{ab}(\theta)=\prod_{\substack{p=\lvert a-b\rvert+1\\\text{step }2}}^{a+b-1}\{p\} .
 $$ {#eq-an-smatrix}
 
+**Formal proof.** Complete for unitarity, crossing and coupling duality of (-@eq-an-smatrix). `Toda.LeeYang.Particle.unitarity`, `Toda.LeeYang.Particle.crossing` and `Toda.LeeYang.Particle.duality` in `lean/affine_toda/LeeYang/Particle.lean` treat the finite product for arbitrary rank. Unitarity and crossing are identities of meromorphic functions, including at coincident zeros and poles.
+
 **Example: $a_2^{(1)}$.** There are two particles of equal mass, $2$ being the antiparticle of $1$, and
 
 $$

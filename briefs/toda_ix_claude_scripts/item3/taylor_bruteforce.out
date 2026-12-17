@@ -1,0 +1,15 @@
+PASS  k=1 l=1: f^(l)(0)=-14.1563721708+42.2191919382j  ordered=-14.1563721708+42.2191919382j  rel.err=4.3e-16  time-row regrouping rel.err=4.3e-16
+PASS  k=1 l=2: f^(l)(0)=-72.8939178936-122.5718822773j  ordered=-72.8939178936-122.5718822773j  rel.err=2.2e-16  time-row regrouping rel.err=2.2e-16
+PASS  k=1 l=3: f^(l)(0)=301.0192394838-212.1124575079j  ordered=301.0192394838-212.1124575079j  rel.err=7.7e-16  time-row regrouping rel.err=7.7e-16
+PASS  k=2 l=1: f^(l)(0)=-1.2137868912+187.0293064195j  ordered=-1.2137868912+187.0293064195j  rel.err=7.7e-16  time-row regrouping rel.err=7.7e-16
+PASS  k=2 l=2: f^(l)(0)=-1028.7553954077-471.7720303564j  ordered=-1028.7553954077-471.7720303564j  rel.err=6.8e-16  time-row regrouping rel.err=4.7e-16
+PASS  k=2 l=3: f^(l)(0)=3659.1189812931-2960.3892496358j  ordered=3659.1189812931-2960.3892496358j  rel.err=2.5e-15  time-row regrouping rel.err=1.6e-15
+PASS  k=3 l=1: f^(l)(0)=795.7874923592+625.2907385790j  ordered=795.7874923592+625.2907385790j  rel.err=7.9e-16  time-row regrouping rel.err=7.9e-16
+PASS  k=3 l=2: f^(l)(0)=-2130.2689116246+1205.7487941378j  ordered=-2130.2689116246+1205.7487941378j  rel.err=2.2e-15  time-row regrouping rel.err=2.0e-15
+PASS  k=1: sum_l f^(l)(0)/(2^l l!) = f(1/2), rel.err 1.3e-16
+PASS  k=1: max_l |b_l| / (M 2^-l) = 0.2615 <= 1
+PASS  k=2: sum_l f^(l)(0)/(2^l l!) = f(1/2), rel.err 4.8e-15
+PASS  k=2: max_l |b_l| / (M 2^-l) = 0.1992 <= 1
+PASS  k=3: sum_l f^(l)(0)/(2^l l!) = f(1/2), rel.err 2.9e-15
+PASS  k=3: max_l |b_l| / (M 2^-l) = 0.1441 <= 1
+ALL PASS

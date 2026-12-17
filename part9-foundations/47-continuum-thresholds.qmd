@@ -22,13 +22,19 @@ $$
 \beta^2_{\rm UV}(\hat g)=\min_S\ \frac{8\pi(\lvert S\rvert-1)}{\sum_{k\in S}\lvert\vec\alpha_k\rvert^2-\lvert\sum_{k\in S}\vec\alpha_k\rvert^2},
 $$
 
-where the minimum runs over clusters with a positive denominator. Some values:
+where the minimum runs over clusters with a positive denominator.
+
+**Attainment.** The denominator is at most $2\lvert S\rvert$. Thus the ratio is at least $4\pi(1-1/\lvert S\rvert)\ge2\pi$. A pair with inner product at most $-1$ gives a value at most $4\pi$. If no value lies below $4\pi$, that pair attains the minimum. Otherwise choose a value $c<4\pi$. Every cluster with ratio at most $c$ has $\lvert S\rvert\le4\pi/(4\pi-c)$. Only finitely many multisets of the species have this size or less. The script `code/check_toda_lean.py` checks this argument in `lean/toda_lattice/Minimum.lean`.
+
+Some values follow.
 
 - For a pair $(\vec\alpha_i,\vec\alpha_j)$ with $\vec\alpha_i\cdot\vec\alpha_j<0$ the bound is $4\pi/\lvert\vec\alpha_i\cdot\vec\alpha_j\rvert$.
 - For $a_1^{(1)}$ the pair $(\vec\alpha,-\vec\alpha)$ gives $2\pi$. This is the familiar sine-Gordon bound $\beta_{\rm SG}^2<4\pi$, since $\beta_{\rm SG}^2=2\beta^2$.
 - For simply-laced $\hat g$ the full neutral cluster $\sum_jn_j\vec\alpha_j=0$ gives $4\pi(h-1)/h$, and this is the minimum. A cluster whose net charge is not a multiple of $\sum_jn_j\vec\alpha_j$ has $\lvert\sum_k\vec\alpha_k\rvert^2\ge2$, which gives a bound of at least $4\pi$; a cluster with net charge zero is $k$ copies of the full neutral cluster and gives $4\pi(1-1/kh)$. An enumeration of clusters of up to 7 roots confirms the minimum for $a_1^{(1)}$, $a_2^{(1)}$, $a_3^{(1)}$ and $d_4^{(1)}$ (`code/figures/ch47_f32_collapse_thresholds.py`).
 - For every non-simply-laced $\hat g$, twisted or untwisted, the minimum is $4\pi$. A longest root and any neighbour attain it, since their inner product is $-1$; for $b_n^{(1)}$ the full neutral cluster attains it too. To see that no cluster does better, write the bound $8\pi(\lvert S\rvert-1)/D(S)\ge4\pi$ as $\lvert\sum_k\vec\alpha_k\rvert^2\ge2-\sum_k(2-\lvert\vec\alpha_k\rvert^2)$, and note that a root that is not longest has $\lvert\vec\alpha\rvert^2\le1$. If $S$ contains two such roots, the right-hand side is at most $0$. If it contains none, $\sum_k\vec\alpha_k$ lies in the even lattice spanned by the longest roots, and it is non-zero because the labels $n_j$ of the shorter roots are positive. If it contains exactly one, $\vec\alpha_s$, write $\sum_k\vec\alpha_k=\vec\alpha_s+\vec v$. Then $c=-\vec\alpha_s\cdot\vec v$ is an integer, and $\lvert\vec v\rvert^2\ge\max(2,c^2)\ge2c$ for $\vec v\ne0$, so $\lvert\vec\alpha_s+\vec v\rvert^2\ge\lvert\vec\alpha_s\rvert^2$. An enumeration of clusters confirms the value for every family up to rank 5 (`code/uv_thresholds.py`).
 - For every $\hat g\ne a_1^{(1)}$, $8\pi/3\le\beta^2_{\rm UV}\le4\pi$. The upper bound comes from a longest root and any neighbour, whose inner product is $-1$. For the lower bound, the denominator is at most $\sum_k\lvert\vec\alpha_k\rvert^2\le2\lvert S\rvert$, so clusters with $\lvert S\rvert\ge3$ give at least $4\pi(1-1/\lvert S\rvert)\ge8\pi/3$. Two distinct simple affine roots have $\lvert\vec\alpha_i\cdot\vec\alpha_j\rvert\le1$ unless $\vec\alpha_i=-\vec\alpha_j$, which happens only for $a_1^{(1)}$; two copies of one root give a negative denominator. In particular $\beta^2_{\rm UV}>2\pi$ for every algebra except $a_1^{(1)}$, where $\beta^2_{\rm UV}=2\pi$.
+
+**Formal proof of the two formulas.** The script `code/check_toda_lean.py` checks `lean/toda_lattice/RootThreshold.lean`. The inputs are the positive affine marks, their neutral relation and integrality of the scalar products with long roots. Deleting the affine node leaves independent roots. The proof in `lean/toda_lattice/AffineData.lean` uses this to show that all neutral multiplicities are proportional to the marks. In the simply-laced case a mark equal to one forces the proportionality factor to be an integer. In the mixed case a short root has squared length at most one. Adding any sum of long roots changes its squared length by an even integer, so the change is nonnegative. The same argument applied to zero gives the lower bound two for a nonzero sum of long roots. These arguments use the root data directly and require no enumeration by rank.
 
 With pointwise Wick ordering (@sec-wick-ordering-statement), Hepp-sector power counting shows that the continuum integrand of each term of (-@eq-coulomb-gas) is integrable near every *bulk* collapse exactly when $\beta^2<\beta^2_{\rm UV}$. In a Hepp sector the iterated integral at a node $S$ converges if and only if $2(\lvert S\rvert-1)>\frac{\beta^2}{4\pi}\big(\sum_{k\in S}\lvert\vec\alpha_k\rvert^2-\lvert\sum_{k\in S}\vec\alpha_k\rvert^2\big)$. @prp-uv-divergence gives the "only if" direction rigorously. @thm-cluster-bound gives the "if" direction, including the boundary layer for clusters near a Dirichlet wall. With a site-independent Wick constant even the one-charge term diverges for $\beta^2\ge2\pi$ (@prp-necessity).
 
@@ -91,6 +97,8 @@ Pointwise Wick ordering removes exactly the diagonal terms $k=l$; pairs $k\ne l$
 
 :::
 
+**Formal proof.** Complete: `Toda.Cluster.finite_volume_existence` in `lean/toda_lattice/Existence.lean` proves both parts, for any real vectors $\vec\alpha_j$ with $\lvert\vec\alpha_j\rvert^2\le2$ of which two have inner product at most $-1$. Its scope is described after @thm-window.
+
 Condition (-@eq-external-charge-condition) says that no cluster collapsing onto an external charge is divergent. Each ingredient of the proposition is necessary: @prp-necessity shows that part 1 fails for a site-independent Wick constant when $\beta^2\ge2\pi$, that $Z_\Lambda$ itself tends to zero, and that part 2 fails whenever (-@eq-external-charge-condition) is violated with $\lvert S\rvert=1$. @prp-uv-divergence shows that part 1 fails for $\beta^2\ge\beta^2_{\rm UV}$.
 
 ::: {#cnj-correlation-range}
@@ -106,9 +114,78 @@ The evidence for this conjecture is the sine-Gordon case ($a_1^{(1)}$), where it
 - **(G2)** $C_a(u_a,v_a)\to G_\Omega(x,y)$ whenever $u_a\to x$, $v_a\to y$ and $x\ne y$.
 - **(G3)** If $u$ is at lattice distance $m$ from the nearer Dirichlet row, then $C_a(u,u)\le\frac1{2\pi}\ln(2m)+K$. If moreover $m\le\min(N_x,N_t)/4$, then $C_a(u,u)\ge\frac1{2\pi}\ln m-K$.
 - **(G4)** $C_a(u,v)\le\frac1{4\pi}\ln\big(1+4d_ud_v/\max(\lvert u-v\rvert,a)^2\big)+K$, where $d_u$ is the distance from $u$ to the nearer Dirichlet row.
-- **(G5)** For the lattice ball $B$ of radius $\rho$ about $x$, $G_B(x,y)=\frac1{2\pi}\ln\frac{\rho}{\max(\lvert x-y\rvert,a)}+O(1)$ for $\lvert x-y\rvert\le\rho/2$, and $G_B(x,y)\le c$ for $\lvert x-y\rvert\ge\rho/2$.
+- **(G5)** Let $B$ be the lattice ball of radius $0<\rho\le\min(L_t,L_x)/4$ about $x$, restricted to interior sites. Then $G_B(x,y)\le\frac1{2\pi}\ln_+(\rho/\max(\lvert x-y\rvert,a))+O(1)$, where $\ln_+ u=\max(0,\ln u)$. For $\rho\ge a$, $\rho<d_x$ and $\lvert x-y\rvert\le\rho/2$, the reverse bound holds up to an additive constant.
 
-These follow from domain monotonicity, from the image formula on the half-cylinder (the half-plane Green function $\mathfrak a(u-\bar v)-\mathfrak a(u-v)$, with $\bar v$ the reflection of $v$ in the wall, plus summable periodic images), from comparison with a disc of radius $m$, and from the potential-kernel asymptotics $\mathfrak a(x)=\frac1{2\pi}\ln\lvert x\rvert+O(1)$ [@lawler2010, Thm 4.4.4, rescaled to $-\Delta$]. (G4) is the image bound $G(x,y)=\frac1{4\pi}\ln(1+4d_xd_y/\lvert x-y\rvert^2)$ for the half-plane, and (G5) is the standard asymptotics of Green functions of lattice balls [@lawler2010, Ch. 6].
+The restriction on $d_x$ in the lower bound matters. One lattice step from a wall, domain monotonicity and (G3) bound $G_B(x,x)$ uniformly even when $\rho/a$ tends to infinity. For the upper bound one can enlarge the domain to the full lattice ball. For the lower bound the ball already avoids the walls. The estimates then follow from the lattice potential kernel [@lawler2010, Thm 4.4.4 and Ch. 6], with the normalization for $-\Delta$. For $\rho<a$ the ball has only its centre. We give a separate proof of the first four estimates.
+
+### Fourier proof of (G1)–(G4)
+
+There is a direct proof for the periodic cylinder. Put $n=L_t/a$, $H=L_x/a$ and write $t,u$ for the integer time coordinates and $i,j\in\{1,\ldots,H-1\}$ for the space coordinates. Let $i_-=\min(i,j)$ and $i_+=\max(i,j)$. For $0\le k<n$ put $s_k=2\sin(\pi k/n)$ and $\eta_k=2\operatorname{arsinh}(s_k/2)$. Then
+$$
+C_a((t,i),(u,j))=\frac1n\sum_{k=0}^{n-1}
+\cos\left(\frac{2\pi k(t-u)}{n}\right)R_k(i,j),
+\qquad
+R_k(i,j)=\frac{\sinh(\eta_k i_-)\sinh(\eta_k(H-i_+))}
+{\sinh\eta_k\,\sinh(\eta_k H)}
+$$
+for $k>0$, with $R_0=i_-(H-i_+)/H$. Indeed, the time Laplacian has eigenvalue $s_k^2$ on this cosine. The difference equation for $R_k$ has diagonal $2+s_k^2=2\cosh\eta_k$ and off-diagonals $-1$. Substitution gives zero away from $j$, a unit source at $j$ and zero values at the walls. Summing the cosines gives $n$ times the time delta. This identifies the inverse in `lean/toda_lattice/FourierGreen.lean`.
+
+Pair the two ends of the frequency range, counting $k=n/2$ only once when $n$ is even. For $1\le k\le n/2$,
+$$
+0\le\frac{R_k(i,j)}n\le\frac{\exp(-\eta_k|i-j|)}{2ns_k}
+\le\frac1{4\pi k}+\frac1n .
+$$
+The first upper bound uses $2\sinh x\,\sinh y\le\sinh(x+y)$ for $x,y\ge0$ and $\sinh\eta_k\ge s_k$. The second follows from $\sin x\ge2x/\pi$ and $\sin x\ge x-x^3/6$ on $[0,\pi/2]$.
+
+Write $r$ for the physical separation. On either half of the frequency range let $S$ be the sum of the normalized cosine terms over any interval starting at $k=l\ge1$. Then
+$$
+|\sin(\pi(t-u)/n)|\,|S|\le\frac1{8l},
+\qquad |i-j|\,|S|\le\frac n l,
+\qquad r\,|S|\le\frac{2L_t}{l}.
+$$
+For the first bound, the entries of $R_k$ decrease with $s_k^2$ by comparison for the Dirichlet problem. Apply summation by parts to the cosine sum and use $s_k\ge4k/n$. For the second, $e^{\eta_k}\ge1+s_k$ gives $|i-j|\exp(-\eta_k|i-j|)\le1/s_k$. The resulting bound $n/(32k^2)$ sums by comparison with $n(1/k-1/(k+1))$. For the third, the shorter time separation is at most $(L_t/2)|\sin(\pi(t-u)/n)|$.
+
+Set $D=2L_t+L_x$. Sum the low modes up to $\lfloor D/\max(r,a)\rfloor$ using the harmonic series. The tail bounds control both remaining sums, and the zero mode costs at most $L_x/L_t$. This proves (G1) with $K=L_x/L_t+4+1/(2\pi)$.
+
+For (G2), let $X,Y$ be the limiting spatial coordinates and $\tau$ the shorter time separation. Write $X_-=\min(X,Y)$ and $X_+=\max(X,Y)$. At fixed $k>0$ both $\eta_k/a$ and $\sinh(\eta_k)/a$ tend to $\omega_k=2\pi k/L_t$. Thus the limit is the Dirichlet Green function in its time Fourier representation,
+$$
+G_\Omega=\frac{X_-(L_x-X_+)}{L_xL_t}
++\frac2{L_t}\sum_{k=1}^\infty\cos(\omega_k\tau)
+\frac{\sinh(\omega_k X_-)\sinh(\omega_k(L_x-X_+))}
+{\omega_k\sinh(\omega_k L_x)}.
+$$
+At distinct limiting points $r$ stays bounded away from zero. The bound on $r\,|S|$ therefore justifies passing from finite sums to the series even for $X=Y$. The Lean proof uses this series to define $G_\Omega$. The script `code/check_toda_lean.py` checks (G1) in `lean/toda_lattice/GreenLog.lean` and (G2) in `lean/toda_lattice/GreenLimit.lean`.
+
+For the wall estimates put $b=\min(d_u,d_v)$ and $\hat r=\max(r,a)$. Comparison with the zero mode gives $R_k(i,j)\le b/a$. On each half the modes up to $L_t/b$ thus cost at most one. Sum the remaining low modes up to $L_t/\hat r$ by the harmonic bound, and the tail as before. This gives
+$$
+C_a(u,v)\le\frac1{2\pi}\ln_+(b/\hat r)+K,\qquad K=L_x/L_t+8+1/(2\pi).
+$$
+Since $b^2\le d_ud_v$, this proves (G4) and the upper bound in (G3).
+
+For the lower bound take $i=j$ and $m=\min(i,H-i)$. Rewriting the hyperbolic sines as exponentials gives
+$$
+\frac1{2s_k}\le R_k(i,i)+1+\frac{e^{-\eta_k m}}{s_k}.
+$$
+Indeed $\sinh\eta_k\le s_k(1+s_k)$ and the two reflected exponentials in the numerator are at most $e^{-2\eta_km}$ each. Now $m e^{-\eta_km}\le1/s_k$ and $4k/n\le s_k\le2\pi k/n$. Hence
+$$
+m\left(\frac1{4\pi k}-\frac1n-\frac{R_k(i,i)}n\right)
+\le n\left(\frac1k-\frac1{k+1}\right).
+$$
+For $m\le n$ sum from $k=\lfloor n/m\rfloor+1$ to the end of each half. The error telescopes and costs at most one per half after division by $m$. Each harmonic sum is at least $\ln(m/4)-1$, also when the range is empty. Dropping the other non-negative modes proves (G3) with lower-bound constant $4+(1+\ln4)/(2\pi)$. The script `code/check_toda_lean.py` checks the proofs in `lean/toda_lattice/WallImage.lean` and `lean/toda_lattice/DiagonalGreen.lean`.
+
+### Lower bound off the diagonal
+
+Write $H(b,d)=\ln_+(b/d)/(2\pi)$ for $b\ge0$, $d>0$, and let $u,v$ now denote sites. Uniformly on the cylinder,
+$$
+C_a(u,v)=H(d_v,\hat r)+O(1).
+$$
+The upper bound was just proved. For the lower bound take $b=\min(d_v,L_t)$ and start from the diagonal at $v$. On each half keep the modes through $l=\lfloor L_t/\hat r\rfloor$, or the whole half if shorter. If $j$ is the last retained index (zero for the empty sum), the diagonal bound above, summed only to $j$ with $m$ replaced by $b/a$, gives at least
+$$
+\frac1{4\pi}\left(\ln\frac{(j+1)b}{2L_t}-1\right)-2.
+$$
+Here $j+1\ge L_t/(2\hat r)$. Moving the second site changes the sum by at most $1+\pi/4$. Indeed the spatial change in the unnormalized kernel is bounded by the number of lattice steps. This follows from the formula for $R_k$ using $\sinh y-\sinh x\le e^y(y-x)$ for $0\le x\le y$ and $\sinh z\,e^y\le\sinh(z+y)$ for $z,y\ge0$. For the cosine use $|1-\cos t|\le|t|$ and $R_k/n\le1/(8k)$. Thus each normalized term changes by at most $(1+\pi/4)r/L_t$. The tail bound costs at most two per half. Use non-negativity when $b\le\hat r$. Replacing $b$ by $d_v$ costs at most $H(L_x,L_t)$. The proof is in `lean/toda_lattice/OffDiagonal.lean` and `lean/toda_lattice/Profile.lean`.
+
+For (G5) use the exit decomposition $G_B(x,y)=C_a(x,y)-C_a(\mu_x,y)$ of @lem-overlap. If $r\le\rho/2$, the exit sites lie at least $\rho/2$ from $y$. Thus $C_a(\mu_x,y)\le H(d_y,\rho)+O(1)$. If $\rho\ge a$ and $d_x>\rho$, then $d_y\ge\rho/2$, giving the required lower bound. The upper bound is the case of a zero second radius in the two-ball argument of @lem-unit-majorant. The script `code/check_toda_lean.py` checks both bounds in `lean/toda_lattice/BallGreen.lean`.
 
 ## The corrections are necessary {#sec-corrections-necessary}
 
@@ -120,6 +197,8 @@ These follow from domain monotonicity, from the image formula on the half-cylind
 3. **External charges.** Suppose $\beta^2\vec\alpha_j\cdot\vec w\le-4\pi$ for some $j$; this violates (-@eq-external-charge-condition) with $S=\{\vec\alpha_j\}$. Then, in any range where $\Xi_a$ converges, the normalized correlation function containing $:e^{i\beta\vec w\cdot\vec\phi(v)}:$ diverges. For every $\beta>0$ this happens for some $\vec w$, for example $\vec w=-m\vec\alpha_j$ with $m$ large.
 
 :::
+
+**Formal proof.** None.
 
 ::: {.proof}
 1. By (G3), sites with $m\ge\min(N_x,N_t)/4$ have $C_a(u,u)\ge\frac1{2\pi}\ln\frac{\min(N_x,N_t)}4-K$. They occupy a fixed fraction of $\Omega$, so $a^2\sum_uz_{a,j}(u)\ge c\,z\,a^{-\kappa\lvert\vec\alpha_j\rvert^2}\to\infty$.
@@ -147,6 +226,8 @@ Then parts 1 and 2 of @prp-continuum-limit hold, for every affine algebra. Unifo
 
 :::
 
+**Formal proof.** Complete: `Toda.NN.Grid.finite_volume` in `lean/toda_lattice/FiniteVolume.lean` proves parts 1 and 2 for any real vectors with $\lvert\vec\alpha_j\rvert^2\le2$. `Toda.NN.term_pos` and `Toda.NN.term_bound` in `lean/toda_lattice/PositiveTerms.lean` give the positivity of the terms and the bound, the latter on every mesh whose cells contain the insertion points, which includes every sufficiently fine mesh.
+
 For sine-Gordon, $\beta^2_{\rm UV}=2\pi$, so @thm-below-2pi covers the whole range of @prp-continuum-limit, consistent with @frohlich1976.
 
 ::: {#lem-newton}
@@ -159,6 +240,8 @@ $$
 
 :::
 
+**Formal proof.** Complete: `Toda.Cylinder.newton_bound` in `lean/toda_lattice/NewtonBound.lean`, also for coincident sites.
+
 ::: {.proof}
 1. For $y\notin B_i$, the function $C_a(\cdot,y)$ is discrete harmonic on $B_i$ and vanishes on the Dirichlet rows. By optional stopping, $\sum_{y'}\mu_i(y')C_a(y',y)=C_a(s_i,y)$.
 2. The support of $\mu_i$ lies outside $B_i$, within distance $\rho_i+a$ of $s_i$. Since $\rho_i+\rho_{i'}+a<\lvert s_i-s_{i'}\rvert$, each point of $\operatorname{supp}\mu_{i'}$ lies outside $B_i$. Applying step 1 twice gives $C_a(\mu_i,\mu_{i'})=C_a(s_i,s_{i'})$ for $i\ne i'$.
@@ -166,6 +249,8 @@ $$
 4. By step 1, $C_a(\mu_i,\mu_i)=\sum_y\mu_i(y)\,C_a(s_i,y)$, with $\mu_i$ a sub-probability measure on sites outside $B_i$. This is at most $\max_{y\notin B_i}C_a(s_i,y)$. It is also at most $C_a(s_i,s_i)$, because $C_a(s,y)=P_y(\text{hit }s)\,C_a(s,s)\le C_a(s,s)$.
 
 :::
+
+**Details of the formal proof.** In `lean/toda_lattice/NewtonBound.lean`, `Toda.Cylinder.newton_bound` also allows coincident sites. Each label at such a site has $\delta_i=0$, so its ball is empty and its charge stays at the site. The exterior maximum includes zero to account for killing. `Walk.lean` obtains the exit law by taking the limit of finite walks.
 
 ::: {#lem-multiple-sites}
 ## Multiply occupied sites
@@ -176,6 +261,8 @@ $$
 where $\delta_s$ is as in @lem-newton and $k(s)$ is the charge at a singly occupied site.
 
 :::
+
+**Formal proof.** Complete, in a stronger form: `Toda.Cylinder.Mode.log_bound` in `lean/toda_lattice/GreenLog.lean` proves (G1), and given (G1), `Toda.Cylinder.wick_majorant` in `lean/toda_lattice/Majorant.lean` proves $W_a(u)\le\prod_k(6De^{2\pi K}/d_k)^{\gamma_k}$ for any $0<d_k\le D$ with $d_k\le\delta_k+2a$. Here $\delta_k$ is the separation of @lem-newton, taken to be zero for a charge that shares its site. The lemma is the case $d_k=\delta_s$ at singly occupied sites and $d_k=a$ at multiply occupied ones.
 
 ::: {.proof}
 1. Let $Q_s$ be the total charge at site $s$. Split the exponent of $W_a$ into on-site pairs and inter-site pairs, and apply @lem-newton to the inter-site part. The contribution of site $s$ is then at most
@@ -208,18 +295,31 @@ with $C$ depending only on $\gamma$ and $\Omega$.
 
 :::
 
-::: {.proof}
-Induct by adding one integrated point $x$ to a set $X'$ of $n$ points (integrated or fixed). Write $\delta'_k$ for the nearest-neighbour distances within $X'$. Adding $x$ changes $\delta_k$ to $\min(\delta'_k,\lvert x-x_k\rvert)$ and adds the factor $\operatorname{dist}(x,X')^{-\gamma}$.
+**Formal proof.** Complete: `Toda.NN.integral_bound` in `lean/toda_lattice/Integrability.lean`.
 
-1. Let $A=\{k:\lvert x-x_k\rvert<\delta'_k\}$. For distinct $k,k'\in A$, $\lvert x_k-x_{k'}\rvert\ge\max(\delta'_k,\delta'_{k'})$ is the strictly longest side of the triangle $(x,x_k,x_{k'})$. So the angle at $x$ exceeds $60^\circ$, and $\lvert A\rvert\le5$.
-2. Let $k_1\in A$ be the point of $A$ closest to $x$. For the other $k\in A$, $\delta'_k\le\lvert x_k-x_{k_1}\rvert\le2\lvert x_k-x\rvert$.
-3. Hence $\prod_{k\in X'}\delta_k^{-\gamma}\le2^{4\gamma}\prod_k\delta_k'^{-\gamma}\Big(1+\sum_k\mathbb 1[\lvert x-x_k\rvert<\delta'_k]\big(\delta'_k/\lvert x-x_k\rvert\big)^\gamma\Big)$.
-4. Multiply by $\operatorname{dist}(x,X')^{-\gamma}$ and integrate over $x$. On $\lvert x-x_k\rvert<\delta'_k/2$ the distance to $X'$ is $\lvert x-x_k\rvert$, which gives $c\,\delta_k'^{2-\gamma}$; this uses $2\gamma<2$. On the annulus $\delta'_k/2\le\lvert x-x_k\rvert<\delta'_k$ the ratio factor is at most $2^\gamma$, and each $x$ lies in at most 5 such annuli by step 1.
-5. $\int_\Omega\operatorname{dist}(x,X')^{-\gamma}dx\le c\,n^{\gamma/2}\lvert\Omega\rvert^{1-\gamma/2}$. To see this, split $\Omega$ into Voronoi cells, replace each cell by the centred disc of equal area (rearrangement), and use concavity.
-6. The discs of radius $\delta'_k/2$ are disjoint and lie in the $d_0/2$-neighbourhood of $\Omega$. So $\sum_k\delta_k'^{2-\gamma}\le n^{\gamma/2}\big(\sum_k\delta_k'^2\big)^{1-\gamma/2}\le c\,n^{\gamma/2}$.
-7. Each step therefore costs at most $C\,n^{\gamma/2}$.
+::: {.proof}
+Use the two opposite orders of the integrated points. Write $m=N+M$, $n=m+1$, $A=\max(1,d_0^{-2})$ and $k(x,y)=1/(n\lvert x-y\rvert^2)$. Work off the diagonals. Let $b_i$ be the maximum of $A$ and all $k(x_i,v_j)$. Let $u_i$ be the maximum of $b_i$ and all $k(x_i,x_l)$ with $l<i$. Define $w_i$ in the same way with $l>i$.
+
+1. For each moving point, $\delta_i^{-2}\le n\max(u_i,w_i)$ and $\min(u_i,w_i)\ge b_i$.
+2. Let $D_v$ be the maximum of $A$ and $4/\lvert v_j-v_l\rvert^2$ over distinct fixed points. For each $i$ at most one $k(x_i,v_j)$ exceeds $D_v$, by the triangle inequality. For each fixed point its inverse squared nearest distance is at most $nD_v$ times the product of the $k(x_i,v_j)$ exceeding $D_v$. Thus all fixed factors together cost at most $(nD_v)^M\prod_i b_i$.
+3. Multiplication gives
+   $$
+   \prod_{k=1}^m\delta_k^{-\gamma}
+   \le (n^m D_v^M)^{\gamma/2}
+      \Big(\prod_i u_i^\gamma+\prod_i w_i^\gamma\Big),
+   $$
+   since a geometric mean is at most the sum.
+4. Hold the earlier points fixed. For $t>A$, the set $u_i>t$ is covered by at most $n$ discs of radius $(nt)^{-1/2}$, each of area at most $4/(nt)$. Hence for $0<\gamma<1$,
+   $$
+   \int_\Omega u_i^\gamma\,dx_i\le |\Omega| A^\gamma+
+   4\gamma\int_A^\infty t^{\gamma-2}\,dt.
+   $$
+   The right hand side is independent of the fixed and earlier points. Integrate from last to first for $u_i$ and from first to last for $w_i$. At $\gamma=0$ each integral just gives the area.
+5. Finally $n^m\le e^n m!$ by the exponential series. Absorb the factors depending only on $M$ and the fixed points into $c(v)$.
 
 :::
+
+**Details of the formal proof.** `Toda.NN.integral_bound` in `lean/toda_lattice/Integrability.lean` proves @lem-nn-integral, including almost-everywhere finiteness on the periodic cylinder. `code/check_toda_lean.py` checks both lemmas. The same script checks the finite-volume limit below.
 
 ::: {.proof}
 ## @thm-below-2pi
@@ -230,12 +330,18 @@ Induct by adding one integrated point $x$ to a set $X'$ of $n$ points (integrate
 
 :::
 
+**Scope of the formal proof.** For a sequence of square meshes fitting both sides of the cylinder, `Toda.NN.Grid.finite_volume` in `lean/toda_lattice/FiniteVolume.lean` proves convergence of the coefficients, the series and the normalized correlations, including the proofs of (G1) and (G2). It takes real root vectors of squared norm at most two and uses the centre of the containing cell for each fixed insertion. `Toda.NN.Mesh.vertex_ratio` in `lean/toda_lattice/WickSeries.lean` identifies the ratio with the Wick-ordered Gaussian observable. The script `code/check_toda_lean.py` checks these proofs.
+
+The proof takes half-open cells centred on the sites. Every interior point eventually belongs to a cell, including each fixed insertion. The proof applies @lem-newton directly to the labels. If $d$ is a label's capped continuum separation, then $d\le\delta_i+2a$. For each exterior site $y$ this gives $d\le 6\max(a,\lvert y-s_i\rvert)$ by the formula for $\rho_i$. Thus (G1) gives (-@eq-continuum-majorant) even when labels share a site. The exceptional set of coincident continuum points has measure zero by @lem-nn-integral at exponent $1/2$.
+
 ## The threshold is sharp {#sec-threshold-sharp}
 
 ::: {#prp-uv-divergence}
 **[Theorem]** With pointwise Wick ordering and $\beta^2\ge\beta^2_{\rm UV}(\hat g)$, $\Xi_a\to\infty$ as $a\to0$. So additional counterterms are necessary at and above the first collapse threshold.
 
 :::
+
+**Formal proof.** Complete: `Toda.Cluster.Shell.uv_divergence` in `lean/toda_lattice/Divergence.lean`, along any sequence of meshes with $a\to0$ and for any real vectors with $\lvert\vec\alpha_j\rvert^2\le2$ of which two have inner product at most $-1$.
 
 ::: {.proof}
 1. Pick a cluster $S=(j_1,\dots,j_n)$ with $\kappa D(S)\ge2(n-1)$, where $D(S)=\sum_k\lvert\vec\alpha_{j_k}\rvert^2-\lvert\sum_k\vec\alpha_{j_k}\rvert^2>0$. Every term of (-@eq-wicked-partition) is positive, so $\Xi_a$ is at least the $n$-th term restricted to the species sequence of $S$ and to configurations in $B^n$, for a small closed disc $B\subset\Omega$.
@@ -244,6 +350,10 @@ Induct by adding one integrated point $x$ to a set $X'$ of $n$ points (integrate
 4. Restrict to uniform collapse: $x_k=x_0+s\,y_k$, with $y$ in a small open set of unit-norm relative configurations. The measure is $c\,s^{2n-3}\,ds$ and the integrand is at least $c\,s^{-\kappa D(S)}$. Since $2n-3-\kappa D(S)\le-1$, the integral is infinite.
 
 :::
+
+**A lattice proof of sharpness.** The script `code/check_toda_lean.py` checks `Toda.Cluster.Shell.uv_divergence` in `lean/toda_lattice/Divergence.lean`. Choose a minimizing cluster of $n+1$ particles. Place the first in a fixed interior rectangle. At scale $k=2^l$ in lattice units, place particle $i$, for $1\le i\le n$, in a $k\times k$ square displaced by $2ik$ spatial steps from the first particle. The spatial separation of the first two particles lies in $[2k,3k)$, so different scales give disjoint configurations. Every pair is at distance between $ka$ and a constant times $ka$. For any fixed number of scales all the squares fit away from the walls once $a$ is small enough.
+
+The two logarithmic Green bounds give $C_a=(2\pi)^{-1}\ln(1/(ka))+O(1)$ uniformly on these pairs. Since $\kappa D(S)\ge 2n$, the weight is at least a positive constant times $(ka)^{-2n}$ for $ka\le1$. There are at least a constant times $a^{-2}k^{2n}$ configurations. The cell factor $a^{2(n+1)}$ therefore leaves a positive lower bound independent of the scale and the mesh. Summing over as many scales as desired proves divergence, including at equality.
 
 ## Exercises {#sec-continuum-limit-exercises}
 
@@ -257,4 +367,4 @@ For a neutral pair of charges $\pm q$ in two dimensions with covariance $C(x)\si
 
 ## Notes and references {#sec-continuum-limit-notes}
 
-The continuum limit of the two-component Coulomb gas, that is of sine-Gordon below the first threshold, is due to Fröhlich [-@frohlich1976] and Benfatto, Gallavotti and Nicolò [-@benfatto1982]. The relation with imaginary multiplicative chaos is discussed in @junnila2020 and @lacoin2015. The multi-component statements are new here.
+The continuum limit of the two-component Coulomb gas, that is of sine-Gordon below the first threshold, is due to Fröhlich [-@frohlich1976]. Benfatto, Gallavotti and Nicolò [-@benfatto1982] and Nicolò, Renn and Steinmann [-@nicolo1986] treat the regions of collapse above it, with counterterms. The relation with imaginary multiplicative chaos is discussed in @junnila2020 and @lacoin2015. The multi-component statements are new here.

@@ -84,9 +84,9 @@ Each item below gives the property as it holds in a unitary theory, then how it 
 **U6. Reflection positivity and positive spectral densities of local fields.**
 
 - *In a unitary theory:* Osterwalder–Schrader positivity gives positive Källén–Lehmann spectral densities for local fields.
-- *In imaginary-coupling ATFT:* only twisted reflection positivity holds (@sec-hamiltonian-structure-krein-space). The Hamiltonian is self-adjoint only for the indefinite Krein form, under which the field $\vec\phi$ is $P$-odd. Through the form-factor expansion, the wrong-sign residues of U5 give negative contributions to spectral densities.
+- *In imaginary-coupling ATFT:* the lattice reflection identity includes a field flip (@sec-hamiltonian-structure-krein-space). The transfer matrix is self-adjoint for the Krein form. The field $\vec\phi$ is $P$-odd. Through the form-factor expansion, the wrong-sign residues of U5 give negative contributions to spectral densities.
 - *Why it cannot be rescued:* a positive quasi-Hermitian metric may exist on a $\Theta$-unbroken sector, but it is in general non-local, and the local fields are not Hermitian with respect to it. Positivity of *local* spectral densities is not restored.
-- *Scope:* the structural statement is a [Theorem] (@sec-hamiltonian-structure-krein-space). Negative spectral weight in specific channels follows from U5 at the level of [Conjecture], beyond the cases where U5 is established.
+- *Scope:* the lattice statement is a [Theorem] (@sec-hamiltonian-structure-krein-space). For $\beta^2<2\pi$, at rational spatial length, the finite-volume Hamiltonian obtained on every refining sequence of square meshes is Krein self-adjoint (@thm-full-vacuum). Negative spectral weight in specific channels follows from U5 at the level of [Conjecture], beyond the cases where U5 is established.
 
 **U7. Monotonicity results that rely on reflection positivity.**
 
@@ -106,7 +106,7 @@ Each item below gives the property as it holds in a unitary theory, then how it 
 
 | Property | Status | Scope |
 |---|---|---|
-| real vacuum energy, of minimal real part | @thm-vacuum-energy | every theory, finite lattice volume |
+| real vacuum energy, of minimal real part | @thm-vacuum-energy, @thm-full-vacuum | finite lattice volume and, among eigenvalues, the finite-volume continuum limit for $\beta^2<2\pi$ at rational spatial length |
 | positive partition function; real, non-negative vertex-operator correlation sums | @thm-coulomb-gas | every theory |
 | conjugation-symmetric spectrum; conserved Krein form | @thm-krein-transfer, @prp-krein-unitarity | every theory |
 | real masses of all asymptotic particles | @prp-hirota-energy (classical); one-loop (@sec-semiclassics); $\lvert q\rvert=1$ in every known exact S-matrix [@delius1995] | every theory |
@@ -114,15 +114,15 @@ Each item below gives the property as it holds in a unitary theory, then how it 
 | real finite-volume spectra; unimodular S-matrix eigenvalues | Bethe–Yang [@tw1999] | $\Theta$-unbroken sectors only: all of sine-Gordon; breather–breather sectors; soliton–breather sectors of self-conjugate theories whose breather amplitudes have the block form (@prp-scalar-breathers); fundamental-soliton sectors of $a_n^{(1)}$ using at most two colours (@prp-krein-fundamental), and some sectors of four or more such solitons using more colours, in ranges of $q$ (@sec-krein-unitarity); $N$ kinks of $a_2^{(2)}$ in the Bloch sector $\alpha=0$ for $\lvert\psi\rvert\le\pi/N$; RSOS-restricted $a_2^{(1)}$ kinks for $p'\equiv\pm1\pmod p$ (@prp-rsos-kinks) |
 | QFT unitarity | Hermitian analyticity [@miramontes1999] | specific RSOS restrictions (de Vega–Fateev $W_3$ series, $M_{6,7}+\Phi_{1,2}$); mechanism shown for the $q$-deformed world-sheet and generalized sine-Gordon S-matrices at $q=e^{i\pi/k}$ [@hoare2013] and for the kinks of $a_2^{(1)}$, whose S-matrix is unitary exactly for $p'\equiv\pm1\pmod p$; with the breathers included, full unitarity holds only for $p'=p+1$ (@prp-rsos-kinks) |
 
-In short, imaginary-coupling ATFTs with $r\ge2$ have a protected vacuum, real particle masses and a consistent S-matrix. They do not have, and cannot be given, a global probability interpretation, probability-conserving scattering, bounded real-time evolution, positive local spectral densities, or positivity-based monotonicity theorems. All of these are lost exactly where $\Theta$ is broken, or, for U5 to U7, wherever imaginary cubic couplings or non-unitary restrictions arise.
+In short, imaginary-coupling ATFTs with $r\ge2$ have a protected lattice vacuum, real particle masses and a consistent S-matrix. They do not have, and cannot be given, a global probability interpretation, probability-conserving scattering, bounded real-time evolution, positive local spectral densities, or positivity-based monotonicity theorems. All of these are lost exactly where $\Theta$ is broken, or, for U5 to U7, wherever imaginary cubic couplings or non-unitary restrictions arise.
 
 ## Verdict {#sec-verdict}
 
 | Criterion | Status |
 |---|---|
 | (C1) definition | lattice: Theorems [-@thm-bounded-weight] and [-@thm-coulomb-gas]. Continuum, finite volume: @thm-below-2pi for $\beta^2<2\pi$ and @thm-window for $2\pi\le\beta^2<\beta^2_{\rm UV}$; further counterterms needed at and above $\beta^2_{\rm UV}$ (@prp-uv-divergence). Infinite volume: @cnj-correlation-range |
-| (C2) Euclidean axioms | twisted reflection positivity, giving a Krein-space OS reconstruction (@sec-hamiltonian-structure-krein-space); other axioms as for Coulomb gases |
-| (C3) Hamiltonian | $P$-self-adjoint transfer matrix, $\Theta$-symmetry, real vacuum energy: Theorems [-@thm-krein-transfer] and [-@thm-vacuum-energy] |
+| (C2) Euclidean axioms | twisted reflection identity and Krein boundary form on the lattice (@sec-hamiltonian-structure-krein-space). Countable families of reflected continuum insertions have a Krein representation (@sec-reflected-kernel). The time-shift identity holds in the continuum (@sec-time-limit). Identification of these correlations with those of the evolution in @thm-full-vacuum remains open. |
+| (C3) Hamiltonian | $P$-self-adjoint transfer matrix, $\Theta$-symmetry, real vacuum energy on the lattice (@thm-krein-transfer, @thm-vacuum-energy). For $\beta^2<2\pi$, at rational spatial length, there is a finite-volume continuum Hamiltonian, Krein self-adjoint, the same on every refining sequence of square meshes, with a real vacuum energy (@thm-full-vacuum). |
 | (C4) real masses | classical: @prp-hirota-energy. One-loop: $\Theta$ plus complex translation, with lattice evaluation, and for every folded algebra from the transmission factors (@sec-one-loop-masses-folded). Exact: real in every known S-matrix |
 | (C5) scattering | factorization, Yang–Baxter, crossing, braiding unitarity and bootstrap follow from the universal R-matrix [@delius1995] where S-matrices exist; Krein-unitarity: @prp-krein-unitarity (sketch), exact on the integrable light-cone lattice (@prp-krein-regularization) and for the fundamental-soliton S-matrices of $a_n^{(1)}$ (@prp-krein-fundamental). QFT unitarity needs Hermitian analyticity [@miramontes1999] and fails in $\Theta$-broken sectors. **Incomplete for $f_4^{(1)}$ (H10)** |
 | (C6) predictivity | TBA and TCSA agree with restricted S-matrices, including complex spectra; semiclassics agrees with exact S-matrices once eigenvalues are counted by algebraic multiplicity, which is the net order of the transmission factors (@thm-jordan-chains, Propositions [-@prp-net-count], [-@prp-an-zeros] and [-@prp-hirota-form]), for every folded algebra with a known exact S-matrix (@sec-one-loop-masses-folded); integrable-lattice mass ratios agree exactly with the $a_{2n-1}^{(2)}$ S-matrix (@sec-a2n-lattice) |
@@ -130,7 +130,7 @@ In short, imaginary-coupling ATFTs with $r\ge2$ have a protected vacuum, real pa
 **Conclusion.** Imaginary-coupling ATFTs are valid **non-unitary** quantum field theories.
 
 - Their Euclidean theory is a positive multi-component Coulomb gas.
-- Their Hamiltonian theory lives on a Krein space with a $PT$-type symmetry, whose vacuum energy is provably real.
+- The lattice transfer operator acts on a Krein space with a $PT$-type symmetry. Its vacuum energy is real. For $\beta^2<2\pi$ reality persists in the finite-volume continuum limit at rational spatial length (@thm-full-vacuum).
 - Their asymptotic particles have real masses.
 - Their S-matrices are Krein-unitary and fully consistent.
 

@@ -23,8 +23,10 @@ Parts I–IV, Parts VII and VIII, and the introductory chapters of Parts V and V
 - **[Theorem]**, with a complete proof given here;
 - **[Proposition, sketch]**, with a proof outline that a specialist could complete;
 - **[Established]**, proved or computed in the cited literature (**[Established; reformulated]** when we restate it in a different form);
-- **[Numerical]**, checked numerically by a script in the repository but not proved;
+- **[Numerical]**, checked numerically by a script in the repository, with no proof in the text;
 - **[Conjecture]**, with the supporting evidence stated.
+
+**Formal proofs.** In Parts I–VIII a paragraph headed **Formal proof.** links selected results to their proofs in Lean. “Complete” means that the Lean statements, with their definitions, imply the stated result under its hypotheses. When the paragraph specifies a formula, the comparison concerns that formula alone. “Partial” identifies a special case, a step in the proof or an extra hypothesis. The comparison is made by reading the statements. Lean checks the formal deductions. The labels above describe the evidence in the text and are unchanged by these separate proofs. See @sec-app-code.
 
 The checks also found errors and misprints in published papers. Each is corrected in the chapter's notes, and @sec-app-corrections collects them all.
 

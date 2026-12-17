@@ -65,6 +65,8 @@ the left half of the reflection equation. Each factor commutes with the action o
 **[Numerical]** The restriction of (-@eq-boundary-fusion) to $V_1(y)\subset V(yq^{-1/2})\otimes V(yq^{1/2})$ equals the spin-1 intertwiner $K^{(1)}(y)$ of @prp-xxz-spin-j, at the physical $q$ and generic $\hat\epsilon$.
 :::
 
+**Formal proof.** Partial. `Toda.Boundary.fusion_intertwines` in `lean/affine_toda/TodaMatrices/BoundaryFusion.lean` verifies both spin-one intertwining equations. `Toda.Boundary.boundary_fusion` in `lean/affine_toda/TodaMatrices/BoundaryUnique.lean` proves agreement up to an overall scalar under explicit regularity conditions on $q$ and $y$. It leaves the scalar normalization free.
+
 Checked in `code/reflection_matrices.py`, where the embeddings $V_1\to V_{1/2}\otimes V_{1/2}$ are themselves found as intertwiners. Boundary fusion was introduced for open spin chains by Mezincescu and Nepomechie [-@mezincescu_nepomechie1992] and put in algebraic form by Kulish and Sklyanin [-@kulish_sklyanin1992]. Delius and Nepomechie checked their closed form against fusion up to $j=2$. The argument above shows that fusion and the coideal must agree whenever the intertwiner is unique.
 
 ## Diagonal a_n reflection matrices {#sec-an-diagonal-k}

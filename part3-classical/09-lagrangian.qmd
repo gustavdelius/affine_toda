@@ -46,6 +46,8 @@ The second follows from the first by $\beta\to i\beta$. These $\partial_\pm$ are
 
 **Real coupling.** $V_{\rm real}$ is a positive combination of exponentials of linear functions, hence convex. Because the $\vec\alpha_j$ span $\mathbb R^r$ and $\sum_jn_j\vec\alpha_j=0$, in every direction $\vec v\ne0$ some $\vec\alpha_j\cdot\vec v$ is positive, so $V_{\rm real}\to\infty$ in every direction. The theory has a unique vacuum $\vec\phi=0$, no topologically nontrivial finite-energy configurations, and its spectrum consists of the $r$ particles of the mass matrix and their bound states. The real-coupling theories are ordinary unitary quantum field theories, and Part IV studies them.
 
+**Formal proof.** Complete for the minimum. `Toda.Classical.unique_vacuum` in `lean/affine_toda/TodaClassical/Potential.lean` proves strict minimality at zero for positive $m$, $\beta$ and marks when the root forms separate points and their weighted sum vanishes.
+
 **Imaginary coupling.** $V_{\rm imag}$ is complex for real $\vec\phi$, but it has three features that the rest of the book exploits.
 
 - **Vacua.** $V_{\rm imag}$ vanishes, together with its gradient, exactly when $e^{i\beta\vec\alpha_j\cdot\vec\phi}=1$ for all $j$, that is on the lattice $\frac{2\pi}\beta\Lambda_W^\vee$, where $\Lambda_W^\vee$ is the coweight lattice (@sec-weights). These are infinitely many degenerate vacua, and finite-energy solutions interpolate between them. These are the solitons.
@@ -118,6 +120,8 @@ which equals $2hm^2$ for simply-laced $\hat g$. For simply-laced $\hat g$ the ma
 `code/toda_classical.py` checks the Perron–Frobenius property and the sum rule for $a_2$, $a_5$, $d_4$, $d_6$, $e_6$, $e_7$ and $e_8$. `code/algebra_data.py` checks all three rows of the table ($a_n$ and $d_n$ for $n\le8$, and $e_8$) and the folded masses below.
 
 The degeneracies $m_a=m_{h-a}$ of $a_n^{(1)}$ reflect the $\mathbb Z_h$ symmetry of the affine diagram: particle $h-a$ is the antiparticle of $a$. For non-simply-laced $\hat g$ the masses are obtained by folding (@sec-affine-folding), as the subset of masses of the parent theory whose eigenvectors are invariant under the folding symmetry (@exr-fold-mass). For example $c_n^{(1)}$, folded from $a_{2n-1}^{(1)}$, has $m_a=2m\sin\frac{\pi a}{2n}$, $a=1,\dots,n$.
+
+**Formal proof.** Complete for the trace sum rule and the cyclic masses. `Toda.Classical.mass_sum_rule` in `lean/affine_toda/TodaClassical/SumRule.lean` counts characteristic roots with multiplicity. For $a_n^{(1)}$, `Toda.Classical.physical_basis` and `Toda.Classical.mass_eigenvector` in `lean/affine_toda/TodaClassical/Spectrum.lean` give the Fourier basis on the sum-zero plane and the eigenvalues $4m^2\sin^2(\pi a/h)$.
 
 **Three-point couplings.** Expanding $V_{\rm real}$ to cubic order, $V\supset\frac16\sum_{abc}C_{abc}\phi_a\phi_b\phi_c$, and writing $\vec\phi=\sum_a\vec e_a\phi_a$ in an eigenbasis of $\mathsf M^2$ gives the real-coupling couplings
 

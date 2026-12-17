@@ -1,0 +1,21 @@
+PASS  1a drop parity: images in compact {c e0}, B_i x->0 strongly, ||B_i||=1 (no norm limit)  |B_i x| at i=10,100,500: 7.09e-02,7.72e-03,1.56e-03
+PASS  1b drop collective compactness: P_{e_i} symmetric, strong->0, ||P||=1, images sqrt2-separated  
+PASS  1c identity <(B-D)x,y> = <x,S(B-D)Sy> for S-symmetric B,D (book l.650)  
+PASS  2a Volterra lattice: Leading holds (d_n=1/2n), blocks Cauchy in norm to compact V!=0  ||B_n-B_1024|| n=8..256: 0.040, 0.020, 0.010, 0.005, 0.002, 0.001; ||V||~0.6366
+PASS  2b ...but d_n -> 0 = spectral radius of V: no positive eigenvalue, E0 undefined  
+PASS  2c the relative power bound ||B^k|| <= C r^k fails (ratio unbounded in k)  ratios k=1,4,16: 8.15e+01, 5.97e+06, 1.35e+20
+PASS  3 Kakutani: nilpotent N_m -> K in norm (gap e^-m) but rho(K)=1/e: lower semicontinuity needs a compact limit  ||K^n||^(1/n), n=2^4,2^8,2^12: 0.391606, 0.369319, 0.367969 (1/e=0.367879)
+PASS  4a model: A^* S = S A, A non-normal, minimal-Re eigenvalue real  ||[A,A*]||=2.499, E0=0.376692
+PASS  4b each lattice block is S-symmetric with a real positive dominating eigenvalue (Leading)  
+PASS  4c -N log d_N -> E0 (real, minimal real part); error O(1/N) from the N^-2 perturbation  |err| N=16..1024: 1.7e-01, 4.7e-02, 8.3e-03, 2.3e-03
+PASS  4d limit unit vector v satisfies U(t)v = exp(-t E0) v at t=0.3,1,sqrt3  
+PASS  4e E0 <= Re E for every eigenvalue E of the generator  
+PASS  4f dualPair set equals graph(A) (Krein self-adjoint)  dim=8, max angle=9.2e-16
+PASS  4g A I_t = 1 - U(t) and [I_t x,y] = [x,I_t y]  
+PASS  4h control: without S-symmetry the dual set differs from the graph  angle=1.68e-01
+PASS  5 complex bottom pair: lattice spectral radius not an eigenvalue; using the largest real eigenvalue gives energy 1.3, not the minimal real part 0.4  
+PASS  6 peripheral pair of equal modulus: Leading still holds (real d = spectral radius); E0 = min Re E with equality on the pair (minimal, not unique)  
+PASS  7 positive_fraction: r^N<2^-j  =>  r^ceil(N/j) < 1/2 with elapsed time <= 1/j + a  
+PASS  8 -log(c rho^m)/tau = -log(rho)/a - log(c)/tau  
+PASS  9 resolvent_lower: 1 <= ||(z-B)^-1|| ||D-B|| whenever z is an eigenvalue of D  
+ALL PASS
