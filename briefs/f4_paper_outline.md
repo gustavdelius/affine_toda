@@ -6,7 +6,13 @@ This brief turns chapter 27 (`part6-soliton-smatrices/27-f4-solitons.qmd`), as r
 
 ## Handover for the writing agent
 
-**State on 17 December 2026.** No paper text exists yet. The results are in the book, on branch `claude/f4-particle2` (PR #80, not merged):
+**State on 17 December 2026, end of day.** The decisions below are taken. The paper repository `~/Git/f4-toda-solitons` (private, `gustavdelius/f4-toda-solitons`, nothing committed yet) holds a LaTeX draft with §1, §5 and §7 written and the other sections as `\todo` outlines, and four check scripts, all PASS:
+
+- `code/second_difference.py`: an analytic proof of the second-difference identity. Lemma: $f(t)/f(t+1)=\prod_a\cot\frac{\pi(t-a)}{2T}\cot\frac{\pi(t+1+a)}{2T}$, from $\prod_m(m+\frac12-x)(m+\frac12+x)/((m+x)(m+1-x))=\cot\pi x$. It agrees with the Gamma product to $10^{-11}$. The identity holds for any set of zeros; for sine-Gordon ($A=\{\lambda\}$) it gives $S_{\mathcal B_1\mathcal B_1}$. The $\mathbf{27}$ breather equals CDS $S_{22}$ at $H_b$ exactly in $\omega$.
+- `code/lifts_scan.py`: an independent block-arithmetic scan, filtered by the slope argument. The match is unique in the book's window (867 lifts) and in $\pm20$ (5043 lifts).
+- `code/minimal_amplitude.py`, `code/masses.py`: §5 and the mass claims of §7 and §8.
+
+The results the paper draws on are in the book (PR #80, merged):
 
 | Result | Where in the book | Check script |
 |---|---|---|
@@ -215,6 +221,16 @@ Follow `briefs/figures_for_the_book.md` for style. Paper figures need their own 
 
 ## Decisions for the editor
 
+**Taken on 17 December 2026.**
+
+1. Scope: $f_4^{(1)}$ alone, with $c_3^{(1)}$ as the calibration case in one paragraph.
+2. One-loop masses: a companion paper, *Jordan blocks and the one-loop masses of affine Toda solitons*. The $f_4^{(1)}$ paper is drafted now and cites it as forthcoming. Its §6 therefore leads with the breathers-only determination of the lifts.
+3. Core of §7: the second-difference derivation in the text, with the matrix numerics as confirmation.
+4. The paper does not cite the book. Its check scripts are therefore self-contained, written from the paper's own definitions.
+5. The paper lives in a private GitHub repository, `gustavdelius/f4-toda-solitons`, checked out at `~/Git/f4-toda-solitons`, in LaTeX.
+
+The options as they were put:
+
 1. **Scope.** Recommended: $f_4^{(1)}$ alone, with $c_3^{(1)}$ as the calibration case in one paragraph. The spinor results for $c_n^{(1)}$, $a_{2n-1}^{(2)}$ and the $\mathbf{26}$ of $e_6^{(2)}$ have rank-two precedents and the Vernier–Jacobsen–Saleur lattice comparison. They fit better in a second paper on the spinor series.
 2. **The one-loop soliton masses.** Either summarise them and cite the book, or write a companion paper first: *Jordan blocks and the one-loop masses of affine Toda solitons*. That paper would resolve the MacKay–Watts versus Delius–Grisaru disagreement for $c_n^{(1)}$, which is a result in its own right. If the bootstrap determination of the lifts (§6, item 1) holds up, the $f_4^{(1)}$ paper does not depend on it.
 3. **Analytic versus numerical core.** Recommended: the second-difference derivation in the text, with the brute-force matrix numerics as confirmation. The scalar derivation assumes the singlet contraction gives a scalar times the identity. The numerics test that assumption.
@@ -230,7 +246,7 @@ Follow `briefs/figures_for_the_book.md` for style. Paper figures need their own 
 - [ ] **$S_{33}$.** Compute the $\mathbf{3732}\otimes\mathbf{3732}$ singlet or test $S_{33}$ by the scalar route.
 - [ ] **Crossing.** Compute the crossing factor of the lifted amplitude directly.
 - [x] **The choice $j=0$.** Other $j$ pass the breather test: they are the same amplitude with $\omega\to\omega+j$. The gradation formula of chapter 21 gives $T=6\omega+\tfrac32$ exactly, so $j=0$. Chapter 27 now says so.
-- [x] **Lift uniqueness.** Derived from the breathers alone in `code/rmatrix/smatrix/f4lifts_from_breathers.py`, exactly within a window of $\pm8$. Still to do: replace the window by the slope argument, since the $\omega$-slope-1 blocks of the breather come only from the zero at $\omega+\gamma$; and derive the second-difference identity analytically, which is so far checked against the Gamma product to $10^{-7}$.
+- [x] **Lift uniqueness.** Derived from the breathers alone in `code/rmatrix/smatrix/f4lifts_from_breathers.py`, exactly within a window of $\pm8$, and reproduced independently in the paper repository's `code/lifts_scan.py` within $\pm20$. The second-difference identity is now proved analytically (paper, Lemma 1 and Proposition 2). Still to do: make the scan window-free, by treating $\gamma$ symbolically after the slope argument has fixed $H$.
 - [ ] **Prior art.** Search beyond the Codex prior-art report (`briefs/soliton_smatrix_prior_art_report.md`):
   - Gandenberger's 1996 Cambridge PhD thesis;
   - Oota's q-deformed Coxeter element;
@@ -238,5 +254,5 @@ Follow `briefs/figures_for_the_book.md` for style. Paper figures need their own 
   - Frenkel–Hernandez (arXiv:0902.0447);
   - Frenkel–Hernandez–Reshetikhin (arXiv:2110.14600);
   - INSPIRE citations of CDS since 2000.
-- [ ] **Source quotations.** Quote CDS (4.2) and (4.6) and Gandenberger–MacKay–Watts §4.4 exactly, from the papers.
+- [ ] **Source quotations.** Quote CDS (4.2) and (4.6) and Gandenberger–MacKay–Watts §4.4 exactly, from the papers. CDS done: the page image shows "$[H/2+11]_{1/2}$" printed on the line, not as a superscript, so it is a genuine misprint, and the paper's `second_difference.py` (4) confirms $+1$. Gandenberger–MacKay–Watts §4.4 still to do.
 - [ ] **Appendix D.** Record the two misprints in the book in the same change: the Gandenberger–MacKay–Watts §4.4 node and CDS (4.6).
