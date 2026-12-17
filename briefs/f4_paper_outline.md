@@ -6,11 +6,16 @@ This brief turns chapter 27 (`part6-soliton-smatrices/27-f4-solitons.qmd`), as r
 
 ## Handover for the writing agent
 
-**State on 17 December 2026, end of day.** The decisions below are taken. The paper repository `~/Git/f4-toda-solitons` (private, `gustavdelius/f4-toda-solitons`, nothing committed yet) holds a LaTeX draft with §1, §5 and §7 written and the other sections as `\todo` outlines, and four check scripts, all PASS:
+**State on 17 December 2026, late.** The decisions below are taken. The paper repository `~/Git/f4-toda-solitons` (private, `gustavdelius/f4-toda-solitons`) holds a complete LaTeX draft (22 pages): every section and appendix is written, with four matplotlib figures and two TikZ figures. Remaining `\todo`s: authors, repository URL, prior-art search, Hollowood's coweight-orbit statement for non-simply-laced algebras, Fig. 1's sine-Gordon amplitude check, the window-free lift scan, the rank of the $\mathbf{3732}$ residue in $S_{UU}$, a run at $\omega=e$, and whether to derive the other breather amplitudes as scalars. Check scripts, all written from the paper's definitions and all PASS:
 
-- `code/second_difference.py`: an analytic proof of the second-difference identity. Lemma: $f(t)/f(t+1)=\prod_a\cot\frac{\pi(t-a)}{2T}\cot\frac{\pi(t+1+a)}{2T}$, from $\prod_m(m+\frac12-x)(m+\frac12+x)/((m+x)(m+1-x))=\cot\pi x$. It agrees with the Gamma product to $10^{-11}$. The identity holds for any set of zeros; for sine-Gordon ($A=\{\lambda\}$) it gives $S_{\mathcal B_1\mathcal B_1}$. The $\mathbf{27}$ breather equals CDS $S_{22}$ at $H_b$ exactly in $\omega$.
-- `code/lifts_scan.py`: an independent block-arithmetic scan, filtered by the slope argument. The match is unique in the book's window (867 lifts) and in $\pm20$ (5043 lifts).
-- `code/minimal_amplitude.py`, `code/masses.py`: §5 and the mass claims of §7 and §8.
+- `second_difference.py`, `lifts_scan.py`, `minimal_amplitude.py`, `masses.py` (as before).
+- `rep27.py`, `rmatrix27.py`: the $\mathbf{27}$ (also irreducible under $U_q(C_4)$) and its R-matrix; poles $q^{-2},q^{-8},-q^{-6},-q^{-12}$ with ranks 378, 27, 79, 1 at the physical $q$.
+- `amplitude27.py`: unitarity, residue ranks, crossing point $-q^{-12}$ with crossing factor $+1$ computed directly, self-fusion, and the brute-force $\mathcal B_V\mathcal B_V$, for the lifted and the minimal zeros.
+- `breathers27.py`: the $\mathbf{79}$ and $\mathbf{378}$ singlets ($U\otimes U$ has invariants at $x(T)$, the crossing point, and $x(T-\frac12)$; $Y\otimes Y$ only at $x(T)$), and the twelve breather amplitudes. Moving the spectator through the bound states by fusion, instead of on $\mathbf{27}^{\otimes5}$, keeps it under 2 GB locally.
+- `perturbative.py`: tree and one-loop from the Lagrangian; $\delta H/B_{\rm tree}=3$ for $f_4^{(1)}$ and $1$ for $c_3^{(1)}$; the minimal breather needs $1/\omega=\beta^2/8\pi$ and shifts the ratios 1.5 times too much.
+- `arithmetic.py`: exact checks of the gradation, self-fusion, one-loop lifts, $B$, MacKay's relations, the $g_2^{(1)}$ comparison, the GMW graph and the Weyl orbit.
+
+**Prior art found on 17 December.** MacKay (hep-th/9711148) predicted the split. His Lie-duality relation, eq. (2), with the conjectured $B=\epsilon/(1+\epsilon/2)$, gives $1/H(\epsilon)+1/H(\epsilon')=1/6$ identically, with $H(\epsilon)=H_b$ and $H(\epsilon')=H_s$ at imaginary coupling. His breather-mass conjecture, eq. (3), has $h\lambda=2T$ and gives $s=|\alpha|^2/2$. He also noted for $g_2$ that the heavy and light species exchange. The paper's abstract, introduction and §8 now credit him: the $f_4^{(1)}$ S-matrix realises his scheme exactly. Takács's $\xi$ (hep-th/9702196, eq. (4.3)) is the gradation formula with $h=6$, $h^\vee=4$; his eq. (4.2) prints $4\pi^2h/\beta^2$, inconsistent with (4.3) and (4.4), apparently a misprint for $4\pi h/\beta^2$.
 
 The results the paper draws on are in the book (PR #80, merged):
 
@@ -244,15 +249,15 @@ The options as they were put:
   - "the four CDS particles" overstates twelve checked amplitudes;
   - other values of $j$ change the singlet masses, so $j=0$ must be justified.
 - [ ] **$S_{33}$.** Compute the $\mathbf{3732}\otimes\mathbf{3732}$ singlet or test $S_{33}$ by the scalar route.
-- [ ] **Crossing.** Compute the crossing factor of the lifted amplitude directly.
+- [x] **Crossing.** The crossing factor of the lifted amplitude is $+1$, computed directly in the paper's `amplitude27.py` (3).
 - [x] **The choice $j=0$.** Other $j$ pass the breather test: they are the same amplitude with $\omega\to\omega+j$. The gradation formula of chapter 21 gives $T=6\omega+\tfrac32$ exactly, so $j=0$. Chapter 27 now says so.
 - [x] **Lift uniqueness.** Derived from the breathers alone in `code/rmatrix/smatrix/f4lifts_from_breathers.py`, exactly within a window of $\pm8$, and reproduced independently in the paper repository's `code/lifts_scan.py` within $\pm20$. The second-difference identity is now proved analytically (paper, Lemma 1 and Proposition 2). Still to do: make the scan window-free, by treating $\gamma$ symbolically after the slope argument has fixed $H$.
-- [ ] **Prior art.** Search beyond the Codex prior-art report (`briefs/soliton_smatrix_prior_art_report.md`):
+- [ ] **Prior art.** MacKay hep-th/9711148 predicts the $H_s$/$H_b$ split and the breather masses; the paper credits him (see the state above). Search further, beyond the Codex prior-art report (`briefs/soliton_smatrix_prior_art_report.md`):
   - Gandenberger's 1996 Cambridge PhD thesis;
   - Oota's q-deformed Coxeter element;
   - Fring–Korff–Schulz;
   - Frenkel–Hernandez (arXiv:0902.0447);
   - Frenkel–Hernandez–Reshetikhin (arXiv:2110.14600);
   - INSPIRE citations of CDS since 2000.
-- [ ] **Source quotations.** Quote CDS (4.2) and (4.6) and Gandenberger–MacKay–Watts §4.4 exactly, from the papers. CDS done: the page image shows "$[H/2+11]_{1/2}$" printed on the line, not as a superscript, so it is a genuine misprint, and the paper's `second_difference.py` (4) confirms $+1$. Gandenberger–MacKay–Watts §4.4 still to do.
+- [ ] **Source quotations.** Quote CDS (4.2) and (4.6) and Gandenberger–MacKay–Watts §4.4 exactly, from the papers. CDS done: the page image shows "$[H/2+11]_{1/2}$" printed on the line, not as a superscript, so it is a genuine misprint, and the paper's `second_difference.py` (4) confirms $+1$. Gandenberger–MacKay–Watts §4.4: the journal printing (Nucl. Phys. B 465, p. 337) has the correct node $V_{\lambda_1+\lambda_3}$, and the paper's `arithmetic.py` (8) checks the dimensions and ranks.
 - [ ] **Appendix D.** Record the two misprints in the book in the same change: the Gandenberger–MacKay–Watts §4.4 node and CDS (4.6).
