@@ -1,0 +1,358 @@
+#!/usr/bin/env python3
+"""Run a job on York's Viking cluster through the editor's live SSH master.
+
+The York username and Slurm account are read from ~/.config/toda-viking.json,
+e.g. {"user": "abc123", "account": "my-project"}, so that they stay out of
+the public repository.
+"""
+import argparse
+import hashlib
+import io
+import json
+import os
+from pathlib import Path, PurePosixPath
+import re
+import secrets
+import shlex
+import shutil
+import subprocess
+import sys
+import tarfile
+import tempfile
+import time
+
+HERE = Path(__file__).resolve().parent
+SOCKET = Path.home() / ".ssh/toda-viking"
+CONFIG = Path.home() / ".config/toda-viking.json"
+HOST = "viking.york.ac.uk"
+# Python 3.13 with numpy, scipy, sympy and mpmath (checked 17 December 2026).
+PYTHON_MODULES = ["SciPy-bundle/2025.06-gfbf-2025a", "sympy/1.14.0-gfbf-2025a"]
+ACTIVE = {"PENDING", "RUNNING", "CONFIGURING", "COMPLETING", "REQUEUED",
+          "RESIZING", "SUSPENDED", "STAGE_OUT", "SIGNALING", "REQUEUE_HOLD"}
+
+
+def config():
+    try:
+        c = json.loads(CONFIG.read_text())
+    except FileNotFoundError:
+        raise SystemExit(f"Missing {CONFIG}. Ask the editor for the York username and Slurm "
+                         'account, as {"user": ..., "account": ...}.')
+    for key, pattern in [("user", r"[a-z][a-z0-9]*"), ("account", r"[A-Za-z0-9][A-Za-z0-9_-]*")]:
+        if not re.fullmatch(pattern, str(c.get(key, ""))):
+            raise SystemExit(f"Invalid {key} in {CONFIG}")
+    return c
+
+
+def remote(command, stdin=None, stdout=subprocess.PIPE):
+    if not SOCKET.is_socket():
+        raise SystemExit(f"No SSH master at {SOCKET}. Ask the editor to run {HERE}/connect "
+                         "in their own terminal (on campus or the York VPN) and leave it open.")
+    user = config()["user"]
+    ssh = ["ssh", "-T", "-S", str(SOCKET), "-o", "BatchMode=yes", "-o", "ProxyCommand=false",
+           "-o", "ForwardAgent=no", "-o", "ForwardX11=no", f"{user}@{HOST}"]
+    base = f'set -eu; umask 077; test "$(id -un)" = {user}; base="$HOME/scratch/viking-jobs"; '
+    p = subprocess.run(ssh + [base + command], stdin=stdin or subprocess.DEVNULL, stdout=stdout)
+    if p.returncode:
+        raise SystemExit(f"Remote command exited {p.returncode}. Check the existing job before retrying.")
+    return p.stdout.decode().strip() if p.stdout is not None else ""
+
+
+def relative_file(root, name):
+    path = Path(name)
+    if path.is_absolute() or not path.parts or any(s.startswith(".") for s in path.parts):
+        raise ValueError(f"Expected a non-hidden relative file: {name}")
+    if any(c in name for c in "\n\r\0"):
+        raise ValueError("Invalid filename")
+    src = root
+    for part in path.parts:
+        src /= part
+        if src.is_symlink():
+            raise ValueError(f"Symlink refused: {src}")
+    if not src.is_file():
+        raise ValueError(f"Missing regular file: {src}")
+    return src
+
+
+def add_input(root, name, files):
+    """Add a file, or every regular non-hidden file under a directory."""
+    path = root / name
+    if path.is_dir() and not path.is_symlink():
+        for parent in Path(name).parts:
+            if parent.startswith("."):
+                raise ValueError(f"Hidden directory refused: {name}")
+        for d, dirs, names in os.walk(path):
+            dirs[:] = sorted(x for x in dirs if not x.startswith(".") and x != "__pycache__"
+                             and not (Path(d) / x).is_symlink())
+            for n in sorted(names):
+                if not n.startswith(".") and not n.endswith(".pyc") and not (Path(d) / n).is_symlink():
+                    key = str((Path(d) / n).relative_to(root))
+                    files[key] = relative_file(root, key)
+    else:
+        src = relative_file(root, name)
+        files[str(src.relative_to(root))] = src
+
+
+def lean_inputs(a, files):
+    for name in ["lean-toolchain", "lakefile.toml", "lake-manifest.json"]:
+        if name != "lake-manifest.json" or (a.project / name).exists():
+            files[name] = relative_file(a.project, name).read_bytes()
+    tool = files["lean-toolchain"]
+    if not re.fullmatch(rb"leanprover/lean4:v[0-9]+\.[0-9]+\.[0-9]+", tool.strip()):
+        raise ValueError("Expected a pinned Lean release")
+    if b"[[require]]" in files["lakefile.toml"] and "lake-manifest.json" not in files:
+        raise ValueError("Include the pinned lake-manifest.json")
+    manifest = files.get("lake-manifest.json", b"{}")
+    packages = json.loads(manifest).get("packages", [])
+    if any(p["type"] != "git" for p in packages):
+        raise ValueError("Local Lake dependencies are not staged")
+    imports = set()
+    for root, dirs, names in os.walk(a.project):
+        dirs[:] = [d for d in dirs if not d.startswith(".")]
+        for name in names:
+            if not name.endswith(".lean") or name.startswith("."):
+                continue
+            key = str((Path(root) / name).relative_to(a.project))
+            data = relative_file(a.project, key).read_bytes()
+            files[key] = data
+            imports.update(re.findall(rb"(?m)^[ \t]*(?:(?:public|meta) +)*import +(?:all +)?((?:Mathlib|TauCeti)[.\w]*)", data))
+    if not any(k.endswith(".lean") for k in files):
+        raise ValueError("No Lean sources")
+    if "lakefile.lean" in files:
+        raise ValueError("Use a Lake TOML project for lean mode")
+    for target in a.targets:
+        if not re.fullmatch(r"[+a-zA-Z0-9_][a-zA-Z0-9_.:+]*", target):
+            raise ValueError(f"Invalid Lake target: {target}")
+        if target.startswith("Audit") and target.endswith(".lean") and target not in files:
+            raise ValueError(f"Missing audit: {target}")
+    if a.check:
+        if a.targets or a.check not in files or not a.check.endswith(".lean") or a.check.startswith("-"):
+            raise ValueError("Use --check with one project-relative Lean file and no targets")
+        files["check-file"] = a.check.encode() + b"\n"
+    if any(p["name"] == "mathlib" for p in packages):
+        files["mathlib-imports"] = b"\n".join(sorted(imports or {b"Mathlib"})) + b"\n"
+    return hashlib.sha256(tool + b"\0" + manifest).hexdigest()[:16]
+
+
+def prepare(a):
+    files = {}
+    lines = ["#!/bin/bash", "set -eo pipefail", "umask 077",
+             'cd "$SLURM_SUBMIT_DIR/work"', 'export VIKING_OUT="$SLURM_SUBMIT_DIR/results"',
+             'echo "Job $SLURM_JOB_ID on $(hostname) with $SLURM_CPUS_PER_TASK CPUs"', "date -u"]
+    if a.mode == "lean":
+        slot = lean_inputs(a, files)
+        lines += ["set -- " + shlex.join([slot, *a.targets]), (HERE / "lean.sh").read_text()]
+        jobname = "toda-" + slot
+    else:
+        for name in a.input:
+            add_input(a.project, name, files)
+        if not files:
+            raise ValueError("Send at least one input with --input FILE_OR_DIR")
+        for module in (PYTHON_MODULES if a.python else []) + a.module:
+            if not re.fullmatch(r"[a-zA-Z0-9][a-zA-Z0-9_./+-]*", module):
+                raise ValueError(f"Invalid environment module: {module}")
+            lines.append("module load " + shlex.quote(module))
+        lines += ['export PYTHONUNBUFFERED=1', 'export OMP_NUM_THREADS="$SLURM_CPUS_PER_TASK"',
+                  'export OPENBLAS_NUM_THREADS="$OMP_NUM_THREADS" MKL_NUM_THREADS="$OMP_NUM_THREADS"',
+                  "exec " + shlex.join(a.argv)]
+        jobname = "run-" + (a.name or "job")
+    sbatch = ["sbatch", "--parsable", "--account=" + a.account, "--partition=nodes",
+              "--nodes=1", "--ntasks=1", f"--cpus-per-task={a.cpus}", f"--mem={a.mem}G",
+              f"--time={a.minutes}", "--job-name=" + jobname, "--output=slurm-%j.out"]
+    if a.mode == "lean":
+        sbatch.append("--dependency=singleton")
+    return files, ("\n".join(lines) + "\n").encode(), sbatch + ["job.sh"]
+
+
+def package(archive, files, script):
+    with tarfile.open(fileobj=archive, mode="w|") as bundle:
+        for key, value in [("job.sh", script)] + [("work/" + k, v) for k, v in sorted(files.items())]:
+            info = tarfile.TarInfo(key)
+            info.mode = 0o600
+            if isinstance(value, Path):
+                with value.open("rb") as stream:
+                    info.size = os.fstat(stream.fileno()).st_size
+                    if info.size and os.access(value, os.X_OK):
+                        info.mode = 0o700
+                    bundle.addfile(info, stream)
+            else:
+                info.size = len(value)
+                bundle.addfile(info, io.BytesIO(value))
+    archive.seek(0)
+    digest = hashlib.file_digest(archive, "sha256").hexdigest()
+    archive.seek(0)
+    return digest
+
+
+def submit(a):
+    if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_-]*", a.account):
+        raise ValueError("Invalid Slurm project")
+    if not a.project.is_dir():
+        raise ValueError("Project directory missing")
+    a.project = a.project.resolve()
+    files, script, sbatch = prepare(a)
+    print(f"Project: {a.project} ({len(files)} inputs)\n{shlex.join(sbatch)}", flush=True)
+    if a.dry_run:
+        print(*sorted(files), sep="\n")
+        if a.mode == "run":
+            print(script.decode())
+        return 0
+    if not a.out:
+        raise ValueError("Choose a new local directory with --out DIR")
+    remote('test -d "$HOME/scratch"; command -v sbatch >/dev/null')
+    with tempfile.TemporaryFile() as archive:
+        digest = package(archive, files, script)
+        token = secrets.token_hex(12)
+        a.out.mkdir(mode=0o700, parents=True, exist_ok=False)
+        receipt = {"run": token, "archive_sha256": digest, "project": str(a.project),
+                   "inputs": sorted(files), "submission": sbatch}
+        (a.out / "job.json").write_text(json.dumps(receipt, indent=2) + "\n")
+        print(f"Receipt: {a.out.resolve()}/job.json\nRemote: ~/scratch/viking-jobs/{token}", flush=True)
+        command = (f'mkdir -p "$base"; mkdir "$base/{token}"; cd "$base/{token}"; '
+                   'mkdir work results; tar xf -; id=$(' + shlex.join(sbatch) +
+                   '); echo "${id%%;*}" > job-id; cat job-id')
+        job = remote(command, stdin=archive)
+    if not job.isdecimal():
+        raise ValueError(f"Unexpected Slurm reply {job!r}. Inspect the receipt before retrying")
+    (a.out / "job-id").write_text(job + "\n")
+    print(f"Submitted job {job}. Resume with {shlex.join([str(HERE/'viking'), 'wait', str(a.out.resolve())])}", flush=True)
+    return 0 if a.detach else follow(a.out, True)
+
+
+def receipt_job(out):
+    token = json.loads((out / "job.json").read_text())["run"]
+    if not re.fullmatch("[a-f0-9]{24}", token):
+        raise ValueError("Invalid run identifier")
+    cd = f'cd "$base/{token}"; '
+    id_path = out / "job-id"
+    job = id_path.read_text().strip() if id_path.exists() else remote(cd + "cat job-id")
+    if not re.fullmatch("[1-9][0-9]*", job):
+        raise ValueError("Invalid job ID")
+    return job, cd + f'test "$(cat job-id)" = {job}; '
+
+
+def cancel(out):
+    job, cd = receipt_job(out)
+    remote(cd + f"scancel {job}")
+    print(f"Cancelled job {job}. Run status on the same directory to fetch its log.")
+    return 0
+
+
+def extract(stream, output):
+    # Only ordinary files under results/. Never follow links from a job.
+    with tarfile.open(fileobj=stream, mode="r|") as bundle:
+        for entry in bundle:
+            p = PurePosixPath(entry.name)
+            if p.is_absolute() or not p.parts or p.parts[0] != "results" or ".." in p.parts:
+                raise ValueError(f"Invalid result path {entry.name!r}")
+            dst = output.joinpath(*p.parts)
+            if entry.isdir():
+                dst.mkdir(parents=True, exist_ok=True)
+            elif entry.isfile():
+                dst.parent.mkdir(parents=True, exist_ok=True)
+                with bundle.extractfile(entry) as src, dst.open("xb") as dest:
+                    shutil.copyfileobj(src, dest)
+            else:
+                raise ValueError(f"Unsupported result type {entry.name!r}")
+
+
+def follow(out, wait):
+    job, cd = receipt_job(out)
+    log = f"slurm-{job}.out"
+    empty = 0
+    last = None
+    while True:
+        row = remote(cd + f'sacct -nXP -j {job} -o State,ExitCode,Elapsed | head -n1')
+        state = row.split("|")[0].split(" ")[0]
+        if state != last:
+            print(job, row or "Waiting for Slurm accounting", flush=True)
+            last = state
+        if not wait:
+            print(remote(cd + f'if test -f {log}; then tail -c 3000 {log}; fi'))
+            return 0
+        if state and state not in ACTIVE:
+            break
+        if not state:
+            empty += 1
+            if empty >= 5:
+                raise ValueError("No accounting record yet. Check this receipt again before resubmitting")
+        time.sleep(15)
+    ok = state == "COMPLETED" and row.split("|")[1] == "0:0"
+    with tempfile.TemporaryDirectory(dir=out) as staging:
+        tmp = Path(staging)
+        with (tmp / "slurm.log").open("wb") as fd:
+            remote(cd + f'cat {log}', stdout=fd)
+        (tmp / "slurm.log").replace(out / "slurm.log")
+        with (out / "slurm.log").open("rb") as fd:
+            fd.seek(max(0, os.fstat(fd.fileno()).st_size - 2400))
+            print(fd.read().decode(errors="replace"), flush=True)
+        if not (out / "results").exists():
+            with tempfile.TemporaryFile() as stream:
+                remote(cd + "tar cf - results", stdout=stream)
+                stream.seek(0)
+                extract(stream, tmp)
+            (tmp / "results").rename(out / "results")
+    print(f"Local log and results: {out.resolve()}")
+    return 0 if ok else 1
+
+
+def main():
+    os.umask(0o077)
+    parser = argparse.ArgumentParser(description=__doc__)
+    commands = parser.add_subparsers(dest="mode", required=True)
+    commands.add_parser("probe")
+    commands.add_parser("jobs")
+    for command in ["wait", "status", "cancel"]:
+        commands.add_parser(command).add_argument("out", type=Path)
+    for mode in ["run", "lean"]:
+        p = commands.add_parser(mode, description="For run, put the command after --")
+        p.add_argument("project", type=Path)
+        p.add_argument("--out", type=Path, help="New local result directory")
+        p.add_argument("--account", help="Slurm account (default: from the config file)")
+        p.add_argument("--cpus", type=int, default=4 if mode == "lean" else 1)
+        p.add_argument("--mem", type=int, help="Total memory in GiB")
+        p.add_argument("--minutes", type=int, default=15)
+        p.add_argument("--dry-run", action="store_true")
+        p.add_argument("--detach", action="store_true")
+        p.add_argument("--name", help="Short job name shown by squeue")
+        if mode == "lean":
+            p.add_argument("targets", nargs="*")
+            p.add_argument("--check", metavar="FILE")
+        else:
+            p.add_argument("--input", "-i", action="append", default=[], metavar="FILE")
+            p.add_argument("--module", "-m", action="append", default=[], metavar="NAME")
+            p.add_argument("--python", action="store_true",
+                           help="Load Python 3.13 with numpy, scipy, sympy and mpmath")
+    args = sys.argv[1:]
+    split = args.index("--") if "--" in args else len(args)
+    a = parser.parse_args(args[:split])
+    a.argv = args[split+1:]
+    if (a.mode == "run") != bool(a.argv):
+        parser.error("Only run takes a command after -- and it is required")
+    if a.mode == "probe":
+        print(remote('hostname; id -un; command -v sbatch; command -v python3.11 || true; '
+                     'sacctmgr -nP show associations where user="$USER" format=account,partition'))
+        return 0
+    if a.mode == "jobs":
+        print(remote('squeue --me -o "%.10i %.24j %.9T %.10M %.10l %R"; '
+                     'sacct -X -S now-2days -o JobID,JobName%24,State,Elapsed,ExitCode'))
+        return 0
+    if a.mode == "cancel":
+        return cancel(a.out)
+    if a.mode in {"status", "wait"}:
+        return follow(a.out, a.mode == "wait")
+    if a.account is None:
+        a.account = config()["account"]
+    if a.mode == "run" and a.name and not re.fullmatch(r"[A-Za-z0-9_-]{1,40}", a.name):
+        parser.error("--name takes up to 40 letters, digits, - or _")
+    if a.mem is None:
+        a.mem = a.cpus * 4
+    if min(a.cpus, a.mem, a.minutes) < 1:
+        parser.error("CPU count, memory and time must be positive")
+    return submit(a)
+
+
+if __name__ == "__main__":
+    try:
+        sys.exit(main())
+    except (OSError, ValueError, KeyError, tarfile.TarError) as exc:
+        sys.exit(f"Viking: {exc}")
