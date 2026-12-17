@@ -1,0 +1,83 @@
+name = "lee_yang"
+version = "0.1.0"
+defaultTargets = ["LeeYang", "TodaClassical", "TodaExact", "TodaMatrices", "TodaSpectral", "TodaAnalysis", "TodaProof", "TodaFluctuation", "TodaResolvent", "TodaContinuum", "TodaNet", "TodaDet", "TodaSheet", "TodaHeat", "TodaGeneration", "TodaSchatten", "TodaSector", "TodaChannel", "TodaWell", "TodaFredholm", "TodaMultiplicity", "TodaProduct"]
+
+[leanOptions]
+autoImplicit = false
+warningAsError = true
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+
+[[lean_lib]]
+name = "LeeYang"
+
+[[require]]
+name = "TauCeti"
+git = "https://github.com/TauCetiProject/TauCeti.git"
+rev = "d91980bdc255e6e50506be147ad9bcb88eb9fcc0"
+
+[[lean_lib]]
+name = "TodaClassical"
+
+[[lean_lib]]
+name = "TodaExact"
+
+[[lean_lib]]
+name = "TodaMatrices"
+
+[[lean_lib]]
+name = "TodaSpectral"
+
+[[lean_lib]]
+name = "TodaAnalysis"
+
+[[lean_lib]]
+name = "TodaProof"
+
+[[lean_lib]]
+name = "TodaFluctuation"
+
+[[lean_lib]]
+name = "TodaResolvent"
+
+[[lean_lib]]
+name = "TodaContinuum"
+
+[[lean_lib]]
+name = "TodaNet"
+
+[[lean_lib]]
+name = "TodaDet"
+
+[[lean_lib]]
+name = "TodaSheet"
+
+[[lean_lib]]
+name = "TodaHeat"
+
+[[lean_lib]]
+name = "TodaGeneration"
+
+[[lean_lib]]
+name = "TodaSchatten"
+
+[[lean_lib]]
+name = "TodaSector"
+
+[[lean_lib]]
+name = "TodaChannel"
+
+[[lean_lib]]
+name = "TodaWell"
+
+[[lean_lib]]
+name = "TodaFredholm"
+
+[[lean_lib]]
+name = "TodaMultiplicity"
+
+[[lean_lib]]
+name = "TodaProduct"

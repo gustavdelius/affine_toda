@@ -1,0 +1,33 @@
+PASS A k=1: slab(z,blank k) = (e^(zX) K e^(zX))^k, rel.err 0.0e+00
+PASS B k=1 n=0: f^(n)(0) = J(n)(blank k): 0.73797+5.33232j vs 0.73797+5.33232j, rel.err 6.7e-16
+PASS B k=1 n=1: f^(n)(0) = J(n)(blank k): -19.5766-8.8603j vs -19.5766-8.8603j, rel.err 4.7e-16
+PASS B k=1 n=2: f^(n)(0) = J(n)(blank k): -9.99141-11.8459j vs -9.99141-11.8459j, rel.err 1.7e-15
+PASS B k=1 n=3: f^(n)(0) = J(n)(blank k): 25.8294-36.3425j vs 25.8294-36.3425j, rel.err 1.9e-15
+PASS C k=1: sum_n b_n = f(1/2) (-9.3036536-1.8224443j vs -9.3036536-1.8224443j)
+PASS C' k=1: f(1/2) is the physical step e^(X/2) K e^(X/2) (full activity per row, half per half row)
+PASS D k=1: max_n |b_n|/(M 2^-n) = 0.4189 <= 1 (M = 51.29)
+PASS E k=1: half rows per time slice = 2*eta_k(h): {0: 1, 1: 1}
+PASS E k=1 n=1: regrouped (prod 2 eta) sum = J(n), rel.err 0.0e+00
+PASS E k=1 n=2: regrouped (prod 2 eta) sum = J(n), rel.err 1.6e-16
+PASS A k=2: slab(z,blank k) = (e^(zX) K e^(zX))^k, rel.err 2.8e-16
+PASS B k=2 n=0: f^(n)(0) = J(n)(blank k): -12.0428+36.3456j vs -12.0428+36.3456j, rel.err 1.9e-15
+PASS B k=2 n=1: f^(n)(0) = J(n)(blank k): -89.1648-17.3785j vs -89.1648-17.3785j, rel.err 7.4e-16
+PASS B k=2 n=2: f^(n)(0) = J(n)(blank k): -144.362-88.1627j vs -144.362-88.1627j, rel.err 8.4e-16
+PASS B k=2 n=3: f^(n)(0) = J(n)(blank k): -142.804+135.513j vs -142.804+135.513j, rel.err 1.8e-15
+PASS C k=2: sum_n b_n = f(1/2) (-73.092646+12.546069j vs -73.092646+12.546069j)
+PASS C' k=2: f(1/2) is the physical step e^(X/2) K e^(X/2) (full activity per row, half per half row)
+PASS D k=2: max_n |b_n|/(M 2^-n) = 0.1707 <= 1 (M = 660.8)
+PASS E k=2: half rows per time slice = 2*eta_k(h): {0: 1, 1: 2, 2: 1}
+PASS E k=2 n=1: regrouped (prod 2 eta) sum = J(n), rel.err 0.0e+00
+PASS E k=2 n=2: regrouped (prod 2 eta) sum = J(n), rel.err 1.0e-15
+PASS A k=3: slab(z,blank k) = (e^(zX) K e^(zX))^k, rel.err 4.2e-16
+PASS B k=3 n=0: f^(n)(0) = J(n)(blank k): -65.1166+138.466j vs -65.1166+138.466j, rel.err 4.2e-15
+PASS B k=3 n=1: f^(n)(0) = J(n)(blank k): -291.405-47.0686j vs -291.405-47.0686j, rel.err 3.1e-15
+PASS B k=3 n=2: f^(n)(0) = J(n)(blank k): -932.775-445.982j vs -932.775-445.982j, rel.err 2.3e-15
+PASS C k=3: sum_n b_n = f(1/2) (-381.08315+60.473376j vs -381.08315+60.473376j)
+PASS C' k=3: f(1/2) is the physical step e^(X/2) K e^(X/2) (full activity per row, half per half row)
+PASS D k=3: max_n |b_n|/(M 2^-n) = 0.1482 <= 1 (M = 1.093e+04)
+PASS E k=3: half rows per time slice = 2*eta_k(h): {0: 1, 1: 2, 2: 2, 3: 1}
+PASS E k=3 n=1: regrouped (prod 2 eta) sum = J(n), rel.err 2.0e-16
+PASS E k=3 n=2: regrouped (prod 2 eta) sum = J(n), rel.err 4.0e-16
+ALL PASS

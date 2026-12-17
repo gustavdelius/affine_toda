@@ -1,0 +1,41 @@
+import AffineData
+import Divergence
+
+#print axioms Toda.Cluster.long_sum
+#print axioms Toda.Cluster.long_even
+#print axioms Toda.Cluster.long_nonzero
+#print axioms Toda.Cluster.one_short
+#print axioms Toda.Cluster.long_squares
+#print axioms Toda.Cluster.short_squares
+#print axioms Toda.Cluster.AffineMarks.positive
+#print axioms Toda.Cluster.AffineMarks.minimal
+#print axioms Toda.Cluster.uv_ratio_four
+#print axioms Toda.Cluster.simply_laced_uv
+#print axioms Toda.Cluster.mixed_deficit
+#print axioms Toda.Cluster.mixed_uv
+#print axioms Toda.Cluster.total_count
+#print axioms Toda.Cluster.marks_of_delete
+#print axioms Toda.Cluster.edge_of_marks
+#print axioms Toda.Cluster.Shell.off_lt
+#print axioms Toda.Cluster.Shell.fit
+#print axioms Toda.Cluster.Shell.gap
+#print axioms Toda.Cluster.Shell.code_injective
+#print axioms Toda.Cluster.Shell.size_read
+#print axioms Toda.Cluster.Shell.pack_injective
+#print axioms Toda.Cluster.Shell.metric
+#print axioms Toda.Cluster.Shell.separation
+#print axioms Toda.Cluster.Shell.clearance_bound
+#print axioms Toda.Cluster.Shell.uniform_green
+#print axioms Toda.Cluster.Shell.sum_off
+#print axioms Toda.Cluster.Shell.shell_weight
+#print axioms Toda.Cluster.Shell.density_shell
+#print axioms Toda.Cluster.Shell.count_scale
+#print axioms Toda.Cluster.Shell.count_shells
+#print axioms Toda.Cluster.Shell.fit_mesh
+#print axioms Toda.Cluster.Shell.term_le_xi
+#print axioms Toda.Cluster.Shell.prefactor_pos
+#print axioms Toda.Cluster.Shell.mesh_charge
+#print axioms Toda.Cluster.Shell.enumerate_word
+#print axioms Toda.Cluster.Shell.collapse_word
+#print axioms Toda.Cluster.Shell.unbounded_shells
+#print axioms Toda.Cluster.Shell.uv_divergence

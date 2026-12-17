@@ -169,6 +169,8 @@ $$
 \rho_0(z)=\frac{1-q^2z}{z-q^2}.
 $$ {#eq-six-vertex-eigenvalue}
 
+**Formal proof.** Complete for the six-vertex matrix at regular spectral parameters. `Toda.Six.r_unitarity` in `lean/affine_toda/TodaMatrices/SixUnitary.lean` proves unitarity, `Toda.Six.ybe_braid` in `lean/affine_toda/TodaMatrices/SixBraid.lean` the braid relation and `Toda.Six.jimbo` in `lean/affine_toda/TodaMatrices/SixJimbo.lean` the intertwining equations on the generators.
+
 **Sine-Gordon.** The S-matrix in the form $S(\theta)=S_0(\theta)\,P\check R(z)$ has diagonal entries $1$ and $b(z)=q(z-1)/(z-q^2)$ and off-diagonal entries proportional to $q^2-1$. Set
 
 $$

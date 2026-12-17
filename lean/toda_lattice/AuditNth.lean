@@ -1,0 +1,33 @@
+import NthNeighbour
+
+#print axioms Toda.NN.average_const
+#print axioms Toda.NN.average_mono
+#print axioms Toda.NN.average_sum
+#print axioms Toda.NN.average_exp
+#print axioms Toda.NN.first_sum
+#print axioms Toda.NN.first_equal
+#print axioms Toda.NN.first_probability
+#print axioms Toda.NN.predecessor_gain
+#print axioms Toda.NN.order_integral
+#print axioms Toda.NN.exp_transfer
+#print axioms Toda.NN.order_meas
+#print axioms Toda.NN.average_integral
+#print axioms Toda.NN.ordered_product
+#print axioms Toda.NN.average_mul
+#print axioms Toda.NN.neighbour_scores
+#print axioms Toda.NN.gain_nonneg
+#print axioms Toda.NN.gain_active
+#print axioms Toda.NN.gain_scale
+#print axioms Toda.NN.gain_scaled
+#print axioms Toda.NN.gain_integral
+#print axioms Toda.NN.scale_single
+#print axioms Toda.NN.scale_gain
+#print axioms Toda.NN.factorial_growth
+#print axioms Toda.NN.nth_integral
+#print axioms Toda.NN.nth_enough
+#print axioms Toda.NN.cylinder_nth
+#print axioms Toda.NN.continuous_outer
+#print axioms Toda.NN.continuous_inner
+#print axioms Toda.NN.radius_continuous
+#print axioms Toda.NN.nth_nonneg
+#print axioms Toda.NN.nth_neighbour_integral

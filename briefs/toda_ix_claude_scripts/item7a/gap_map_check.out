@@ -1,0 +1,14 @@
+H1  old closed  [46]  new closed  [46]  [closed: Theorems [-@thm-bounded-weight] ]
+H2  old closed  [46]  new closed  [46]  [closed for the Euclidean lattice theory:]
+H3  old partly  [47, 48]  new partly  [47, 48]  [proved here (awaiting independent check)]
+H4  old closed  [46]  new None    [46, 48]  [proved on the lattice (@thm-krein-transf]   <-- differs
+H5  old closed  [46]  new None    [46, 48]  [proved on the lattice (@thm-vacuum-energ]   <-- differs
+H6  old partly  [11]  new partly  [11]  [partly open: a sufficient reality condit]
+H7  old partly  [18]  new partly  [18]  [reduced: thimble formulation; masses sho]
+H8  old closed  [19, 20]  new closed  [19, 20]  [closed: algebraic-multiplicity rule, wit]
+H9  old partly  [36, 49, 50]  new partly  [36, 49, 50]  [reclassified: Krein-unitarity (@prp-krei]
+H10 old partly  [20, 25]  new partly  [20, 25]  [partly open: soliton S-matrices construc]
+H11 old open    [18]  new open    [18]  [open; reformulated via thimbles; static ]
+H12 old partly  [28]  new partly  [28]  [established in specific cases; exact cri]
+FAIL rows ['H4', 'H5'] are not classified (figure script would report FAIL and raise KeyError)
+FAIL tracked SVG is stale: colour or chapter squares differ for the flagged rows

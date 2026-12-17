@@ -1,0 +1,6 @@
+PASS S1: t < k a <= t + a for 400 meshes and 5 rational times
+PASS S5: N_i = q(i+2), M_i = p(i+2) give M a = L = p/q exactly
+PASS S2: for t=1/(n+1), n=2..29, eventually k a <= 1/2 and k < N (first good N for n=2,3,4: 4,4,4)
+PASS S3: at t = 1/2 (n = 1) k a > 1/2 at every mesh, so n >= 2 is needed
+PASS S4: floor(t(n+1))/(n+1) <= t, error < 1/(n+1)
+ALL PASS

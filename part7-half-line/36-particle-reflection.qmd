@@ -34,6 +34,8 @@ $$ {#eq-breather-k-imaginary}
 **[Established]** For the soliton reflection matrix $K=A\,\mathbf 1$ of (-@eq-an-diagonal-k) with the minimal scalar factor (-@eq-an-diagonal-scalar), the lowest breather of $a_n^{(1)}$ is reflected with the amplitude (-@eq-breather-k-imaginary) [@gandenberger1999a; @delius_gandenberger1999]. For $n=1$, (-@eq-breather-k-imaginary) equals Ghoshal's lowest-breather factor (-@eq-bsg-b1-reflection) at $\eta=\frac\pi2$, $\vartheta=0$, the point where the coideal parameters $\hat\epsilon_0=\hat\epsilon_1$ vanish (@sec-bsg-parameters). The derivation is checked at the level of matrices for $n=1$ (@prp-bsg-breather-k) and for $n=2,3$.
 :::
 
+**Formal proof.** Partial. `Toda.Breather.lowest` in `lean/affine_toda/TodaMatrices/Breather.lean` proves the comparison with Ghoshal’s factor for $n=1$, $\eta=\pi/2$ and $\vartheta=0$ at regular arguments. The general fusion calculation is separate.
+
 For $n=1$ the identity with Ghoshal's formula is checked in `code/particle_reflection.py`, and the matrix-level projection in `code/boundary_sine_gordon.py`. For $n\ge2$ the projection is simple. After the first reflection the singlet becomes $\sum_ic_i\,v_i\otimes v_i$, a sum of identical-soliton states, on which $\check R$ acts by its identical-soliton eigenvalue, normalized to 1. So
 
 $$

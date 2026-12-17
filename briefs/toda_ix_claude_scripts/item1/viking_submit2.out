@@ -1,0 +1,63 @@
+/home/gustav/Git/affine_toda/.claude/worktrees/pr32-paper-lean-review-13bc09/referee_scratch/toda_ix_claude/item1/proj (352 files, 297972 bytes compressed) SHA256 ae3a058f9f13dc2906fa94f4d5885ed86e4cfe261deb1906fe6afe740cfb71ce
+/mnt/scratch/users/gwd2/affine-toda-lean/runs/job.q2gbMMN5
+39535999
+Waiting for Viking job 39535999. Recheck with /home/gustav/Git/affine_toda/referee_scratch/viking/viking status 39535999
+COMPLETED
+; consider adding `module` to the start of this file
+⚠ [7300/7347] Ran ImageIdentity:irArts
+warning: ImageIdentity.lean: imports `Mathlib.Data.Nat.Dist` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+@Schedule.full_hamiltonian : ∀ {L : ℝ} {J R : Type} [inst : Fintype J] [inst_1 : Fintype R] [inst_2 : DecidableEq R]
+  (b : Schedule L) (α : J → Toda.Field R) (β z : ℝ) (w : J → ℝ) (hz : 0 < z) (hw : ∀ (j : J), 0 < w j),
+  (∀ (j : J), ‖α j‖ ^ 2 ≤ 2) →
+    β ^ 2 < 2 * Real.pi →
+      have g := background α β z w hz hw;
+      ∃ U,
+        PositiveTimes ((b.rows R).step g) b.t U ∧
+          GridLimit ((b.rows R).step g) b.t U ∧
+            (∀ (t : ℝ), 0 < t → IsCompactOperator ⇑(U t)) ∧
+              Evolution U ∧
+                Reflects U (S R) ∧
+                  (hamiltonian U).domain.topologicalClosure = ⊤ ∧
+                    (hamiltonian U).IsClosed ∧
+                      (∀ (x y : H R), (x, y) ∈ (hamiltonian U).graph ↔ dualPair U (S R) x y) ∧
+                        ∃ E₀ v,
+                          ‖v‖ = 1 ∧
+                            Filter.Tendsto (fun i => -(↑(b.t i) + 1) * Real.log (scaledRadius ((b.rows R).m i) g))
+                                Filter.atTop (nhds E₀) ∧
+                              (v, ↑E₀ • v) ∈ (hamiltonian U).graph ∧
+                                ∀ (E : ℂ) (x : H R), x ≠ 0 → (x, E • x) ∈ (hamiltonian U).graph → E₀ ≤ E.re
+@Schedule.same_evolution : ∀ {L : ℝ} {J R : Type} [inst : Fintype J] [inst_1 : Fintype R] [inst_2 : DecidableEq R]
+  (b c : Schedule L) (g : GasData J R 0),
+  (∀ (j : J), ‖g.charge j‖ ^ 2 < 4 * Real.pi) →
+    ∀ {U V : ℝ → H R →L[ℂ] H R},
+      GridLimit ((b.rows R).step g) b.t U → GridLimit ((c.rows R).step g) c.t V → ∀ {t : ℝ}, 0 ≤ t → U t = V t
+'Toda.Cylinder.Sine.Schedule.full_hamiltonian' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Toda.Cylinder.Sine.Schedule.same_evolution' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Toda.Cylinder.Sine.Schedule.rational' depends on axioms: [propext, Classical.choice, Quot.sound]
+'probe_schedule_rational' depends on axioms: [propext, Classical.choice, Quot.sound]
+'probe_instance' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+real	0m22.253s
+user	0m6.946s
+sys	0m6.932s
+
+============================
+ Job utilisation efficiency
+============================
+
+Job ID: 39535999
+Cluster: viking2.yor.alces.network
+User/Group: gwd2/clusterusers
+State: COMPLETED (exit code 0)
+Nodes: 1
+Cores per node: 4
+CPU Utilized: 00:00:54
+CPU Efficiency: 24.11% of 00:03:44 core-walltime
+Job Wall-clock time: 00:00:56
+Memory Utilized: 125.34 MB
+Memory Efficiency: 0.77% of 16.00 GB
+ Requested wall clock time: 00:15:00
+    Actual wall clock time: 00:00:56
+Wall clock time efficiency: 6.2%
+           Job queued time: 00:00:17
+Build log: /home/gustav/Git/affine_toda/referee_scratch/viking/logs/39535999.log

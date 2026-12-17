@@ -1,0 +1,16 @@
+potential kernel slopes d a / d log r: ['0.159390', '0.159212', '0.159169']  1/(2pi) = 0.159155
+PASS covariance of (1/2)sum|grad phi|^2 grows like (1/2pi) log r (slope within 1e-3)
+PASS pair r^(-|q|^2/2pi) integrable in 2D for |q|^2/(4pi) = 0.97: True
+PASS pair r^(-|q|^2/2pi) integrable in 2D for |q|^2/(4pi) = 1.03: False
+PASS a_1^(1) pair (alpha,-alpha) gives beta^2_UV = 2pi
+PASS beta_SG^2 = 2 beta^2 < 4pi at beta^2 < 2pi (sine-Gordon free-fermion bound)
+PASS beta^2<2pi and |alpha|^2<=2 imply |q|^2<4pi (20000 samples, plus the edge |alpha|^2=2)
+PASS converse is false: |alpha|^2 = 1 and beta^2 = 3pi give |q|^2 = 3pi < 4pi with beta^2 > 2pi
+PASS 48:600 completed square identity
+PASS K h = rho h (vacuum eigenfunction)
+PASS one-quantum state has multiplier rho*r (e = 0.6241250558 vs r = 0.6241250558)
+PASS two-quantum state has multiplier rho*r^2
+PASS mode 1: energy omega_j/a -> j pi/L > 0 (got 2.221441, limit 2.221441)
+PASS mode 2: energy omega_j/a -> j pi/L > 0 (got 4.442883, limit 4.442883)
+PASS mode 5: energy omega_j/a -> j pi/L > 0 (got 11.107207, limit 11.107207)
+ALL PASS

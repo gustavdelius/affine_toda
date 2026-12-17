@@ -1,0 +1,87 @@
+# check 1: (gradient^T gradient)^{-1} vs book G_a, including N = 1, 2
+PASS N=1 M=2: inverse = G_a entrywise max err 0.0, diag=2.0, diag indep of time err 0.0
+PASS N=1 M=2: G(t,x;t,x) independent of t 
+PASS N=1 M=3: inverse = G_a entrywise max err 1.53e-41, diag=2.0, diag indep of time err 0.0
+PASS N=1 M=3: G(t,x;t,x) independent of t 
+PASS N=1 M=4: inverse = G_a entrywise max err 1.15e-41, diag=2.0, diag indep of time err 0.0
+PASS N=1 M=4: G(t,x;t,x) independent of t 
+PASS N=1 M=5: inverse = G_a entrywise max err 5.97e-41, diag=2.0, diag indep of time err 0.0
+PASS N=1 M=5: G(t,x;t,x) independent of t 
+PASS N=1 M=7: inverse = G_a entrywise max err 1.05e-40, diag=2.0, diag indep of time err 0.0
+PASS N=1 M=7: G(t,x;t,x) independent of t 
+PASS N=2 M=2: inverse = G_a entrywise max err 3.83e-42, diag=4.0, diag indep of time err 0.0
+PASS N=2 M=2: G(t,x;t,x) independent of t 
+PASS N=2 M=3: inverse = G_a entrywise max err 4.54e-42, diag=4.0, diag indep of time err 5.61e-45
+PASS N=2 M=3: G(t,x;t,x) independent of t 
+PASS N=2 M=4: inverse = G_a entrywise max err 1.82e-41, diag=4.0, diag indep of time err 5.61e-45
+PASS N=2 M=4: G(t,x;t,x) independent of t 
+PASS N=2 M=5: inverse = G_a entrywise max err 3.18e-41, diag=4.0, diag indep of time err 2.24e-44
+PASS N=2 M=5: G(t,x;t,x) independent of t 
+PASS N=2 M=7: inverse = G_a entrywise max err 5.58e-41, diag=4.0, diag indep of time err 4.48e-44
+PASS N=2 M=7: G(t,x;t,x) independent of t 
+PASS N=3 M=2: inverse = G_a entrywise max err 2.3e-42, diag=4.0, diag indep of time err 5.61e-45
+PASS N=3 M=2: G(t,x;t,x) independent of t 
+PASS N=3 M=3: inverse = G_a entrywise max err 2.56e-42, diag=4.0, diag indep of time err 1.12e-44
+PASS N=3 M=3: G(t,x;t,x) independent of t 
+PASS N=3 M=4: inverse = G_a entrywise max err 7.76e-42, diag=4.0, diag indep of time err 5.61e-45
+PASS N=3 M=4: G(t,x;t,x) independent of t 
+PASS N=3 M=5: inverse = G_a entrywise max err 2.34e-41, diag=4.0, diag indep of time err 2.24e-44
+PASS N=3 M=5: G(t,x;t,x) independent of t 
+PASS N=3 M=7: inverse = G_a entrywise max err 4.24e-41, diag=4.0, diag indep of time err 3.36e-44
+PASS N=3 M=7: G(t,x;t,x) independent of t 
+PASS N=4 M=2: inverse = G_a entrywise max err 1.92e-42, diag=4.0, diag indep of time err 5.61e-45
+PASS N=4 M=2: G(t,x;t,x) independent of t 
+PASS N=4 M=3: inverse = G_a entrywise max err 5.91e-42, diag=4.0, diag indep of time err 5.61e-45
+PASS N=4 M=3: G(t,x;t,x) independent of t 
+PASS N=4 M=4: inverse = G_a entrywise max err 1.1e-41, diag=4.0, diag indep of time err 2.24e-44
+PASS N=4 M=4: G(t,x;t,x) independent of t 
+PASS N=4 M=5: inverse = G_a entrywise max err 2.14e-41, diag=4.0, diag indep of time err 2.24e-44
+PASS N=4 M=5: G(t,x;t,x) independent of t 
+PASS N=4 M=7: inverse = G_a entrywise max err 3.78e-41, diag=4.0, diag indep of time err 3.36e-44
+PASS N=4 M=7: G(t,x;t,x) independent of t 
+PASS N=5 M=2: inverse = G_a entrywise max err 4.83e-42, diag=4.0, diag indep of time err 0.0
+PASS N=5 M=2: G(t,x;t,x) independent of t 
+PASS N=5 M=3: inverse = G_a entrywise max err 4.56e-42, diag=4.0, diag indep of time err 1.12e-44
+PASS N=5 M=3: G(t,x;t,x) independent of t 
+PASS N=5 M=4: inverse = G_a entrywise max err 7.24e-42, diag=4.0, diag indep of time err 1.12e-44
+PASS N=5 M=4: G(t,x;t,x) independent of t 
+PASS N=5 M=5: inverse = G_a entrywise max err 1.55e-41, diag=4.0, diag indep of time err 1.68e-44
+PASS N=5 M=5: G(t,x;t,x) independent of t 
+PASS N=5 M=7: inverse = G_a entrywise max err 3.36e-41, diag=4.0, diag indep of time err 3.36e-44
+PASS N=5 M=7: G(t,x;t,x) independent of t 
+PASS N=7 M=2: inverse = G_a entrywise max err 7.03e-43, diag=4.0, diag indep of time err 1.12e-44
+PASS N=7 M=2: G(t,x;t,x) independent of t 
+PASS N=7 M=3: inverse = G_a entrywise max err 4.19e-42, diag=4.0, diag indep of time err 1.12e-44
+PASS N=7 M=3: G(t,x;t,x) independent of t 
+PASS N=7 M=4: inverse = G_a entrywise max err 5.66e-42, diag=4.0, diag indep of time err 1.68e-44
+PASS N=7 M=4: G(t,x;t,x) independent of t 
+PASS N=7 M=5: inverse = G_a entrywise max err 1.32e-41, diag=4.0, diag indep of time err 1.68e-44
+PASS N=7 M=5: G(t,x;t,x) independent of t 
+PASS N=7 M=7: inverse = G_a entrywise max err 2.81e-41, diag=4.0, diag indep of time err 3.36e-44
+PASS N=7 M=7: G(t,x;t,x) independent of t 
+# check 1b: the seam.  Lean laplacian_at: 4 f(t,i) - (f(t+1,i)+f(t-1,i)+left+right) with t+-1 in Fin N
+PASS N=1: laplacian_at formula with wrapped neighbours err 1.43e-41
+PASS N=2: laplacian_at formula with wrapped neighbours err 4.59e-41
+# check 2: source identity and sine norm
+PASS source identity N=1 
+PASS source identity N=2 
+PASS source identity N=3 
+PASS source identity N=4 
+PASS source identity N=5 
+PASS source identity N=6 
+PASS source identity N=7 
+PASS source identity N=8 
+PASS source identity with R = r^N symbolic 
+PASS time operator on the kernel with wrapped shifts, N=1, all h 
+PASS time operator on the kernel with wrapped shifts, N=2, all h 
+PASS time operator on the kernel with wrapped shifts, N=3, all h 
+PASS time operator on the kernel with wrapped shifts, N=4, all h 
+PASS time operator on the kernel with wrapped shifts, N=5, all h 
+PASS time operator on the kernel with wrapped shifts, N=6, all h 
+PASS kernel at h=N equals kernel at h=0 (formula level) 
+PASS sum_x sin^2(pi j x/M) = M/2 for 2<=M<=24, 1<=j<=M-1 
+PASS completeness sum_j sin sin = (M/2) delta_xy for 2<=M<=12 
+PASS sine norm fails at j=M (so the range 1..M-1 is needed) 
+PASS r+1/r-2 = 4 sin^2(pi j/(2M)) and kappa = 1/r - r 
+# check 3: C_a as the infinite-cylinder covariance, the contraction identity, and Delta
+PASS long open chain covariance = r^h/kappa (M=5, all modes, h<=5) 

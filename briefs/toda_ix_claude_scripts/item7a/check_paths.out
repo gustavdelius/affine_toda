@@ -1,0 +1,65 @@
+modules in MODULES: 316 audit files: 29 distinct audited full names: 1272
+lean files on disk: 345 not in MODULES and not Audit: []
+MODULES without file: []
+NOTE bare filename Gas.lean at 46-lattice.qmd:84 (exists in lean/toda_lattice: True)
+NOTE bare filename Cylinder.lean at 46-lattice.qmd:84 (exists in lean/toda_lattice: True)
+PASS ident Toda.Cylinder.coulomb_gas_formula at 46-lattice.qmd:84: defined in ['TodaLattice']; files named on line ['Gas', 'Cylinder', 'TodaLattice']; audited as [('Toda.Cylinder.coulomb_gas_formula', 'Audit')]
+NOTE bare filename TodaLattice.lean at 46-lattice.qmd:84 (exists in lean/toda_lattice: True)
+PASS ident Toda.Cylinder.cyclic_trace at 46-lattice.qmd:153: defined in ['CyclicTrace']; files named on line ['CyclicTrace', 'NuclearTrace', 'SliceRatio']; audited as [('Toda.Cylinder.cyclic_trace', 'AuditTrace')]
+PASS ident Toda.Cylinder.trace_positive at 46-lattice.qmd:153: defined in ['CyclicTrace']; files named on line ['CyclicTrace', 'NuclearTrace', 'SliceRatio']; audited as [('Toda.Cylinder.trace_positive', 'AuditTrace')]
+PASS ident Toda.Reflection.lattice_reflection at 46-lattice.qmd:169: defined in ['Twist']; files named on line ['Reflection', 'Twist', 'BoundaryForm']; audited as [('Toda.Reflection.lattice_reflection', 'AuditReflection')]
+PASS ident Toda.Cylinder.transfer_vacuum at 46-lattice.qmd:215: defined in ['TodaTransfer']; files named on line ['TodaTransfer']; audited as [('Toda.Cylinder.transfer_vacuum', 'AuditKrein')]
+PASS ident Toda.Cylinder.lattice_vacuum at 46-lattice.qmd:223: defined in ['Transfer']; files named on line ['Transfer']; audited as [('Toda.Cylinder.lattice_vacuum', 'AuditTransfer')]
+PASS ident Toda.Cylinder.newton_bound at 47-continuum-thresholds.qmd:245: defined in ['NewtonBound']; files named on line ['NewtonBound', 'Walk']; audited as [('Toda.Cylinder.newton_bound', 'AuditII')]
+NOTE bare filename Walk.lean at 47-continuum-thresholds.qmd:245 (exists in lean/toda_lattice: True)
+PASS ident Toda.NN.integral_bound at 47-continuum-thresholds.qmd:310: defined in ['Integrability']; files named on line ['Integrability']; audited as [('Toda.NN.integral_bound', 'AuditII')]
+PASS ident Toda.NN.Grid.finite_volume at 47-continuum-thresholds.qmd:321: defined in ['FiniteVolume']; files named on line ['FiniteVolume', 'WickSeries']; audited as [('Toda.NN.Grid.finite_volume', 'AuditGreen')]
+PASS ident Toda.NN.Mesh.vertex_ratio at 47-continuum-thresholds.qmd:321: defined in ['WickSeries']; files named on line ['FiniteVolume', 'WickSeries']; audited as [('Toda.NN.Mesh.vertex_ratio', 'AuditGreen')]
+PASS ident Toda.Cluster.Shell.uv_divergence at 47-continuum-thresholds.qmd:340: defined in ['Divergence']; files named on line ['Divergence']; audited as [('Toda.Cluster.Shell.uv_divergence', 'AuditSharp')]
+PASS ident Toda.NN.nth_neighbour_integral at 48-continuum-window.qmd:71: defined in ['NthNeighbour']; files named on line ['OrderAverage', 'AverageIntegral', 'NthNeighbour']; audited as [('Toda.NN.nth_neighbour_integral', 'AuditNth')]
+PASS ident Toda.Newton.overlap_eq at 48-continuum-window.qmd:160: defined in ['Overlap']; files named on line ['Overlap']; audited as [('Toda.Newton.overlap_eq', 'AuditWindow')]
+PASS ident Toda.Newton.overlap_identity at 48-continuum-window.qmd:160: defined in ['Overlap']; files named on line ['Overlap']; audited as [('Toda.Newton.overlap_identity', 'AuditWindow')]
+PASS ident Toda.Cylinder.Mode.unit_majorant at 48-continuum-window.qmd:186: defined in ['UnitMajorant']; files named on line ['BallExit', 'BallOverlap', 'UnitMajorant']; audited as [('Toda.Cylinder.Mode.unit_majorant', 'AuditUnit')]
+PASS ident Toda.Cluster.signed_majorant at 48-continuum-window.qmd:210: defined in ['SignedMajorant']; files named on line ['SignedBound', 'PairScale', 'SignedMajorant']; audited as [('Toda.Cluster.signed_majorant', 'AuditSigned')]
+PASS ident Toda.Cluster.order_majorant at 48-continuum-window.qmd:272: defined in ['WeightedOrders']; files named on line ['SiteUnits', 'ScoreBudget', 'WeightedOrders']; audited as [('Toda.Cluster.order_majorant', 'AuditOrders')]
+PASS ident Toda.Scales.Forest.nested_bound at 48-continuum-window.qmd:307: defined in ['Nested']; files named on line ['Nested']; audited as [('Toda.Scales.Forest.nested_bound', 'AuditWindow')]
+PASS ident Toda.external_only at 48-continuum-window.qmd:332: defined in ['Moments']; files named on line ['Moments']; audited as [('Toda.external_only', 'AuditWindow')]
+PASS ident Toda.Cluster.finite_volume_existence at 48-continuum-window.qmd:411: defined in ['Existence']; files named on line ['Existence', 'Threshold', 'WideWindow', 'TodaWindow']; audited as [('Toda.Cluster.finite_volume_existence', 'AuditUV')]
+PASS ident reconstruct_limit at 48-continuum-window.qmd:458: defined in ['Reconstruction']; files named on line ['Reconstruction']; audited as [('Toda.OS.reconstruct_limit', 'AuditReconstruction')]
+PASS ident compact_period at 48-continuum-window.qmd:476: defined in ['Period']; files named on line ['Period']; audited as [('Toda.OS.compact_period', 'AuditDynamics')]
+PASS ident thermal_limit at 48-continuum-window.qmd:484: defined in ['Thermal']; files named on line ['Thermal']; audited as [('Toda.OS.thermal_limit', 'AuditDynamics')]
+PASS ident toda_stable at 48-continuum-window.qmd:510: defined in ['StableSteps']; files named on line ['StableSteps', 'RadiusBounds']; audited as [('Toda.OS.toda_stable', 'AuditStability')]
+PASS ident radius_bounds at 48-continuum-window.qmd:510: defined in ['RadiusBounds']; files named on line ['StableSteps', 'RadiusBounds']; audited as [('Toda.OS.radius_bounds', 'AuditStability')]
+PASS ident comparison_time at 48-continuum-window.qmd:531: defined in ['ShortTime']; files named on line ['PhaseGas', 'PhaseOrder', 'ShortTime']; audited as [('Toda.OS.comparison_time', 'AuditShort')]
+PASS ident short_time at 48-continuum-window.qmd:531: defined in ['ShortTime']; files named on line ['PhaseGas', 'PhaseOrder', 'ShortTime']; audited as [('Toda.OS.short_time', 'AuditShort')]
+PASS ident short_limit at 48-continuum-window.qmd:531: defined in ['ShortTime']; files named on line ['PhaseGas', 'PhaseOrder', 'ShortTime']; audited as [('Toda.OS.short_limit', 'AuditShort')]
+PASS ident wick_vacuum at 48-continuum-window.qmd:585: defined in ['WickLimit']; files named on line ['Persist', 'SpectralLimit', 'NormVacuum', 'WickLimit']; audited as [('Toda.OS.wick_vacuum', 'AuditSpectrum')]
+PASS ident grid_wick at 48-continuum-window.qmd:656: defined in ['GridWick']; files named on line ['GridWick', 'Collective']; audited as [('Toda.OS.grid_wick', 'AuditGrid')]
+PASS ident wick_collective at 48-continuum-window.qmd:681: defined in ['WickCompact']; files named on line ['WickCompact', 'FreeFraction', 'WeakVacuum', 'WickHamiltonian']; audited as [('Toda.OS.wick_collective', 'AuditWeak')]
+PASS ident weak_vacuum at 48-continuum-window.qmd:681: defined in ['WeakVacuum']; files named on line ['WickCompact', 'FreeFraction', 'WeakVacuum', 'WickHamiltonian']; audited as [('Toda.OS.Refinement.weak_vacuum', 'AuditWeak')]
+PASS ident toda_reconstruction at 48-continuum-window.qmd:681: defined in ['WickHamiltonian']; files named on line ['WickCompact', 'FreeFraction', 'WeakVacuum', 'WickHamiltonian']; audited as [('Toda.OS.Refinement.toda_reconstruction', 'AuditWeak')]
+PASS ident hamiltonian_of_orders at 48-continuum-window.qmd:782: defined in ['OrderHamiltonian']; files named on line ['DiscOrders', 'ActivityTests', 'TestSelection', 'OrderZero', 'OrderHamiltonian']; audited as [('Toda.Cylinder.Sine.Schedule.hamiltonian_of_orders', 'AuditUniqueness')]
+PASS ident probe_order at 48-continuum-window.qmd:797: defined in ['SlabCoefficient']; files named on line ['ChargeShift', 'SlabMatrix', 'SlabOrders', 'SlabCoefficient']; audited as [('Toda.Cylinder.Sine.Schedule.probe_order', 'AuditUniqueness')]
+FAIL ident GasLimits at 48-continuum-window.qmd:797: defined in ['SlabCoefficient']; files named on line ['ChargeShift', 'SlabMatrix', 'SlabOrders', 'SlabCoefficient']; audited as []
+FAIL ident hamiltonian_of_orders at 48-continuum-window.qmd:797: defined in ['OrderHamiltonian']; files named on line ['ChargeShift', 'SlabMatrix', 'SlabOrders', 'SlabCoefficient']; audited as [('Toda.Cylinder.Sine.Schedule.hamiltonian_of_orders', 'AuditUniqueness')]
+PASS ident positive_of_gas at 48-continuum-window.qmd:797: defined in ['SlabCoefficient']; files named on line ['ChargeShift', 'SlabMatrix', 'SlabOrders', 'SlabCoefficient']; audited as [('Toda.Cylinder.Sine.Schedule.positive_of_gas', 'AuditUniqueness')]
+PASS ident interval_sum at 48-continuum-window.qmd:878: defined in ['IntervalSum']; files named on line ['SlabChange', 'SlabExpansion', 'RowCount', 'OrderedSum', 'WickDensity', 'IntervalSum']; audited as [('Toda.Cylinder.Sine.interval_sum', 'AuditInterval')]
+PASS ident all_densities at 48-continuum-window.qmd:900: defined in ['DensityLimit']; files named on line ['RatioBound', 'IntervalSites', 'SiteGaps', 'IntervalPoint', 'DensityLimit', 'FullHamiltonian', 'Interleave', 'FullHamiltonian']; audited as [('Toda.Cylinder.Sine.Schedule.all_densities', 'AuditInterval')]
+PASS ident full_hamiltonian at 48-continuum-window.qmd:900: defined in ['FullHamiltonian']; files named on line ['RatioBound', 'IntervalSites', 'SiteGaps', 'IntervalPoint', 'DensityLimit', 'FullHamiltonian', 'Interleave', 'FullHamiltonian']; audited as [('Toda.Cylinder.Sine.Schedule.full_hamiltonian', 'AuditInterval')]
+PASS ident same_evolution at 48-continuum-window.qmd:900: defined in ['FullHamiltonian']; files named on line ['RatioBound', 'IntervalSites', 'SiteGaps', 'IntervalPoint', 'DensityLimit', 'FullHamiltonian', 'Interleave', 'FullHamiltonian']; audited as [('Toda.Cylinder.Sine.Schedule.same_evolution', 'AuditInterval')]
+FAIL missing path out/qsign/ at 49-scattering.qmd:255
+NOTE bare filename requirements.txt at C-code.qmd:3 (exists in lean/toda_lattice: False)
+NOTE bare filename code/ at C-code.qmd:3 (exists in lean/toda_lattice: False)
+NOTE bare filename code/ at C-code.qmd:5 (exists in lean/toda_lattice: False)
+NOTE bare filename hirota/ at C-code.qmd:9 (exists in lean/toda_lattice: False)
+NOTE bare filename oneloop/ at C-code.qmd:9 (exists in lean/toda_lattice: False)
+NOTE bare filename thimbles/ at C-code.qmd:9 (exists in lean/toda_lattice: False)
+NOTE bare filename rmatrix/ at C-code.qmd:10 (exists in lean/toda_lattice: False)
+NOTE bare filename vernier/ at C-code.qmd:11 (exists in lean/toda_lattice: False)
+NOTE bare filename irf/ at C-code.qmd:11 (exists in lean/toda_lattice: False)
+NOTE bare filename sectors/ at C-code.qmd:11 (exists in lean/toda_lattice: False)
+NOTE bare filename review614/ at C-code.qmd:12 (exists in lean/toda_lattice: False)
+NOTE bare filename figures/ at C-code.qmd:13 (exists in lean/toda_lattice: False)
+NOTE bare filename code/ at C-code.qmd:15 (exists in lean/toda_lattice: False)
+paths checked: 236
+FAIL 3 problems

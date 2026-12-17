@@ -13,3 +13,15 @@ The scripts directly in `code/` run on their own and print one `PASS` or `FAIL` 
 | `figures/` | all | Scripts that draw the figures and check the formulas they plot |
 
 `code/README.md` is the index of the scripts. It says what each script checks and names the statements it checks by their ids. It gives the runtimes of the scripts directly in `code/`, lists the Part V scripts of the subdirectories one by one, and lists the figure scripts with the formulas they check. `code/rmatrix/README.md` describes the scripts of Part VI.
+
+## Formal proofs in Parts I–VIII {#sec-affine-lean}
+
+The proof assistant Lean checks the proofs in `lean/affine_toda/` with Mathlib and Tau Ceti. The index `lean/affine_toda/BOOK.md` lists the results by chapter. To read a proof, follow the file link in its **Formal proof.** paragraph and look up the named theorem. Read the definitions and the hypotheses before the proof. For example, in @prp-net-count the trace-ideal estimates and the transmission factorization play different roles. The former give an analytic determinant. The latter identifies its zeros with the signed count from the transmission factors.
+
+The script `code/check_affine_lean.py` checks that each cited theorem occurs in the named file and its axiom report. It rebuilds the proofs and checks the axioms of every public theorem. The only axioms allowed are propositional extensionality, choice and the soundness of quotients. The instructions are in `lean/affine_toda/README.md`. A successful check certifies the formal implications. Whether the hypotheses and conclusions agree with those in the text is a separate question.
+
+## Formal proofs in Part IX {#sec-lattice-lean}
+
+The lattice and continuum results of Part IX also have formal proofs in the proof assistant Lean 4, with the Mathlib library, in `lean/toda_lattice/`. The guide `lean/toda_lattice/README.md` explains how to read the formalization and how to rebuild it. The script `code/check_toda_lean.py` rebuilds the proofs and checks their axioms. In @sec-lattice, @sec-continuum-limit and @sec-continuum-window a line **Formal proof.** after each theorem, proposition and lemma records complete, partial or absent coverage and names the Lean theorems where available.
+
+The two projects meet in `lean/CyclicVolume.lean`. The theorem `Toda.NN.Grid.cyclic_finite_volume` specializes @thm-below-2pi to the roots of $a_n^{(1)}$ on the physical sum-zero plane. The common build instructions are in `lean/README.md`.

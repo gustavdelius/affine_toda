@@ -1,0 +1,9 @@
+PASS one-mode spectrum of K is rho*r^n with rho=sqrt(r*lambda) max dev 2.29e-14
+PASS coherent vectors: Gram e^{uv} and K C(u) = rho C(ru) max dev 4.58e-16
+PASS j/L <= omega_j/a <= j pi/L on all meshes 
+PASS r_j^N <= q_*^j 
+PASS exp(-d q/(1-q)^2) <= F_a <= 1 (F_a from the occupation product) min F/lower = 1.0563
+PASS omega_j/a -> j pi/L 
+PASS exp(-ka(C+pi E/L)) <= m_i(k,n) <= exp(-ka E/L) 
+PASS Dirichlet Laplacian sine eigenvectors max dev 1.8e-15
+ALL PASS

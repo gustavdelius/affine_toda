@@ -26,6 +26,8 @@ $$ {#eq-n-point-couplings}
 
 Here, as in Part III, $m$ is the mass parameter of the Lagrangian, and $m_a$ are the classical particle masses, the square roots of the eigenvalues of $\mathsf M^2$. The theory has infinitely many interactions, but at each order in $\beta$ only finitely many contribute.
 
+**Formal proof.** Complete for (-@eq-n-point-couplings). `Toda.Classical.n_point_couplings` in `lean/affine_toda/TodaClassical/Potential.lean` computes the iterated directional derivative at zero for every $n\ge2$ and real $\beta\ne0$.
+
 **Ultraviolet divergences.** In two dimensions a scalar propagator has dimension zero, and a loop integral $\int d^2k/(k^2-m^2)^n$ diverges only for $n=1$, logarithmically. So the only divergent diagrams are those containing a propagator that begins and ends at the same vertex: **tadpoles**. They are removed by normal ordering the interaction with respect to the free field of mass matrix $\mathsf M^2$. For exponentials,
 
 $$

@@ -219,3 +219,19 @@ The two-phase referee pass on `lecture-notes/half-line/` (branch `claude/referee
 |---|---|
 | `halfline_book_findings_integration.md` | Verdict, evidence and change for each finding (Rule 1 record) |
 | `halfline_book_findings_scripts/` | The integrator's own checks (`verify_findings.py`) and its log |
+
+## Part IX continuum Hamiltonian · 2026-12-15
+
+[Claude handover and review brief](toda_ix_claude_handover.md) for `codex/toda-lattice-lean` at `3c8b285`. Claude review of `lean/toda_lattice/`, the Part IX chapters on the twelve gaps, lattice, thresholds, continuum window and unitarity, and Appendix E. The main targets are `thm-subsequence-vacuum` and `thm-full-vacuum`. See the [proof checkpoint](toda_lean_checkpoint.md). The report is [`toda_ix_claude_report.md`](toda_ix_claude_report.md) (Claude Opus 5.5 team, 15 December 2026, not model-diverse; build job 39535618): no error in the proofs, the Lean statements or the build; keep [Theorem] on both theorems once rational $L$ is stated; exposition flaws in ch. 45, 47, 48, 50, the Outlook and Appendix E, and a stale gap-map figure. Integrated the same day (see its `## Integration` section): rational $L$ stated, H4 and H5 now partly open, prior art added to the ch. 48 Notes (new keys `trotter1958`, `jakobczyk1988`), labels unchanged. Reviewers' scripts, outputs and findings are in `toda_ix_claude_scripts/`; progress log `toda_ix_claude_checkpoint.md`.
+
+[Printed statements against their Lean theorems](toda_ix_lean_statement_check.md) (Claude Opus 5.5, 15 December 2026): each theorem, proposition and lemma of ch. 46–48 compared with its Lean counterpart; 22 statements: 16 complete (`thm-full-vacuum` as checked in the review), 3 partial, 3 without formal proof. The book now carries a **Formal proof.** line after each statement.
+
+## Lean programme for Parts I–VIII
+
+The [initial plan and source inventory](toda_lean_plan/PLAN.md) record the feasibility study against `fc73246`. The historical probe used Lean 4.35.0. The [integrated chapter index](../lean/affine_toda/BOOK.md) and [build instructions](../lean/README.md) describe the delivered Lean 4.36.0 projects.
+
+## Independent review of PR #77
+
+[Do the Lean theorems imply the printed claims?](referee_pr77_lean.md) Single directed comparison prepared for [PR #77](https://github.com/gustavdelius/affine_toda/pull/77) at `372b31f`. The brief lists all 63 proof notes by chapter and line, the additional claims in the text, and the relevant summaries. Review scope includes the listed chapters, introduction, Outlook, Appendices C–E, `lean/` and the cited proof checkers. Keep the reviewed sources fixed during the pass. Claude (Opus 5.5) report, not model-diverse and without a Lean build, in `briefs/referee_pr77_lean_report.md`, with its scripts in `briefs/referee_pr77_lean_scripts/`: all 63 notes correct, two citation gaps and one statement fix.
+
+From the reviewed checkout run `bash briefs/run_referee_agy.sh referee_pr77_lean codex` for an independent session.

@@ -1,0 +1,31 @@
+--- case A': N=1 slices, 2 interior sites, 1 component(s), L_t=1.0, quad 24^2
+PASS [A'] diagonal Green function independent of time slice 
+PASS [A'] occupation truncation converged Xi=3.425126877519 rel change 0.0e+00
+PASS [A'] definition (ordered words, distinct-index pairs) = occupation regrouping, orders 0..3 8.9e-16
+PASS [A'] B = N * b_row B=2.3199109127
+PASS [A'] Tr K^N (quadrature) = Gaussian determinant ratio 1.000000000000
+FAIL [A'] quadrature converged for trace side (nq-6 vs nq) rel 7.9e-04
+FAIL [A'] (i) e^B Tr T^N / Tr K^N = Xi_a trace 3.424683818403+0.0e+00i  series 3.425126877519
+PASS [A'] split-gas Bessel truncation converged 
+PASS [A'] split gas: direct sum over +/- labels = Bessel resummation 4.191528061266 vs 4.191528061266
+FAIL [A'] e^B Tr A^N / Tr K^N = Xi^pm (split gas, same total activity) 4.191492880964 vs 4.191528061266
+      rho(K)^N/TrK^N=0.4890427846 <= rho(V)^N=2.2373321354 <= ||V||^N=2.8388467154 <= Xi^pm=4.1915280613  (Xi=3.4251268775)
+PASS [A'] chain rho(K)^N/TrK^N <= rho(V_a)^N <= ||V_a||^N <= Xi^pm 
+PASS [A'] rho(T_a) >= e^-b rho(K) 0.2198902397 >= 0.0480642697
+PASS [A'] ||T|| <= ||A||, A >= 0, ||A||^N <= Tr A^N ||T||=0.27900850 ||A||=0.27900850
+PASS [A'] overlaps real and >= zero-particle term (30 random momenta) min ratio 3.069467
+PASS [A'] ||V_a^m|| <= exp(C m a), C = log(Xi^pm)/L_t, m=0..4 max ratio 1.000000, C=1.433065
+PASS [A'] R=2.0: D(0)=V_a0 and D(1/R)=V_a 
+PASS [A'] R=2.0: ||D(z)|| <= ||V^pm_R|| on the disc, ||V^pm_R||^N <= Xi^pm_R (trunc conv 0e+00) sup||D||=20.120641 ||V^pm_R||=20.120641 Xi^pm_R=26.053523
+PASS [A'] R=2.0 m=1: ||V_a^m - V_a0^m|| <= (2/R) sup||D^m|| <= (2/R) e^(C_R m a); Schwarz slack ok lhs=2.4499e+00 Mmax/R=9.9241e+00 (2/R)e^(C_R m a)=2.6054e+01
+PASS [A'] R=2.0 m=2: ||V_a^m - V_a0^m|| <= (2/R) sup||D^m|| <= (2/R) e^(C_R m a); Schwarz slack ok lhs=6.8009e+00 Mmax/R=1.2760e+02 (2/R)e^(C_R m a)=6.7879e+02
+PASS [A'] R=2.0 m=1: ||V_a^m - V_a0^m|| <= (2/R) sup||D^m|| <= (2/R) e^(C_R m a); Schwarz slack ok lhs=2.4499e+00 Mmax/R=9.9241e+00 (2/R)e^(C_R m a)=2.6054e+01
+PASS [A'] R=2.0 m=3: ||V_a^m - V_a0^m|| <= (2/R) sup||D^m|| <= (2/R) e^(C_R m a); Schwarz slack ok lhs=1.5916e+01 Mmax/R=1.3883e+03 (2/R)e^(C_R m a)=1.7685e+04
+--- case B: N=2 slices, 2 interior sites, 1 component(s), L_t=1.0, quad 20^2
+PASS [B] diagonal Green function independent of time slice 
+PASS [B] occupation truncation converged Xi=3.272310819250 rel change 2.2e-16
+PASS [B] definition (ordered words, distinct-index pairs) = occupation regrouping, orders 0..3 1.6e-15
+FAIL [B] B = N * b_row B=1.7594363595
+FAIL [B] Tr K^N (quadrature) = Gaussian determinant ratio 0.292770022184
+FAIL [B] quadrature converged for trace side (nq-6 vs nq) rel 5.2e-04
+FAIL [B] (i) e^B Tr T^N / Tr K^N = Xi_a trace 2.788610756627-5.2e-17i  series 3.272310819250
