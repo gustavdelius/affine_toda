@@ -1,5 +1,7 @@
 # Brief: do integrable defects reach the missing topological charges? (Corrigan–Zambon's speculation, tested on species 2 of $a_3^{(1)}$)
 
+**How to run (for the editor or a coordinating session).** Run steps 1–2 with Opus at High effort. If step 2 finds that the defect is exactly blind to the missing charges, that session also finishes steps 3 and 5 as described under the plan. If it finds tunnelling, or entries that stay of order one, start a fresh session at Extra effort for steps 3–5, resuming from `briefs/defect_missing_charge_checkpoint.md` and the step-2 part of the report.
+
 Written 2026-12-17. You are a mathematical physicist with expertise in affine Toda solitons, quantum groups, exact S-matrices and integrable defects. The repository is `/home/gustav/Git/affine_toda`. Do not edit any existing file in it. Work in your own scratch directory `referee_scratch/defect_missing_charge/` inside the repository (not `/tmp`, which is lost on reboot), and write your report to `briefs/defect_missing_charge_report.md`. Append one line per finished step to `briefs/defect_missing_charge_checkpoint.md`, so that a fresh agent can resume. Do NOT spawn subagents. Run no git command that changes the index or the working tree, no `quarto render`, and no figure script.
 
 **Resources.** The editor's desktop has 15 GiB of RAM shared with other programs. Run one Python process at a time, under `ulimit -v 2097152`, with `OMP_NUM_THREADS=1` and `timeout`, and use `python3 -u` when you redirect output. If a computation needs more than about 2 GiB, stop and say so in the report: it then goes to the Viking cluster.
@@ -56,7 +58,7 @@ Read these first. Find an id with `grep -rn '{#<id>' part*/`.
    - If step 2 gave an exponent $S$, compare it with the actions you find here.
 5. **Assessment.** Give a verdict on C1, C2 and C3, and say what the result means for `cnj-missing-charge`. If C2 holds with tunnelling, say whether the defect provides a practical way to compute the missing-charge saddles. If it fails, state the negative result precisely, since it would justify a sentence in the book.
 
-Steps 1 and 2 come first and should be finished and checkpointed before you start step 3. If step 2 shows that the defect is exactly blind to the missing charges, do step 3 only far enough to confirm that the residue respects the same block structure, then go to step 5.
+**Stop after step 2.** Write the results of steps 1 and 2 into the report and the checkpoint, then end your run. The one exception: if step 2 shows that the defect is exactly blind to the missing charges, confirm that the residue of step 3 respects the same block structure, go straight to step 5, and finish. Otherwise steps 3–5 are done by a fresh session, which resumes from the checkpoint and the step-2 part of the report.
 
 ## Literature and prior art
 
