@@ -6,7 +6,17 @@ This brief turns chapter 27 (`part6-soliton-smatrices/27-f4-solitons.qmd`), as r
 
 ## Handover for the writing agent
 
-**State on 17 December 2026, late.** The decisions below are taken. The paper repository `~/Git/f4-toda-solitons` (private, `gustavdelius/f4-toda-solitons`) holds a complete LaTeX draft (22 pages): every section and appendix is written, with four matplotlib figures and two TikZ figures. Remaining `\todo`s: authors, repository URL, prior-art search, Hollowood's coweight-orbit statement for non-simply-laced algebras, Fig. 1's sine-Gordon amplitude check, the window-free lift scan, the rank of the $\mathbf{3732}$ residue in $S_{UU}$, a run at $\omega=e$, and whether to derive the other breather amplitudes as scalars. Check scripts, all written from the paper's definitions and all PASS:
+**State on 18 December 2026.** The decisions below are taken. The paper repository `~/Git/f4-toda-solitons` (private, `gustavdelius/f4-toda-solitons`) holds a complete LaTeX draft (23 pages): every section and appendix is written, with four matplotlib figures and two TikZ figures. Remaining `\todo`s: authors and repository URL only. Closed on 18 December:
+
+- **Sine-Gordon.** With one zero, $F=c\,f$ is the Zamolodchikov soliton amplitude, against its integral representation, to $5\times10^{-10}$ (`sine_gordon.py`).
+- **Lift uniqueness without a window** (`lifts_moments.py`). The large-$\theta$ expansion of the blocks turns equality of block products into polynomial "moment" equations in $(d,\gamma,\gamma',s)$. Gröbner bases show the only solutions with $d\in\frac32+3\mathbb Z$, $\gamma\in\mathbb Z$, $\gamma'\in\frac12+\mathbb Z$ are the relabellings $(\frac32+6j,j,\frac12+3j)$, $s=j+\frac12$, of $S_{22}$; nothing for $H\to18$. It assumes $T/H$ affine in $\omega$. The paper's proposition is now a proof; the 5043-lift scan is kept as a second check.
+- **The $\mathbf{3732}$.** The residue of $S_{UU}$ at $t=\omega+\frac12$ is a simple pole of rank 3732 (`breathers27.py Z`, 40 min, 1 GB; gap $3\times10^{-4}$ to $3\times10^{-10}$).
+- **Run at $\omega=e$.** All breather checks pass (`out/breathers27_e.txt`).
+- **Coweight statement.** Rewritten from MacKay–Watts (Nucl. Phys. B 441), who say the classical charges "do not fill the fundamental representations"; the claim that the charges lie in a Weyl orbit is no longer made for $f_4$.
+- **Breather scalars.** Decided: the paper relies on the numerics for the bound-state breathers; a closed form by fusion is listed as open.
+- **Prior art.** INSPIRE citations of MacKay hep-th/9711148, GMW hep-th/9509007, Takács hep-th/9702196, Gandenberger–MacKay hep-th/9506169 and of CDS since 2000: no f4 soliton S-matrix. New citations: Dahiya–Mukhin arXiv:2503.12716 (J. Math. Phys. 66 (2025) 051703), whose introduction says "our formula in the case of E(2)6 is new" for the R-matrix of the first fundamental representation (the 27), not yet compared entry by entry; Kneipp hep-th/9909128 (semiclassical soliton S-matrices of all theories); Fabri–Polvara arXiv:2411.15080 (one-loop check of the non-simply-laced particle S-matrices with shifted masses). Not checked individually: Gandenberger's thesis, Oota, Fring–Korff–Schulz (real coupling); Frenkel–Hernandez–Reshetikhin arXiv:2110.14600 is on folded Bethe ansatz, not S-matrices.
+
+Check scripts, all written from the paper's definitions and all PASS:
 
 - `second_difference.py`, `lifts_scan.py`, `minimal_amplitude.py`, `masses.py` (as before).
 - `rep27.py`, `rmatrix27.py`: the $\mathbf{27}$ (also irreducible under $U_q(C_4)$) and its R-matrix; poles $q^{-2},q^{-8},-q^{-6},-q^{-12}$ with ranks 378, 27, 79, 1 at the physical $q$.
@@ -251,8 +261,8 @@ The options as they were put:
 - [ ] **$S_{33}$.** Compute the $\mathbf{3732}\otimes\mathbf{3732}$ singlet or test $S_{33}$ by the scalar route.
 - [x] **Crossing.** The crossing factor of the lifted amplitude is $+1$, computed directly in the paper's `amplitude27.py` (3).
 - [x] **The choice $j=0$.** Other $j$ pass the breather test: they are the same amplitude with $\omega\to\omega+j$. The gradation formula of chapter 21 gives $T=6\omega+\tfrac32$ exactly, so $j=0$. Chapter 27 now says so.
-- [x] **Lift uniqueness.** Derived from the breathers alone in `code/rmatrix/smatrix/f4lifts_from_breathers.py`, exactly within a window of $\pm8$, and reproduced independently in the paper repository's `code/lifts_scan.py` within $\pm20$. The second-difference identity is now proved analytically (paper, Lemma 1 and Proposition 2). Still to do: make the scan window-free, by treating $\gamma$ symbolically after the slope argument has fixed $H$.
-- [ ] **Prior art.** MacKay hep-th/9711148 predicts the $H_s$/$H_b$ split and the breather masses; the paper credits him (see the state above). Search further, beyond the Codex prior-art report (`briefs/soliton_smatrix_prior_art_report.md`):
+- [x] **Lift uniqueness.** Derived from the breathers alone in `code/rmatrix/smatrix/f4lifts_from_breathers.py`, exactly within a window of $\pm8$, and reproduced independently in the paper repository's `code/lifts_scan.py` within $\pm20$. The second-difference identity is now proved analytically (paper, Lemma 1 and Proposition 2). Window-free since 18 December (`lifts_moments.py`, Gröbner bases).
+- [x] **Prior art.** Done 18 December (see the state above). MacKay hep-th/9711148 predicts the $H_s$/$H_b$ split and the breather masses; the paper credits him (see the state above). Search further, beyond the Codex prior-art report (`briefs/soliton_smatrix_prior_art_report.md`):
   - Gandenberger's 1996 Cambridge PhD thesis;
   - Oota's q-deformed Coxeter element;
   - Fring–Korff–Schulz;
